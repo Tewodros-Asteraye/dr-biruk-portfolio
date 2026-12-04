@@ -13,6 +13,8 @@ const EXPERIENCE_TYPES = [
   { icon: Handshake, title: 'Global Institutional Collaboration', text: 'Building academic and development partnerships across continents.' },
 ];
 
+const COUNTRY_ROWS = [VISITED_COUNTRIES.slice(0, 6), VISITED_COUNTRIES.slice(6)];
+
 const GALLERY_CATEGORIES = [
   'All',
   'Agriculture & Fieldwork',
@@ -115,32 +117,40 @@ export function International() {
             Academic, professional, business, and event participation across the countries shown on the map.
           </p>
         </div>
-        <div className="group overflow-hidden" role="region" aria-label="Countries of academic, professional, and business engagement">
-          <motion.div
-            className="flex w-max gap-3 py-2"
-            animate={reducedMotion ? { x: 0 } : { x: ['0%', '-50%'] }}
-            transition={reducedMotion ? undefined : { duration: 48, ease: 'linear', repeat: Infinity }}
-          >
-            {[...VISITED_COUNTRIES, ...VISITED_COUNTRIES].map((country, index) => (
-              <article
-                key={`${country.name}-${index}`}
-                aria-hidden={index >= VISITED_COUNTRIES.length}
-                className="w-64 shrink-0 rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
-              >
-                <div className="flex items-center gap-3">
-                  <img
-                    src={`/flags/${country.flagCode}.png`}
-                    alt={`${country.name} flag`}
-                    loading="lazy"
-                    decoding="async"
-                    className="h-12 w-[4.5rem] rounded border border-slate-200 bg-white object-contain shadow-sm"
-                  />
-                  <h4 className="font-semibold text-slate-900">{country.name}</h4>
-                </div>
-                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{country.purpose}</p>
-              </article>
-            ))}
-          </motion.div>
+        <div className="space-y-1 overflow-hidden" role="region" aria-label="Countries of academic, professional, and business engagement">
+          {COUNTRY_ROWS.map((countries, rowIndex) => {
+            const rowItems = reducedMotion ? countries : [...countries, ...countries];
+
+            return (
+              <div key={`country-row-${rowIndex}`} className="group overflow-hidden">
+                <motion.div
+                  className="flex w-max gap-5 py-1"
+                  animate={reducedMotion ? { x: 0 } : { x: rowIndex === 0 ? ['0%', '-50%'] : ['-50%', '0%'] }}
+                  transition={reducedMotion ? undefined : { duration: rowIndex === 0 ? 48 : 54, ease: 'linear', repeat: Infinity }}
+                >
+                  {rowItems.map((country, index) => (
+                    <article
+                      key={`${country.name}-${index}`}
+                      aria-hidden={index >= countries.length}
+                      className="flex w-[19rem] shrink-0 items-center gap-4 px-3 py-3"
+                    >
+                      <img
+                        src={`/flags/${country.flagCode}.png`}
+                        alt={`${country.name} flag`}
+                        loading="lazy"
+                        decoding="async"
+                        className="h-14 w-[5.25rem] shrink-0 rounded border border-slate-200 bg-white object-contain shadow-sm"
+                      />
+                      <div>
+                        <h4 className="font-semibold text-slate-900">{country.name}</h4>
+                        <p className="mt-1 text-xs leading-relaxed text-slate-600">{country.purpose}</p>
+                      </div>
+                    </article>
+                  ))}
+                </motion.div>
+              </div>
+            );
+          })}
         </div>
       </div>
 

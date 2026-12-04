@@ -13,6 +13,8 @@ const INSTITUTIONS = [
   { name: 'International Livestock Research Institute (ILRI)', field: 'Agricultural research', logo: '/partner-ilri.png' },
 ];
 
+const INSTITUTION_ROWS = [INSTITUTIONS.slice(0, 4), INSTITUTIONS.slice(4)];
+
 export function Partnerships() {
   const reducedMotion = useReducedMotion();
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
@@ -80,30 +82,38 @@ export function Partnerships() {
             </p>
           </div>
 
-          <div className="group relative overflow-hidden border-y border-slate-200 py-5" role="region" aria-label="Institutions Dr. Biruk has worked with">
-            <motion.div
-              className="flex w-max gap-4"
-              animate={reducedMotion ? { x: 0 } : { x: ['0%', '-50%'] }}
-              transition={reducedMotion ? undefined : { duration: 36, ease: 'linear', repeat: Infinity }}
-            >
-              {[...INSTITUTIONS, ...INSTITUTIONS].map((institution, index) => (
-                <div
-                  key={`${institution.name}-${index}`}
-                  aria-hidden={index >= INSTITUTIONS.length}
-                  className="flex min-h-48 w-64 shrink-0 flex-col items-center rounded-xl border border-slate-200 bg-white px-4 py-4 text-center shadow-sm sm:w-72"
-                >
-                  <img
-                    src={institution.logo}
-                    alt={`${institution.name} logo`}
-                    loading="lazy"
-                    decoding="async"
-                    className={`object-contain ${institution.prominent ? 'h-24 max-w-[12rem]' : 'h-20 max-w-[12rem]'}`}
-                  />
-                  <span className="mt-2 block text-[10px] font-semibold uppercase tracking-wider text-emerald-800">{institution.field}</span>
-                  <span className="mt-1 block text-sm font-semibold leading-snug text-slate-900">{institution.name}</span>
+          <div className="space-y-1 overflow-hidden border-y border-slate-200 py-3" role="region" aria-label="Institutions Dr. Biruk has worked with">
+            {INSTITUTION_ROWS.map((institutions, rowIndex) => {
+              const rowItems = reducedMotion ? institutions : [...institutions, ...institutions];
+
+              return (
+                <div key={`institution-row-${rowIndex}`} className="group overflow-hidden">
+                  <motion.div
+                    className="flex w-max items-center gap-5"
+                    animate={reducedMotion ? { x: 0 } : { x: rowIndex === 0 ? ['0%', '-50%'] : ['-50%', '0%'] }}
+                    transition={reducedMotion ? undefined : { duration: rowIndex === 0 ? 36 : 42, ease: 'linear', repeat: Infinity }}
+                  >
+                    {rowItems.map((institution, index) => (
+                      <div
+                        key={`${institution.name}-${index}`}
+                        aria-hidden={index >= institutions.length}
+                        className="flex h-32 w-48 shrink-0 flex-col items-center justify-center px-4 text-center sm:w-56"
+                      >
+                        <img
+                          src={institution.logo}
+                          alt={`${institution.name} logo`}
+                          loading="lazy"
+                          decoding="async"
+                          className={`w-full object-contain ${institution.prominent ? 'h-16 max-w-[10rem]' : 'h-14 max-w-[10rem]'}`}
+                        />
+                        <span className="mt-2 block text-[10px] font-semibold uppercase tracking-wider text-emerald-800">{institution.field}</span>
+                        <span className="mt-1 block text-xs font-semibold leading-snug text-slate-900">{institution.name}</span>
+                      </div>
+                    ))}
+                  </motion.div>
                 </div>
-              ))}
-            </motion.div>
+              );
+            })}
           </div>
         </div>
       </div>
