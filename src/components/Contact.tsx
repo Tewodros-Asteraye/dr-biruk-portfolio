@@ -1,0 +1,364 @@
+import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { CheckCircle2, ExternalLink, Facebook, Instagram, Linkedin, Loader2, Mail, MapPin, MessageCircle, Phone, Send, Youtube } from 'lucide-react';
+import { COMPANIES, PROFILE } from '@/data/content';
+import { supabase } from '@/lib/supabase';
+import { EASE } from '@/components/motion';
+import { useMagnetic } from '@/hooks/usePointer';
+
+const SUBJECTS = [
+  'Academic & Research Collaboration',
+  'Business & Investment Partnership',
+  'Climate & Development Projects',
+  'Media & Speaking Invitation',
+  'Other Inquiry',
+];
+
+type FormState = {
+  name: string;
+  email: string;
+  organization: string;
+  subject: string;
+  message: string;
+};
+
+const INITIAL_FORM: FormState = {
+  name: '',
+  email: '',
+  organization: '',
+  subject: SUBJECTS[0],
+  message: '',
+};
+
+export function Contact() {
+  const [form, setForm] = useState<FormState>(INITIAL_FORM);
+  const [sending, setSending] = useState(false);
+  const [sent, setSent] = useState(false);
+  const [error, setError] = useState<string | null>(null);
+  const sendRef = useMagnetic<HTMLButtonElement>(0.2);
+
+  const goToContactForm = () => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const whatsappUrl = `https://wa.me/${PROFILE.phone.replace(/\D/g, '')}`;
+  const placeholderSocials = [
+    { label: 'Telegram', icon: Send },
+    { label: 'Instagram', icon: Instagram },
+    { label: 'Facebook', icon: Facebook },
+    { label: 'YouTube', icon: Youtube },
+    { label: 'LinkedIn', icon: Linkedin },
+  ];
+
+  const update = (field: keyof FormState, value: string) => setForm((f) => ({ ...f, [field]: value }));
+
+  const submit = async (e: React.FormEvent) => {
+    e.preventDefault();
+    setError(null);
+
+    if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
+      setError('Please fill in your name, email, and message.');
+      return;
+    }
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
+      setError('Please enter a valid email address.');
+      return;
+    }
+
+    setSending(true);
+    const { error: insertError } = await supabase.from('contact_messages').insert({
+      name: form.name.trim(),
+      email: form.email.trim(),
+      organization: form.organization.trim() || null,
+      subject: form.subject,
+      message: form.message.trim(),
+    });
+    setSending(false);
+
+    if (insertError) {
+      setError('Your message could not be sent right now. Please try again or use the email address below.');
+      return;
+    }
+    setSent(true);
+    setForm(INITIAL_FORM);
+  };
+
+  return (
+    <section id="contact" className="relative overflow-hidden bg-slate-950 py-20 sm:py-24 lg:py-28">
+      <motion.div
+        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-600/10 blur-3xl"
+        animate={{ y: [0, -30, 0] }}
+        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
+        aria-hidden="true"
+      />
+      <motion.div
+        className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl"
+        animate={{ y: [0, 30, 0] }}
+        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
+        aria-hidden="true"
+      />
+
+      <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <motion.div
+          initial={{ opacity: 0, y: 40 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, amount: 0.3 }}
+          transition={{ duration: 1, ease: EASE }}
+          className="mx-auto max-w-3xl text-center"
+        >
+          <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-300">
+            Contact
+          </span>
+          <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
+            Let's Connect & <span className="bg-gradient-to-r from-emerald-300 to-teal-300 bg-clip-text text-transparent">Collaborate</span>
+          </h2>
+          <p className="mt-5 text-lg text-slate-400">For academic, research, business, and international collaboration inquiries.</p>
+        </motion.div>
+
+        <div className="mt-14 grid gap-10 lg:grid-cols-5">
+          <motion.div
+            initial={{ opacity: 0, x: -40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.2 }}
+            transition={{ duration: 1, ease: EASE }}
+            className="space-y-6 lg:col-span-2"
+          >
+            <ContactInfoCard icon={Mail} label="Professional Email" value={PROFILE.email} href={`mailto:${PROFILE.email}`} />
+            <ContactInfoCard icon={Phone} label="Business Contact" value={PROFILE.phone} href={`tel:${PROFILE.phone.replace(/\s/g, '')}`} />
+            <ContactInfoCard icon={MapPin} label="Location" value={PROFILE.location} />
+            <motion.a
+              href={PROFILE.linkedin}
+              target="_blank"
+              rel="noopener noreferrer"
+              whileHover={{ x: 4 }}
+              className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors duration-200 hover:border-emerald-400/40 hover:bg-white/10"
+            >
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-sm font-bold text-emerald-400">
+                in
+              </span>
+              <span>
+                <span className="block text-xs uppercase tracking-wider text-slate-400">LinkedIn</span>
+                <span className="block text-sm font-semibold text-white">Connect professionally</span>
+              </span>
+            </motion.a>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p className="text-xs uppercase tracking-wider text-slate-400">Connect on Social Media</p>
+              <div className="mt-4 flex flex-wrap gap-2.5">
+                <motion.a
+                  href={whatsappUrl}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  whileHover={{ y: -4, scale: 1.06 }}
+                  whileTap={{ scale: 0.94 }}
+                  title="WhatsApp"
+                  aria-label="Talk with Dr. Biruk on WhatsApp"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/15 text-emerald-300 transition-colors hover:border-emerald-300 hover:bg-emerald-500 hover:text-white"
+                >
+                  <MessageCircle className="h-5 w-5" />
+                </motion.a>
+                {placeholderSocials.map(({ label, icon: Icon }) => (
+                  <motion.button
+                    key={label}
+                    type="button"
+                    onClick={goToContactForm}
+                    whileHover={{ y: -4, scale: 1.06 }}
+                    whileTap={{ scale: 0.94 }}
+                    title={`${label} — link coming soon`}
+                    aria-label={`${label} link coming soon; use the contact form`}
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-emerald-400/40 hover:bg-emerald-500/15 hover:text-emerald-300"
+                  >
+                    <Icon className="h-5 w-5" />
+                  </motion.button>
+                ))}
+              </div>
+            </div>
+
+            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
+              <p className="text-xs uppercase tracking-wider text-slate-400">Company Websites</p>
+              <ul className="mt-3 space-y-2">
+                {COMPANIES.slice(0, 3).map((company) => (
+                  <li key={company.name} className="flex items-center justify-between gap-3 text-sm">
+                    <span className="text-slate-300">{company.name}</span>
+                    {company.website ? (
+                      <a
+                        href={company.website}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 transition-colors hover:text-emerald-300"
+                      >
+                        Website <ExternalLink className="h-3 w-3" />
+                      </a>
+                    ) : (
+                      <span className="text-xs text-emerald-400">Coming soon</span>
+                    )}
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </motion.div>
+
+          <motion.div
+            initial={{ opacity: 0, x: 40 }}
+            whileInView={{ opacity: 1, x: 0 }}
+            viewport={{ once: true, amount: 0.15 }}
+            transition={{ duration: 1, ease: EASE, delay: 0.15 }}
+            className="lg:col-span-3"
+          >
+            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur sm:p-8">
+              <AnimatePresence mode="wait">
+                {sent ? (
+                  <motion.div
+                    key="sent"
+                    initial={{ opacity: 0, scale: 0.92 }}
+                    animate={{ opacity: 1, scale: 1 }}
+                    exit={{ opacity: 0, scale: 0.92 }}
+                    transition={{ duration: 0.5, ease: EASE }}
+                    className="flex h-full min-h-[24rem] flex-col items-center justify-center text-center"
+                  >
+                    <motion.span
+                      initial={{ scale: 0 }}
+                      animate={{ scale: 1 }}
+                      transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.15 }}
+                      className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15"
+                    >
+                      <CheckCircle2 className="h-8 w-8 text-emerald-400" />
+                    </motion.span>
+                    <h3 className="mt-5 text-xl font-bold text-white">Message Received</h3>
+                    <p className="mt-2 max-w-sm text-sm text-slate-400">
+                      Thank you for reaching out. Your message has been recorded and will receive a response shortly.
+                    </p>
+                    <button
+                      type="button"
+                      onClick={() => setSent(false)}
+                      className="mt-6 rounded-full border border-white/20 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                    >
+                      Send Another Message
+                    </button>
+                  </motion.div>
+                ) : (
+                  <motion.form
+                    id="contact-form"
+                    key="form"
+                    onSubmit={submit}
+                    className="space-y-5"
+                    initial={{ opacity: 0 }}
+                    animate={{ opacity: 1 }}
+                    exit={{ opacity: 0, y: -14 }}
+                    transition={{ duration: 0.4 }}
+                  >
+                    <div className="grid gap-5 sm:grid-cols-2">
+                      <Field label="Full Name *">
+                        <input type="text" value={form.name} onChange={(e) => update('name', e.target.value)} required placeholder="Your full name" className={inputClass} />
+                      </Field>
+                      <Field label="Email Address *">
+                        <input type="email" value={form.email} onChange={(e) => update('email', e.target.value)} required placeholder="you@example.com" className={inputClass} />
+                      </Field>
+                    </div>
+                    <Field label="Organization / Institution">
+                      <input type="text" value={form.organization} onChange={(e) => update('organization', e.target.value)} placeholder="University, company, or agency" className={inputClass} />
+                    </Field>
+                    <Field label="Inquiry Type">
+                      <select value={form.subject} onChange={(e) => update('subject', e.target.value)} className={`${inputClass} appearance-none bg-slate-900`}>
+                        {SUBJECTS.map((subject) => (
+                          <option key={subject} value={subject}>
+                            {subject}
+                          </option>
+                        ))}
+                      </select>
+                    </Field>
+                    <Field label="Message *">
+                      <textarea
+                        value={form.message}
+                        onChange={(e) => update('message', e.target.value)}
+                        required
+                        rows={5}
+                        placeholder="Tell me about the collaboration or opportunity you have in mind..."
+                        className={`${inputClass} resize-none`}
+                      />
+                    </Field>
+
+                    {error && (
+                      <motion.p
+                        initial={{ opacity: 0, y: -8 }}
+                        animate={{ opacity: 1, y: 0 }}
+                        className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                      >
+                        {error}
+                      </motion.p>
+                    )}
+
+                    <motion.button
+                      ref={sendRef}
+                      type="submit"
+                      disabled={sending}
+                      whileTap={{ scale: 0.97 }}
+                      className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/25 transition-opacity hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 will-change-transform"
+                    >
+                      <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
+                      {sending ? (
+                        <span className="relative inline-flex items-center gap-2">
+                          <Loader2 className="h-4 w-4 animate-spin" /> Sending...
+                        </span>
+                      ) : (
+                        <span className="relative inline-flex items-center gap-2">
+                          <Send className="h-4 w-4" /> Send Message
+                        </span>
+                      )}
+                    </motion.button>
+                  </motion.form>
+                )}
+              </AnimatePresence>
+            </div>
+          </motion.div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
+const inputClass =
+  'w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all duration-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20';
+
+function Field({ label, children }: { label: string; children: React.ReactNode }) {
+  return (
+    <label className="block">
+      <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span>
+      {children}
+    </label>
+  );
+}
+
+function ContactInfoCard({
+  icon: Icon,
+  label,
+  value,
+  href,
+}: {
+  icon: typeof Mail;
+  label: string;
+  value: string;
+  href?: string;
+}) {
+  const content = (
+    <>
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+        <Icon className="h-5 w-5" />
+      </span>
+      <span>
+        <span className="block text-xs uppercase tracking-wider text-slate-400">{label}</span>
+        <span className="block text-sm font-semibold text-white">{value}</span>
+      </span>
+    </>
+  );
+
+  if (href) {
+    return (
+      <motion.a
+        href={href}
+        whileHover={{ x: 4 }}
+        className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors duration-200 hover:border-emerald-400/40 hover:bg-white/10"
+      >
+        {content}
+      </motion.a>
+    );
+  }
+  return <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5">{content}</div>;
+}

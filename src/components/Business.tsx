@@ -1,0 +1,86 @@
+import { motion } from 'framer-motion';
+import { ArrowUpRight, Crown, ExternalLink } from 'lucide-react';
+import { COMPANIES } from '@/data/content';
+import { Section, SectionHeading } from '@/components/ui';
+import { EASE, StaggerGroup, StaggerItem } from '@/components/motion';
+
+export function Business() {
+  return (
+    <Section id="business" tone="white">
+      <SectionHeading
+        eyebrow="Business Portfolio"
+        title="Executive Leadership Across Six Ventures"
+        description="Building companies that connect climate action, financial technology, and modern agriculture to sustainable economic growth."
+      />
+
+      <StaggerGroup className="mt-14 grid gap-6 sm:grid-cols-2 lg:grid-cols-3" gap={0.09}>
+        {COMPANIES.map((company) => (
+          <StaggerItem key={company.name} y={50}>
+            <motion.article
+              whileHover={{ y: -8 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
+              className="group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl"
+            >
+              <div className="relative h-44 overflow-hidden">
+                <motion.img
+                  src={company.image}
+                  alt={company.name}
+                  loading="lazy"
+                  className="h-full w-full object-cover"
+                  whileHover={{ scale: 1.1 }}
+                  transition={{ duration: 0.7, ease: EASE }}
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                {company.logo && (
+                  <div className="absolute right-4 top-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/70 bg-white/95 p-1.5 shadow-lg backdrop-blur">
+                    <img src={company.logo} alt={`${company.name} logo`} className="h-full w-full object-contain" />
+                  </div>
+                )}
+                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-emerald-800 backdrop-blur">
+                  {company.sector}
+                </span>
+                <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-white">
+                  <Crown className="h-4 w-4 shrink-0 text-amber-300" />
+                  <span className="text-sm font-semibold">{company.role}</span>
+                </div>
+              </div>
+
+              <div className="p-6">
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-lg font-bold leading-snug text-slate-900">{company.name}</h3>
+                  <motion.span
+                    whileHover={{ rotate: 45 }}
+                    className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-400 transition-colors duration-300 group-hover:border-emerald-500 group-hover:bg-emerald-600 group-hover:text-white"
+                  >
+                    <ArrowUpRight className="h-4 w-4" />
+                  </motion.span>
+                </div>
+                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{company.description}</p>
+                {company.website && (
+                  <a
+                    href={company.website}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-600"
+                  >
+                    <ExternalLink className="h-4 w-4" /> Visit website
+                  </a>
+                )}
+              </div>
+            </motion.article>
+          </StaggerItem>
+        ))}
+      </StaggerGroup>
+
+      <motion.p
+        initial={{ opacity: 0 }}
+        whileInView={{ opacity: 1 }}
+        viewport={{ once: true }}
+        transition={{ duration: 1, delay: 0.3 }}
+        className="mt-8 text-center text-sm text-slate-500"
+      >
+        Africa Climate Actions PLC now includes its official logo and website; remaining company assets are placeholders.
+      </motion.p>
+    </Section>
+  );
+}
