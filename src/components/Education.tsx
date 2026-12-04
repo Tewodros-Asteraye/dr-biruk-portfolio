@@ -59,10 +59,29 @@ export function Education() {
                   <h3 className="mt-3 text-lg font-bold text-slate-900">
                     {edu.degree} in {edu.field}
                   </h3>
-                  <p className={`mt-1 flex items-center gap-1.5 text-sm font-medium text-emerald-700 ${isLeft ? 'sm:justify-end' : ''}`}>
-                    <MapPin className="h-3.5 w-3.5" />
-                    {edu.institution}, {edu.country}
-                  </p>
+                  <div className={`mt-4 flex items-center gap-3 ${isLeft ? 'sm:flex-row-reverse' : ''}`}>
+                    <span
+                      aria-hidden="true"
+                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 font-display font-bold text-emerald-800 shadow-sm"
+                    >
+                      <span className={edu.institutionMark.length > 4 ? 'text-[10px] tracking-tight' : 'text-lg'}>
+                        {edu.institutionMark}
+                      </span>
+                    </span>
+                    <div className={`min-w-0 ${isLeft ? 'sm:text-right' : ''}`}>
+                      <p className="font-semibold text-slate-900">{edu.institution}</p>
+                      <p className={`mt-1 flex items-center gap-1.5 text-xs font-medium text-emerald-700 ${isLeft ? 'sm:justify-end' : ''}`}>
+                        <img
+                          src={`/flags/${edu.flagCode}.png`}
+                          alt=""
+                          loading="lazy"
+                          className="h-5 w-[1.875rem] rounded-sm border border-slate-200 bg-white object-contain"
+                        />
+                        <MapPin className="h-3.5 w-3.5" />
+                        {edu.country}
+                      </p>
+                    </div>
+                  </div>
                   <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{edu.description}</p>
                 </motion.div>
               </div>

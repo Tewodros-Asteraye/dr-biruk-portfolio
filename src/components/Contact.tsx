@@ -81,15 +81,15 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-slate-950 py-20 sm:py-24 lg:py-28">
+    <section id="contact" className="relative overflow-hidden bg-[#f7f7f5] py-20 sm:py-24 lg:py-28">
       <motion.div
-        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-600/10 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-100/60 blur-3xl"
         animate={{ y: [0, -30, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden="true"
       />
       <motion.div
-        className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-teal-500/10 blur-3xl"
+        className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-amber-100/50 blur-3xl"
         animate={{ y: [0, 30, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden="true"
@@ -103,13 +103,14 @@ export function Contact() {
           transition={{ duration: 1, ease: EASE }}
           className="mx-auto max-w-3xl text-center"
         >
-          <span className="inline-block rounded-full border border-emerald-500/30 bg-emerald-500/10 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-300">
+          <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-emerald-800">
+            <span className="h-px w-8 bg-emerald-500" aria-hidden="true" />
             Contact
           </span>
-          <h2 className="mt-5 font-display text-3xl font-bold leading-tight text-white sm:text-4xl lg:text-5xl">
-            Let's Connect & <span className="bg-gradient-to-r from-emerald-300 to-teal-300 bg-clip-text text-transparent">Collaborate</span>
+          <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-slate-900 sm:text-4xl lg:text-5xl">
+            Let's Connect & <span className="text-emerald-800">Collaborate</span>
           </h2>
-          <p className="mt-5 text-lg text-slate-400">For academic, research, business, and international collaboration inquiries.</p>
+          <p className="mt-5 text-lg text-slate-600">For academic, research, business, and international collaboration inquiries.</p>
         </motion.div>
 
         <div className="mt-14 grid gap-10 lg:grid-cols-5">
@@ -128,9 +129,9 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ x: 4 }}
-              className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors duration-200 hover:border-emerald-400/40 hover:bg-white/10"
+              className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-200 hover:border-emerald-400 hover:shadow-md"
             >
-              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-500/15 text-sm font-bold text-emerald-400">
+              <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-sm font-bold text-emerald-800">
                 in
               </span>
               <span>
@@ -139,8 +140,8 @@ export function Contact() {
               </span>
             </motion.a>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <p className="text-xs uppercase tracking-wider text-slate-400">Connect on Social Media</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <p className="text-xs uppercase tracking-wider text-slate-600">Connect on Social Media</p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <motion.a
                   href={whatsappUrl}
@@ -150,7 +151,7 @@ export function Contact() {
                   whileTap={{ scale: 0.94 }}
                   title="WhatsApp"
                   aria-label="Talk with Dr. Biruk on WhatsApp"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-400/30 bg-emerald-500/15 text-emerald-300 transition-colors hover:border-emerald-300 hover:bg-emerald-500 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 transition-colors hover:border-emerald-600 hover:bg-emerald-700 hover:text-white"
                 >
                   <MessageCircle className="h-5 w-5" />
                 </motion.a>
@@ -163,7 +164,7 @@ export function Contact() {
                     whileTap={{ scale: 0.94 }}
                     title={`${label} — link coming soon`}
                     aria-label={`${label} link coming soon; use the contact form`}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-white/10 bg-white/5 text-slate-300 transition-colors hover:border-emerald-400/40 hover:bg-emerald-500/15 hover:text-emerald-300"
+                    className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800"
                   >
                     <Icon className="h-5 w-5" />
                   </motion.button>
@@ -171,23 +172,23 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="rounded-2xl border border-white/10 bg-white/5 p-5">
-              <p className="text-xs uppercase tracking-wider text-slate-400">Company Websites</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+              <p className="text-xs uppercase tracking-wider text-slate-600">Company Websites</p>
               <ul className="mt-3 space-y-2">
                 {COMPANIES.slice(0, 3).map((company) => (
                   <li key={company.name} className="flex items-center justify-between gap-3 text-sm">
-                    <span className="text-slate-300">{company.name}</span>
+                    <span className="text-slate-700">{company.name}</span>
                     {company.website ? (
                       <a
                         href={company.website}
                         target="_blank"
                         rel="noopener noreferrer"
-                        className="inline-flex items-center gap-1 text-xs font-medium text-emerald-400 transition-colors hover:text-emerald-300"
+                        className="inline-flex items-center gap-1 text-xs font-medium text-emerald-800 transition-colors hover:text-emerald-600"
                       >
                         Website <ExternalLink className="h-3 w-3" />
                       </a>
                     ) : (
-                      <span className="text-xs text-emerald-400">Coming soon</span>
+                      <span className="text-xs text-emerald-800">Coming soon</span>
                     )}
                   </li>
                 ))}
@@ -202,7 +203,7 @@ export function Contact() {
             transition={{ duration: 1, ease: EASE, delay: 0.15 }}
             className="lg:col-span-3"
           >
-            <div className="rounded-3xl border border-white/10 bg-white/5 p-6 backdrop-blur sm:p-8">
+            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
               <AnimatePresence mode="wait">
                 {sent ? (
                   <motion.div
@@ -217,18 +218,18 @@ export function Contact() {
                       initial={{ scale: 0 }}
                       animate={{ scale: 1 }}
                       transition={{ type: 'spring', stiffness: 260, damping: 16, delay: 0.15 }}
-                      className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-500/15"
+                      className="flex h-16 w-16 items-center justify-center rounded-full bg-emerald-50"
                     >
-                      <CheckCircle2 className="h-8 w-8 text-emerald-400" />
+                      <CheckCircle2 className="h-8 w-8 text-emerald-700" />
                     </motion.span>
-                    <h3 className="mt-5 text-xl font-bold text-white">Message Received</h3>
-                    <p className="mt-2 max-w-sm text-sm text-slate-400">
+                    <h3 className="mt-5 text-xl font-bold text-slate-900">Message Received</h3>
+                    <p className="mt-2 max-w-sm text-sm text-slate-600">
                       Thank you for reaching out. Your message has been recorded and will receive a response shortly.
                     </p>
                     <button
                       type="button"
                       onClick={() => setSent(false)}
-                      className="mt-6 rounded-full border border-white/20 px-6 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10"
+                      className="mt-6 rounded-md border border-slate-300 px-6 py-2.5 text-sm font-semibold text-slate-800 transition-colors hover:bg-slate-50"
                     >
                       Send Another Message
                     </button>
@@ -256,7 +257,7 @@ export function Contact() {
                       <input type="text" value={form.organization} onChange={(e) => update('organization', e.target.value)} placeholder="University, company, or agency" className={inputClass} />
                     </Field>
                     <Field label="Inquiry Type">
-                      <select value={form.subject} onChange={(e) => update('subject', e.target.value)} className={`${inputClass} appearance-none bg-slate-900`}>
+                      <select value={form.subject} onChange={(e) => update('subject', e.target.value)} className={`${inputClass} appearance-none`}>
                         {SUBJECTS.map((subject) => (
                           <option key={subject} value={subject}>
                             {subject}
@@ -279,7 +280,7 @@ export function Contact() {
                       <motion.p
                         initial={{ opacity: 0, y: -8 }}
                         animate={{ opacity: 1, y: 0 }}
-                        className="rounded-xl border border-red-500/30 bg-red-500/10 px-4 py-3 text-sm text-red-300"
+                        className="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700"
                       >
                         {error}
                       </motion.p>
@@ -290,7 +291,7 @@ export function Contact() {
                       type="submit"
                       disabled={sending}
                       whileTap={{ scale: 0.97 }}
-                      className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-emerald-500 px-7 py-3.5 text-sm font-semibold text-slate-950 shadow-lg shadow-emerald-500/25 transition-opacity hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 will-change-transform"
+                      className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-md bg-teal-800 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60 will-change-transform"
                     >
                       <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                       {sending ? (
@@ -315,12 +316,12 @@ export function Contact() {
 }
 
 const inputClass =
-  'w-full rounded-xl border border-white/10 bg-slate-900 px-4 py-3 text-sm text-white placeholder-slate-500 outline-none transition-all duration-200 focus:border-emerald-400 focus:ring-2 focus:ring-emerald-400/20';
+  'w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-400">{label}</span>
+      <span className="mb-2 block text-xs font-semibold uppercase tracking-wider text-slate-600">{label}</span>
       {children}
     </label>
   );
@@ -339,12 +340,12 @@ function ContactInfoCard({
 }) {
   const content = (
     <>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-500/15 text-emerald-400">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
         <Icon className="h-5 w-5" />
       </span>
       <span>
-        <span className="block text-xs uppercase tracking-wider text-slate-400">{label}</span>
-        <span className="block text-sm font-semibold text-white">{value}</span>
+        <span className="block text-xs uppercase tracking-wider text-slate-600">{label}</span>
+        <span className="block text-sm font-semibold text-slate-900">{value}</span>
       </span>
     </>
   );
@@ -354,11 +355,11 @@ function ContactInfoCard({
       <motion.a
         href={href}
         whileHover={{ x: 4 }}
-        className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5 transition-colors duration-200 hover:border-emerald-400/40 hover:bg-white/10"
+        className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-200 hover:border-emerald-400 hover:shadow-md"
       >
         {content}
       </motion.a>
     );
   }
-  return <div className="flex items-center gap-4 rounded-2xl border border-white/10 bg-white/5 p-5">{content}</div>;
+  return <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">{content}</div>;
 }

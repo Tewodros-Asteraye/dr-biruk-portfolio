@@ -30,7 +30,9 @@ export type Education = {
   degree: string;
   field: string;
   institution: string;
+  institutionMark: string;
   country: string;
+  flagCode: string;
   year: number;
   description: string;
 };
@@ -40,7 +42,9 @@ export const EDUCATION: Education[] = [
     degree: 'PhD',
     field: 'Business Administration',
     institution: 'LIUTEBM University',
+    institutionMark: 'LIUTEBM',
     country: 'Zambia',
+    flagCode: 'zm',
     year: 2026,
     description:
       'Doctoral research in business administration, focusing on management, entrepreneurship, and organizational transformation.',
@@ -49,7 +53,9 @@ export const EDUCATION: Education[] = [
     degree: 'PhD',
     field: 'Climate Adaptation and Resilience',
     institution: 'Selinus University',
+    institutionMark: 'SELINUS',
     country: 'Italy',
+    flagCode: 'it',
     year: 2023,
     description:
       'Doctoral research on climate change adaptation strategies and resilience-building for vulnerable communities and agricultural systems.',
@@ -58,7 +64,9 @@ export const EDUCATION: Education[] = [
     degree: "Master's",
     field: 'Project Management',
     institution: 'Postgraduate Studies',
+    institutionMark: 'PG',
     country: 'Ethiopia',
+    flagCode: 'et',
     year: 2018,
     description:
       'Advanced training in project planning, execution, monitoring, and evaluation for development and business projects.',
@@ -67,7 +75,9 @@ export const EDUCATION: Education[] = [
     degree: 'MBA',
     field: 'Master of Business Administration',
     institution: 'Select College',
+    institutionMark: 'SC',
     country: 'Ethiopia',
+    flagCode: 'et',
     year: 2016,
     description:
       'Comprehensive business education covering strategy, finance, marketing, and leadership.',
@@ -76,7 +86,9 @@ export const EDUCATION: Education[] = [
     degree: "Bachelor's",
     field: 'Management',
     institution: 'Jimma University',
+    institutionMark: 'JU',
     country: 'Ethiopia',
+    flagCode: 'et',
     year: 2007,
     description:
       'Foundational education in management principles, organizational behavior, and business administration.',
@@ -158,21 +170,22 @@ export type VisitedCountry = {
   lat: number;
   lng: number;
   purpose: string;
+  flagCode: string;
 };
 
 export const VISITED_COUNTRIES: VisitedCountry[] = [
-  { name: 'Ethiopia', lat: 9.0, lng: 38.7, purpose: 'Home base — academic, research, and business leadership' },
-  { name: 'Zambia', lat: -15.4, lng: 28.3, purpose: 'Doctoral studies, LIUTEBM University' },
-  { name: 'Italy', lat: 41.9, lng: 12.5, purpose: 'Doctoral studies, Selinus University' },
-  { name: 'Kenya', lat: -1.3, lng: 36.8, purpose: 'Regional conferences and institutional networking' },
-  { name: 'United Arab Emirates', lat: 24.5, lng: 54.4, purpose: 'Business development and investment meetings' },
-  { name: 'China', lat: 39.9, lng: 116.4, purpose: 'Agricultural mechanization and technology partnerships' },
-  { name: 'Netherlands', lat: 52.4, lng: 4.9, purpose: 'Agribusiness and greenhouse technology exposure' },
-  { name: 'Germany', lat: 52.5, lng: 13.4, purpose: 'Renewable energy and biogas technology study visits' },
-  { name: 'South Africa', lat: -26.2, lng: 28.0, purpose: 'Academic collaboration and business engagement' },
-  { name: 'Rwanda', lat: -1.95, lng: 30.06, purpose: 'Development partnerships and regional cooperation' },
-  { name: 'Turkey', lat: 39.9, lng: 32.85, purpose: 'Trade missions and business networking' },
-  { name: 'India', lat: 28.6, lng: 77.2, purpose: 'Poultry and agribusiness technology exchange' },
+  { name: 'Ethiopia', lat: 9.0, lng: 38.7, purpose: 'Home base — academic, research, and business leadership', flagCode: 'et' },
+  { name: 'Zambia', lat: -15.4, lng: 28.3, purpose: 'Doctoral studies, LIUTEBM University', flagCode: 'zm' },
+  { name: 'Italy', lat: 41.9, lng: 12.5, purpose: 'Doctoral studies, Selinus University', flagCode: 'it' },
+  { name: 'Kenya', lat: -1.3, lng: 36.8, purpose: 'Regional conferences and institutional networking', flagCode: 'ke' },
+  { name: 'United Arab Emirates', lat: 24.5, lng: 54.4, purpose: 'Business development and investment meetings', flagCode: 'ae' },
+  { name: 'China', lat: 39.9, lng: 116.4, purpose: 'Agricultural mechanization and technology partnerships', flagCode: 'cn' },
+  { name: 'Netherlands', lat: 52.4, lng: 4.9, purpose: 'Agribusiness and greenhouse technology exposure', flagCode: 'nl' },
+  { name: 'Germany', lat: 52.5, lng: 13.4, purpose: 'Renewable energy and biogas technology study visits', flagCode: 'de' },
+  { name: 'South Africa', lat: -26.2, lng: 28.0, purpose: 'Academic collaboration and business engagement', flagCode: 'za' },
+  { name: 'Rwanda', lat: -1.95, lng: 30.06, purpose: 'Development partnerships and regional cooperation', flagCode: 'rw' },
+  { name: 'Turkey', lat: 39.9, lng: 32.85, purpose: 'Trade missions and business networking', flagCode: 'tr' },
+  { name: 'India', lat: 28.6, lng: 77.2, purpose: 'Poultry and agribusiness technology exchange', flagCode: 'in' },
 ];
 
 export type Company = {

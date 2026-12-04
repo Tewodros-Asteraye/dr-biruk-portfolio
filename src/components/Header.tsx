@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { Menu, X } from 'lucide-react';
-import { NAV_LINKS, PROFILE } from '@/data/content';
+import { NAV_LINKS } from '@/data/content';
 import { useActiveSection } from '@/hooks/useReveal';
 import { useMagnetic } from '@/hooks/usePointer';
 import { EASE } from '@/components/motion';
@@ -33,8 +33,8 @@ export function Header() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, ease: EASE, delay: 0.4 }}
-      className={`fixed inset-x-0 top-0 z-[60] transition-all duration-500 ${
-        solid ? 'bg-white/85 shadow-lg shadow-slate-900/[0.06] backdrop-blur-xl' : 'bg-transparent'
+      className={`fixed inset-x-0 top-0 z-[60] border-b border-teal-900/10 bg-[#bed9d6]/95 backdrop-blur-xl transition-all duration-500 ${
+        solid ? 'shadow-md shadow-slate-900/[0.06]' : ''
       }`}
     >
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
@@ -54,44 +54,26 @@ export function Header() {
               />
             </motion.span>
             <span className="hidden text-left sm:block">
-              <span
-                className={`block text-sm font-semibold leading-tight transition-colors duration-500 ${
-                  solid ? 'text-slate-900' : 'text-white'
-                }`}
-              >
+              <span className="block text-sm font-semibold leading-tight text-slate-900">
                 Dr. Biruk Tesfaye Alemu
               </span>
-              <span
-                className={`block text-xs leading-tight transition-colors duration-500 ${
-                  solid ? 'text-emerald-700' : 'text-emerald-300'
-                }`}
-              >
+              <span className="block text-xs leading-tight text-teal-800">
                 Academic · Researcher · Entrepreneur
               </span>
             </span>
           </button>
 
-          <nav className="hidden items-center gap-0.5 rounded-full border p-1 lg:flex" style={{ borderColor: solid ? 'rgb(226 232 240)' : 'rgba(255,255,255,0.12)', background: solid ? 'rgba(255,255,255,0.6)' : 'rgba(255,255,255,0.04)', backdropFilter: 'blur(12px)' }}>
+          <nav className="hidden items-center gap-0 lg:flex">
             {NAV_LINKS.map((link) => (
               <button
                 key={link.id}
                 type="button"
                 onClick={() => go(link.id)}
-                className={`relative rounded-full px-3.5 py-2 text-sm font-medium transition-colors duration-300 ${
-                  solid
-                    ? active === link.id ? 'text-white' : 'text-slate-600 hover:text-slate-900'
-                    : active === link.id ? 'text-slate-950' : 'text-white/80 hover:text-white'
+                className={`relative rounded px-1.5 py-2 text-xs transition-colors duration-300 ${
+                  active === link.id ? 'font-semibold text-teal-900' : 'font-medium text-slate-700 hover:text-teal-900'
                 }`}
               >
-                {active === link.id && (
-                  <motion.span
-                    layoutId="nav-pill"
-                    className="absolute inset-0 rounded-full"
-                    style={{ background: solid ? 'rgb(5 150 105)' : 'rgb(52 211 153)' }}
-                    transition={{ type: 'spring', stiffness: 350, damping: 30 }}
-                  />
-                )}
-                <span className="relative z-10">{link.label}</span>
+                {link.label}
               </button>
             ))}
           </nav>
@@ -101,7 +83,7 @@ export function Header() {
               ref={ctaRef}
               type="button"
               onClick={() => go('contact')}
-              className="hidden inline-flex items-center rounded-full bg-emerald-700 px-5 py-2.5 text-sm font-semibold text-white shadow-md shadow-emerald-900/20 transition-all duration-200 hover:-translate-y-0.5 hover:bg-emerald-600 hover:shadow-lg lg:inline-flex will-change-transform"
+              className="hidden items-center rounded-md bg-teal-800 px-4 py-2.5 text-xs font-semibold text-white shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:bg-teal-700 lg:inline-flex will-change-transform"
             >
               Work With Me
             </button>
@@ -109,9 +91,7 @@ export function Header() {
               type="button"
               onClick={() => setMenuOpen((v) => !v)}
               aria-label="Toggle menu"
-              className={`inline-flex h-10 w-10 items-center justify-center rounded-xl transition-colors lg:hidden ${
-                solid ? 'text-slate-900 hover:bg-slate-100' : 'text-white hover:bg-white/10'
-              }`}
+              className="inline-flex h-10 w-10 items-center justify-center rounded-md text-slate-900 transition-colors hover:bg-white/40 lg:hidden"
             >
               {menuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
             </button>
@@ -126,7 +106,7 @@ export function Header() {
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
             transition={{ duration: 0.45, ease: EASE }}
-            className="overflow-hidden border-t border-slate-100 bg-white/95 backdrop-blur-xl lg:hidden"
+            className="overflow-hidden border-t border-teal-900/10 bg-[#bed9d6]/98 backdrop-blur-xl lg:hidden"
           >
             <div className="space-y-1 px-4 pb-6 pt-2">
               {NAV_LINKS.map((link, i) => (

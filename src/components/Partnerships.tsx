@@ -1,9 +1,20 @@
-import { motion } from 'framer-motion';
+import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { PARTNER_TYPES } from '@/data/content';
 import { EASE, StaggerGroup, StaggerItem, WordReveal } from '@/components/motion';
 
+const INSTITUTIONS = [
+  { name: 'Wolaita Sodo University', field: 'Higher education', logo: '/partner-wsu.png', prominent: true },
+  { name: 'World Bank', field: 'Development finance', logo: '/partner-worldbank.png' },
+  { name: 'UN Environment Programme (UNEP)', field: 'Environmental programme', logo: '/partner-unep.jpg' },
+  { name: 'United Nations Development Programme (UNDP)', field: 'International development', logo: '/partner-undp.png' },
+  { name: 'Ethiopian Ministry of Planning and Development', field: 'National development', logo: '/partner-mopd.png' },
+  { name: 'Ethiopian Ministry of Agriculture', field: 'Public service', logo: '/partner-moa.png' },
+  { name: 'International Livestock Research Institute (ILRI)', field: 'Agricultural research', logo: '/partner-ilri.png' },
+];
+
 export function Partnerships() {
+  const reducedMotion = useReducedMotion();
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (
@@ -56,6 +67,44 @@ export function Partnerships() {
               </StaggerItem>
             ))}
           </StaggerGroup>
+        </div>
+
+        <div className="mt-20">
+          <div className="mb-7 text-center">
+            <p className="text-xs font-semibold uppercase tracking-[0.22em] text-emerald-800">Institutional Experience</p>
+            <h3 className="mt-3 font-display text-2xl font-semibold text-slate-900 sm:text-3xl">
+              Working Across Institutions
+            </h3>
+            <p className="mx-auto mt-3 max-w-2xl text-slate-600">
+              Professional engagement across academia, public service, international development, and agricultural research.
+            </p>
+          </div>
+
+          <div className="group relative overflow-hidden border-y border-slate-200 py-5" role="region" aria-label="Institutions Dr. Biruk has worked with">
+            <motion.div
+              className="flex w-max gap-4"
+              animate={reducedMotion ? { x: 0 } : { x: ['0%', '-50%'] }}
+              transition={reducedMotion ? undefined : { duration: 36, ease: 'linear', repeat: Infinity }}
+            >
+              {[...INSTITUTIONS, ...INSTITUTIONS].map((institution, index) => (
+                <div
+                  key={`${institution.name}-${index}`}
+                  aria-hidden={index >= INSTITUTIONS.length}
+                  className="flex min-h-48 w-64 shrink-0 flex-col items-center rounded-xl border border-slate-200 bg-white px-4 py-4 text-center shadow-sm sm:w-72"
+                >
+                  <img
+                    src={institution.logo}
+                    alt={`${institution.name} logo`}
+                    loading="lazy"
+                    decoding="async"
+                    className={`object-contain ${institution.prominent ? 'h-24 max-w-[12rem]' : 'h-20 max-w-[12rem]'}`}
+                  />
+                  <span className="mt-2 block text-[10px] font-semibold uppercase tracking-wider text-emerald-800">{institution.field}</span>
+                  <span className="mt-1 block text-sm font-semibold leading-snug text-slate-900">{institution.name}</span>
+                </div>
+              ))}
+            </motion.div>
+          </div>
         </div>
       </div>
     </section>

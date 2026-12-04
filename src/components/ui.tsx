@@ -24,15 +24,16 @@ export function SectionHeading({ eyebrow, title, description, align = 'center', 
     >
       <motion.span
         variants={{ hidden: { opacity: 0, y: 18, scale: 0.95 }, visible: { opacity: 1, y: 0, scale: 1, transition: { duration: 0.7, ease: EASE } } }}
-        className={`inline-block rounded-full border px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] ${
-          dark ? 'border-emerald-500/30 bg-emerald-500/10 text-emerald-300' : 'border-emerald-200 bg-emerald-100/70 text-emerald-700'
+        className={`inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] ${
+          dark ? 'text-emerald-300' : 'text-emerald-800'
         }`}
       >
+        <span className="h-px w-8 bg-emerald-500" aria-hidden="true" />
         {eyebrow}
       </motion.span>
       <motion.h2
         variants={{ hidden: { opacity: 0, y: 30 }, visible: { opacity: 1, y: 0, transition: { duration: 0.9, ease: EASE } } }}
-        className={`mt-5 font-display text-3xl font-bold leading-tight sm:text-4xl lg:text-5xl ${dark ? 'text-white' : 'text-slate-900'}`}
+        className={`mt-5 font-display text-3xl font-semibold leading-tight sm:text-4xl lg:text-5xl ${dark ? 'text-white' : 'text-slate-900'}`}
       >
         {title}
       </motion.h2>
