@@ -31,6 +31,7 @@ export type Education = {
   field: string;
   institution: string;
   institutionMark: string;
+  logo?: string;
   country: string;
   flagCode: string;
   year: number;
@@ -54,6 +55,7 @@ export const EDUCATION: Education[] = [
     field: 'Climate Adaptation and Resilience',
     institution: 'Selinus University',
     institutionMark: 'SELINUS',
+    logo: '/selinus-university.avif',
     country: 'Italy',
     flagCode: 'it',
     year: 2023,
@@ -76,6 +78,7 @@ export const EDUCATION: Education[] = [
     field: 'Master of Business Administration',
     institution: 'Select College',
     institutionMark: 'SC',
+    logo: '/select-college.jpg',
     country: 'Ethiopia',
     flagCode: 'et',
     year: 2016,
@@ -87,6 +90,7 @@ export const EDUCATION: Education[] = [
     field: 'Management',
     institution: 'Jimma University',
     institutionMark: 'JU',
+    logo: '/jimma-university.png',
     country: 'Ethiopia',
     flagCode: 'et',
     year: 2007,

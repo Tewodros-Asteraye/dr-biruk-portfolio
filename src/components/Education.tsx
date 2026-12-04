@@ -60,14 +60,26 @@ export function Education() {
                     {edu.degree} in {edu.field}
                   </h3>
                   <div className={`mt-4 flex items-center gap-3 ${isLeft ? 'sm:flex-row-reverse' : ''}`}>
-                    <span
-                      aria-hidden="true"
-                      className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 font-display font-bold text-emerald-800 shadow-sm"
-                    >
-                      <span className={edu.institutionMark.length > 4 ? 'text-[10px] tracking-tight' : 'text-lg'}>
-                        {edu.institutionMark}
+                    {edu.logo ? (
+                      <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-xl border border-slate-200 bg-white p-1 shadow-sm">
+                        <img
+                          src={edu.logo}
+                          alt={`${edu.institution} logo`}
+                          loading="lazy"
+                          decoding="async"
+                          className="h-full w-full object-contain"
+                        />
                       </span>
-                    </span>
+                    ) : (
+                      <span
+                        aria-hidden="true"
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 font-display font-bold text-emerald-800 shadow-sm"
+                      >
+                        <span className={edu.institutionMark.length > 4 ? 'text-[10px] tracking-tight' : 'text-lg'}>
+                          {edu.institutionMark}
+                        </span>
+                      </span>
+                    )}
                     <div className={`min-w-0 ${isLeft ? 'sm:text-right' : ''}`}>
                       <p className="font-semibold text-slate-900">{edu.institution}</p>
                       <p className={`mt-1 flex items-center gap-1.5 text-xs font-medium text-emerald-700 ${isLeft ? 'sm:justify-end' : ''}`}>
