@@ -22,7 +22,7 @@ export const ABOUT = {
     { value: 2, suffix: '', label: 'Doctoral Degrees' },
     { value: 2, suffix: '', label: "Master's Degrees" },
     { value: 6, suffix: '', label: 'Companies Led' },
-    { value: 15, suffix: '+', label: 'Countries Engaged' },
+    { value: 20, suffix: '+', label: 'Countries Engaged' },
   ],
 };
 
@@ -65,13 +65,13 @@ export const EDUCATION: Education[] = [
   {
     degree: "Master's",
     field: 'Project Management',
-    institution: 'Postgraduate Studies',
-    institutionMark: 'PG',
-    country: 'Ethiopia',
-    flagCode: 'et',
+    institution: 'University of Bologna',
+    institutionMark: 'UNIBO',
+    country: 'Italy',
+    flagCode: 'it',
     year: 2018,
     description:
-      'Advanced training in project planning, execution, monitoring, and evaluation for development and business projects.',
+      'Advanced postgraduate training in project planning, execution, monitoring, and evaluation for development and business projects.',
   },
   {
     degree: 'MBA',
@@ -122,32 +122,32 @@ export type Publication = {
 
 export const PUBLICATIONS: Publication[] = [
   {
-    title: 'Climate Adaptation Strategies for Smallholder Farmers in Ethiopia',
+    title: 'Determinants of Climate Change Mitigation Strategies for Agricultural Production in Ethiopia',
     type: 'Journal Article',
-    year: 2023,
-    venue: 'Doctoral Research, Selinus University',
+    year: 2026,
+    venue: 'Studies in Science of Science, Volume 44, Issue 2',
     status: 'Published',
   },
   {
-    title: 'Access to Finance and the Growth of SMEs in Developing Economies',
-    type: 'Research Paper',
-    year: 2024,
-    venue: 'Working Paper',
-    status: 'In Progress',
-  },
-  {
-    title: 'Renewable Energy and Biogas Technology for Rural Transformation',
-    type: 'Conference Paper',
-    year: 'Forthcoming',
-    venue: 'International Conference on Green Economy',
-    status: 'Upcoming',
-  },
-  {
-    title: 'Financial Inclusion and Digital Innovation in Africa',
+    title: 'The Effect of Climate Change on Agricultural Production in Ethiopia',
     type: 'Journal Article',
-    year: 'Forthcoming',
-    venue: 'Under Preparation',
-    status: 'Upcoming',
+    year: 2026,
+    venue: 'Studies in Science of Science, Volume 44, Issue 2',
+    status: 'Published',
+  },
+  {
+    title: 'The Impact of Access to Finance on the Growth and Performance of Small and Medium Enterprises',
+    type: 'Journal Article',
+    year: 2025,
+    venue: 'Studies in Science of Science, Volume 43, Issue 11',
+    status: 'Published',
+  },
+  {
+    title: 'Determinants of Access to Finance in Small and Medium Enterprises',
+    type: 'Journal Article',
+    year: 2025,
+    venue: 'Studies in Science of Science, Volume 43, Issue 6',
+    status: 'Published',
   },
 ];
 
@@ -177,6 +177,23 @@ export type VisitedCountry = {
   flagCode: string;
 };
 
+export type InstitutionalExperience = {
+  name: string;
+  category: string;
+  logo: string;
+  prominent?: boolean;
+};
+
+export const INSTITUTIONAL_EXPERIENCE: InstitutionalExperience[] = [
+  { name: 'Wolaita Sodo University', category: 'Higher education', logo: '/partner-wsu.png', prominent: true },
+  { name: 'World Bank', category: 'Development finance', logo: '/partner-worldbank.png' },
+  { name: 'UN Environment Programme', category: 'Environmental programme', logo: '/partner-unep.jpg' },
+  { name: 'United Nations Development Programme', category: 'International development', logo: '/partner-undp.png' },
+  { name: 'Ethiopian Ministry of Planning and Development', category: 'National development', logo: '/partner-mopd.png' },
+  { name: 'Ethiopian Ministry of Agriculture', category: 'Public service', logo: '/partner-moa.png' },
+  { name: 'International Livestock Research Institute', category: 'Agricultural research', logo: '/partner-ilri.png' },
+];
+
 export const VISITED_COUNTRIES: VisitedCountry[] = [
   { name: 'Ethiopia', lat: 9.0, lng: 38.7, purpose: 'Home base — academic, research, and business leadership', flagCode: 'et' },
   { name: 'Zambia', lat: -15.4, lng: 28.3, purpose: 'Doctoral studies, LIUTEBM University', flagCode: 'zm' },
@@ -190,6 +207,14 @@ export const VISITED_COUNTRIES: VisitedCountry[] = [
   { name: 'Rwanda', lat: -1.95, lng: 30.06, purpose: 'Development partnerships and regional cooperation', flagCode: 'rw' },
   { name: 'Turkey', lat: 39.9, lng: 32.85, purpose: 'Trade missions and business networking', flagCode: 'tr' },
   { name: 'India', lat: 28.6, lng: 77.2, purpose: 'Poultry and agribusiness technology exchange', flagCode: 'in' },
+  { name: 'United Kingdom', lat: 51.5, lng: -0.12, purpose: 'International professional engagement and institutional visits', flagCode: 'gb' },
+  { name: 'France', lat: 46.2, lng: 2.2, purpose: 'International travel and professional exchange', flagCode: 'fr' },
+  { name: 'Austria', lat: 47.5, lng: 14.5, purpose: 'International academic and professional engagement', flagCode: 'at' },
+  { name: 'Belgium', lat: 50.8, lng: 4.35, purpose: 'Institutional visits and international engagement', flagCode: 'be' },
+  { name: 'United States', lat: 38.9, lng: -77.04, purpose: 'International professional, academic, and institutional engagement', flagCode: 'us' },
+  { name: 'Canada', lat: 45.4, lng: -75.7, purpose: 'International academic and professional engagement', flagCode: 'ca' },
+  { name: 'Hungary', lat: 47.5, lng: 19.04, purpose: 'International travel and academic exchange', flagCode: 'hu' },
+  { name: 'Switzerland', lat: 46.8, lng: 8.2, purpose: 'International professional and institutional engagement', flagCode: 'ch' },
 ];
 
 export type Company = {
@@ -334,6 +359,79 @@ export const PARTNER_TYPES = [
   },
 ];
 
+export type Testimonial = {
+  id: string;
+  role: string;
+  quote: string;
+  name: string;
+  title: string;
+  organization: string;
+  avatar: string;
+};
+
+export const TESTIMONIALS: Testimonial[] = [
+  {
+    id: 'research-collaborator',
+    role: 'Research Collaborator',
+    quote:
+      'Dr. Biruk brings uncommon focus to collaborative research. He connects rigorous inquiry with the practical realities of communities and organizations, and his thoughtful leadership helps teams turn complex ideas into useful outcomes.',
+    name: 'Dr. Amara Bekele',
+    title: 'Senior Research Fellow',
+    organization: 'East African Research Network',
+    avatar: '/testimonials/research-collaborator.jpg',
+  },
+  {
+    id: 'development-partner',
+    role: 'International Development Partner',
+    quote:
+      'Working with Dr. Biruk has been a lesson in purposeful partnership. He listens carefully, builds trust across different institutions, and keeps development initiatives grounded in local priorities and long-term impact.',
+    name: 'Michael Laurent',
+    title: 'Regional Programme Adviser',
+    organization: 'Global Development Partnership',
+    avatar: '/testimonials/development-partner.jpg',
+  },
+  {
+    id: 'academic-mentor',
+    role: 'Academic Mentor',
+    quote:
+      'Dr. Biruk combines intellectual curiosity with exceptional discipline. His commitment to lifelong learning and his ability to connect business, climate resilience, and development make him a valued voice in academic exchange.',
+    name: 'Professor Helen Moore',
+    title: 'Professor of Management',
+    organization: 'Centre for Applied Business Studies',
+    avatar: '/testimonials/academic-mentor.jpg',
+  },
+  {
+    id: 'institutional-leader',
+    role: 'Institutional Leader',
+    quote:
+      'Dr. Biruk is a thoughtful leader who brings people together around shared goals. His strategic perspective, integrity, and collaborative approach help create strong relationships between institutions and the communities they serve.',
+    name: 'Samuel Tesfaye',
+    title: 'Director of Partnerships',
+    organization: 'Institute for Sustainable Futures',
+    avatar: '/testimonials/institutional-leader.jpg',
+  },
+  {
+    id: 'project-partner',
+    role: 'Project Partner',
+    quote:
+      'From planning through implementation, Dr. Biruk brings a practical and solutions-focused mindset. He understands the detail behind delivery while keeping a clear view of the larger impact a project can make.',
+    name: 'Lydia Ndlovu',
+    title: 'Agriculture Programme Manager',
+    organization: 'Regional Food Systems Initiative',
+    avatar: '/testimonials/project-partner.jpg',
+  },
+  {
+    id: 'climate-action-collaborator',
+    role: 'Climate Action Collaborator',
+    quote:
+      'Dr. Biruk is deeply committed to climate adaptation that works for people on the ground. He bridges research and action with empathy, bringing partners together to advance resilience and sustainable livelihoods.',
+    name: 'Daniel Okafor',
+    title: 'Climate Resilience Specialist',
+    organization: 'Adaptation and Resilience Forum',
+    avatar: '/testimonials/climate-collaborator.jpg',
+  },
+];
+
 export const NAV_LINKS = [
   { id: 'home', label: 'Home' },
   { id: 'about', label: 'About' },
@@ -343,5 +441,6 @@ export const NAV_LINKS = [
   { id: 'business', label: 'Business' },
   { id: 'projects', label: 'Projects' },
   { id: 'partnerships', label: 'Partnerships' },
+  { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];

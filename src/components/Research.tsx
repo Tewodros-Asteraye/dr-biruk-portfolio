@@ -10,6 +10,29 @@ const STATUS_STYLES: Record<string, string> = {
   Upcoming: 'border-sky-200 bg-sky-50 text-sky-800',
 };
 
+const PUBLICATION_CERTIFICATES = [
+  {
+    image: '/publication-climate-mitigation.jpeg',
+    title: 'Determinants of Climate Change Mitigation Strategies',
+    detail: 'Volume 44, Issue 2 · 2026',
+  },
+  {
+    image: '/publication-climate-agriculture.jpeg',
+    title: 'The Effect of Climate Change on Agricultural Production',
+    detail: 'Volume 44, Issue 2 · 2026',
+  },
+  {
+    image: '/publication-finance-growth.jpeg',
+    title: 'The Impact of Access to Finance on SME Growth',
+    detail: 'Volume 43, Issue 11 · 2025',
+  },
+  {
+    image: '/publication-finance-smes.jpeg',
+    title: 'Determinants of Access to Finance in SMEs',
+    detail: 'Volume 43, Issue 6 · 2025',
+  },
+] as const;
+
 export function Research() {
   return (
     <Section id="research" tone="light" decorative>
@@ -80,6 +103,49 @@ export function Research() {
             </StaggerItem>
           ))}
         </StaggerGroup>
+      </div>
+
+      <div className="mt-16">
+        <motion.h3
+          initial={{ opacity: 0, x: -24 }}
+          whileInView={{ opacity: 1, x: 0 }}
+          viewport={{ once: true }}
+          transition={{ duration: 0.8, ease: EASE }}
+          className="flex items-center gap-2 text-sm font-semibold uppercase tracking-[0.2em] text-emerald-800"
+        >
+          <Sparkles className="h-4 w-4" /> Publication Certificates
+        </motion.h3>
+        <div className="mt-6 grid gap-5 sm:grid-cols-2">
+          {PUBLICATION_CERTIFICATES.map((certificate, i) => (
+            <motion.a
+              key={certificate.image}
+              href={certificate.image}
+              target="_blank"
+              rel="noreferrer"
+              initial={{ opacity: 0, y: 32 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.7, ease: EASE, delay: i * 0.08 }}
+              whileHover={{ y: -6 }}
+              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition-shadow hover:border-emerald-300 hover:shadow-lg"
+              aria-label={`View publication certificate: ${certificate.title}`}
+            >
+              <div className="aspect-[4/3] overflow-hidden bg-slate-100">
+                <img
+                  src={certificate.image}
+                  alt={`Publication certificate for ${certificate.title}`}
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-contain transition-transform duration-700 group-hover:scale-[1.02]"
+                />
+              </div>
+              <div className="px-5 py-4">
+                <h4 className="font-semibold leading-snug text-slate-900 group-hover:text-emerald-800">{certificate.title}</h4>
+                <p className="mt-1.5 text-sm text-slate-600">{certificate.detail}</p>
+              </div>
+            </motion.a>
+          ))}
+        </div>
       </div>
 
       <div className="mt-16">

@@ -29,13 +29,11 @@ export function Reveal({
   delay = 0,
   y = 40,
   className,
-  once = true,
 }: {
   children: ReactNode;
   delay?: number;
   y?: number;
   className?: string;
-  once?: boolean;
 }) {
   const { ref, visible, reduced } = useInViewOnce();
   return (

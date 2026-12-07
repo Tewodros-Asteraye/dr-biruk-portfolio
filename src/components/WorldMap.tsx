@@ -3,8 +3,8 @@ import { Globe2, MapPin } from 'lucide-react';
 import { VISITED_COUNTRIES } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
 
-const LNG_MIN = -20;
-const LNG_MAX = 130;
+const LNG_MIN = -130;
+const LNG_MAX = 150;
 const LAT_MIN = -40;
 const LAT_MAX = 60;
 
