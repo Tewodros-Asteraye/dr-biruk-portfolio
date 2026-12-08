@@ -1,21 +1,11 @@
 import { motion } from 'framer-motion';
 import { CheckCircle2 } from 'lucide-react';
-import { PROJECTS } from '@/data/content';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE, StaggerGroup, StaggerItem } from '@/components/motion';
-
-const ACHIEVEMENTS = [
-  'Climate change adaptation and resilience projects',
-  'Biogas and renewable energy development',
-  'Sustainable agriculture and integrated farming',
-  'Agricultural mechanization and poultry development',
-  'Honey and beeswax processing',
-  'Financial technology and business innovation',
-  'Green economy and circular bioeconomy initiatives',
-  'Academic, research, and development partnerships',
-];
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 export function Projects() {
+  const { content: { projects: PROJECTS, contributions: ACHIEVEMENTS } } = usePortfolioData();
   return (
     <Section id="projects" tone="light" decorative>
       <SectionHeading

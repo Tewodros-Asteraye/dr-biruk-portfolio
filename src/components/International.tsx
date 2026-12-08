@@ -1,10 +1,12 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { Building2, ChevronLeft, ChevronRight, GraduationCap, Handshake, Users, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { VISITED_COUNTRIES } from '@/data/content';
+import { usePortfolioData } from '@/context/usePortfolioData';
+import { GALLERY_CATEGORIES, type GalleryFilter, type GalleryStory } from '@/data/gallery';
 import { Section, SectionHeading } from '@/components/ui';
 import { WorldMap } from '@/components/WorldMap';
 import { EASE } from '@/components/motion';
+import { CountryFlag } from '@/components/CountryFlag';
 
 const EXPERIENCE_TYPES = [
   { icon: GraduationCap, title: 'International Research & Academic Engagement', text: 'Doctoral studies and scholarly collaboration across Africa and Europe.' },
@@ -13,170 +15,11 @@ const EXPERIENCE_TYPES = [
   { icon: Handshake, title: 'Global Institutional Collaboration', text: 'Building academic and development partnerships across continents.' },
 ];
 
-const COUNTRY_ROWS = [VISITED_COUNTRIES.slice(0, 6), VISITED_COUNTRIES.slice(6)];
-
-const GALLERY_CATEGORIES = [
-  'All',
-  'Agriculture & Fieldwork',
-  'Academic & Events',
-  'International & Professional',
-] as const;
-
-type GalleryCategory = (typeof GALLERY_CATEGORIES)[number];
-type PhotoCategory = Exclude<GalleryCategory, 'All'>;
-
-type StoryPhoto = { image: string; alt: string };
-type Story = { title: string; description: string; category: PhotoCategory; photos: StoryPhoto[] };
-
-const GALLERY: Story[] = [
-  {
-    title: 'LIUTEBM Doctoral Milestone',
-    description: 'Academic achievement and doctoral regalia marking Dr. Biruk’s engagement with higher education and business administration.',
-    category: 'Academic & Events',
-    photos: [
-      { image: '/gallery/biruk-liutebm-regalia.jpeg', alt: 'Dr. Biruk in doctoral academic regalia at LIUTEBM' },
-      { image: '/gallery/biruk48.jpeg', alt: 'Dr. Biruk wearing academic regalia' },
-    ],
-  },
-  {
-    title: 'University Celebration',
-    description: 'Celebrating academic community, scholarly achievement, and the shared journey of graduates and faculty.',
-    category: 'Academic & Events',
-    photos: [
-      { image: '/gallery/biruk25.jpeg', alt: 'Dr. Biruk with attendees at a university celebration' },
-      { image: '/gallery/biruk20.jpeg', alt: 'Attendees in academic regalia at a ceremony' },
-      { image: '/gallery/biruk8.jpeg', alt: 'Dr. Biruk with attendees at an academic gathering' },
-    ],
-  },
-  {
-    title: 'Professional & Academic Gatherings',
-    description: 'Conversations and networking moments with colleagues across academic, professional, and institutional forums.',
-    category: 'Academic & Events',
-    photos: [
-      { image: '/gallery/biruk37.jpeg', alt: 'Dr. Biruk with colleagues at an event' },
-      { image: '/gallery/biruk36.jpeg', alt: 'Dr. Biruk and colleagues at a gathering' },
-      { image: '/gallery/biruk18.jpeg', alt: 'Participants at a professional meeting' },
-      { image: '/gallery/biruk7.jpeg', alt: 'Attendees gathered at a professional event' },
-    ],
-  },
-  {
-    title: 'International Institutions in Belgium',
-    description: 'Professional visits and institutional engagement in Brussels, Belgium.',
-    category: 'International & Professional',
-    photos: [
-      { image: '/gallery/biruk-brussels.jpeg', alt: 'Dr. Biruk in Brussels' },
-      { image: '/gallery/biruk-belgium-institution.jpeg', alt: 'Dr. Biruk outside an institutional building in Belgium' },
-      { image: '/gallery/biruk27.jpeg', alt: 'Dr. Biruk visiting a European institutional building' },
-      { image: '/gallery/biruk26.jpeg', alt: 'Dr. Biruk at an international institutional site' },
-    ],
-  },
-  {
-    title: 'Paris & European Engagement',
-    description: 'International travel and professional exchange connecting academic and institutional interests across Europe.',
-    category: 'International & Professional',
-    photos: [
-      { image: '/gallery/biruk-eiffel-tower.jpeg', alt: 'Dr. Biruk near the Eiffel Tower in Paris' },
-      { image: '/biruk-paris.png', alt: 'Dr. Biruk visiting the Eiffel Tower in Paris' },
-      { image: '/gallery/biruk-international-street.jpeg', alt: 'Dr. Biruk in an international city street' },
-    ],
-  },
-  {
-    title: 'United States Institutional Visit',
-    description: 'Engagement in Washington, D.C., including visits connected to public policy and international professional exchange.',
-    category: 'International & Professional',
-    photos: [
-      { image: '/biruk-capitol.png', alt: 'Dr. Biruk visiting the United States Capitol' },
-      { image: '/biruk-capitol-portrait.png', alt: 'Dr. Biruk in front of the United States Capitol' },
-    ],
-  },
-  {
-    title: 'International Professional Forums',
-    description: 'Participation in exhibitions, professional events, and international networking opportunities.',
-    category: 'International & Professional',
-    photos: [
-      { image: '/gallery/biruk-international-event.jpeg', alt: 'Dr. Biruk at an international professional event' },
-      { image: '/gallery/biruk46.jpeg', alt: 'Dr. Biruk at an agribusiness exhibition' },
-      { image: '/biruk-professional-event.png', alt: 'Dr. Biruk at a professional event' },
-      { image: '/gallery/biruk35.jpeg', alt: 'Dr. Biruk during an international visit' },
-      { image: '/gallery/biruk24.jpeg', alt: 'Dr. Biruk on a visit to London' },
-    ],
-  },
-  {
-    title: 'Trade & Agribusiness Exhibition',
-    description: 'Exploring trade, coffee, technology, and agribusiness partnerships through international exhibition engagement.',
-    category: 'International & Professional',
-    photos: [
-      { image: '/gallery/biruk23.jpeg', alt: 'Dr. Biruk at a coffee trade exhibition' },
-      { image: '/gallery/biruk22.jpeg', alt: 'Attendees at an agribusiness trade exhibition' },
-      { image: '/gallery/biruk21.jpeg', alt: 'Dr. Biruk at a business exhibition booth' },
-    ],
-  },
-  {
-    title: 'Poultry & Integrated Farming',
-    description: 'Field visits documenting poultry enterprises and integrated agricultural production systems.',
-    category: 'Agriculture & Fieldwork',
-    photos: [
-      { image: '/gallery/biruk49.jpeg', alt: 'Poultry-farm building' },
-      { image: '/gallery/biruk47.jpeg', alt: 'Poultry production buildings' },
-      { image: '/gallery/biruk29.jpeg', alt: 'Poultry production facility' },
-    ],
-  },
-  {
-    title: 'Rural Landscape & Environmental Visits',
-    description: 'Field engagement across rural landscapes, water resources, environmental restoration, and community settings.',
-    category: 'Agriculture & Fieldwork',
-    photos: [
-      { image: '/gallery/biruk45.jpeg', alt: 'Dr. Biruk on an environmental site visit' },
-      { image: '/gallery/biruk44.jpeg', alt: 'Field team gathered outdoors' },
-      { image: '/gallery/biruk43.jpeg', alt: 'Rural road and development site' },
-      { image: '/gallery/biruk42.jpeg', alt: 'Team visiting a landscape restoration site' },
-      { image: '/gallery/biruk31.jpeg', alt: 'Dr. Biruk at a rural site near water' },
-    ],
-  },
-  {
-    title: 'Crop Production & Field Assessment',
-    description: 'Direct crop inspection, seed review, and field assessment supporting sustainable and productive agriculture.',
-    category: 'Agriculture & Fieldwork',
-    photos: [
-      { image: '/gallery/biruk41.jpeg', alt: 'Dr. Biruk visiting an agricultural field' },
-      { image: '/gallery/biruk40.jpeg', alt: 'Close view of seeds for agricultural work' },
-      { image: '/gallery/biruk39.jpeg', alt: 'Field team standing among crops' },
-      { image: '/gallery/biruk5.jpeg', alt: 'Dr. Biruk inspecting crops in a field' },
-      { image: '/gallery/biruk-crop-inspection.png', alt: 'Dr. Biruk inspecting crops in a field' },
-    ],
-  },
-  {
-    title: 'Agricultural Mechanization & Land Development',
-    description: 'Observing mechanized farming, land preparation, rural infrastructure, and practical farm development work.',
-    category: 'Agriculture & Fieldwork',
-    photos: [
-      { image: '/gallery/biruk28.jpeg', alt: 'Agricultural land prepared for cultivation' },
-      { image: '/gallery/biruk4.jpeg', alt: 'Agricultural land prepared for cultivation' },
-      { image: '/gallery/biruk2.jpeg', alt: 'Dr. Biruk at a land preparation site' },
-      { image: '/gallery/biruk1.jpeg', alt: 'Dr. Biruk with a team at an agricultural site' },
-      { image: '/gallery/biruk.jpeg', alt: 'Dr. Biruk visiting a cultivated field' },
-      { image: '/biruk-fieldwork-soil.png', alt: 'Dr. Biruk standing in a freshly cultivated field' },
-    ],
-  },
-  {
-    title: 'Community Fieldwork',
-    description: 'Working alongside teams and communities to observe rural livelihoods and development opportunities.',
-    category: 'Agriculture & Fieldwork',
-    photos: [
-      { image: '/gallery/biruk19.jpeg', alt: 'Community members gathered outdoors' },
-      { image: '/gallery/biruk16.jpeg', alt: 'Rural road visited during fieldwork' },
-      { image: '/gallery/biruk14.jpeg', alt: 'Dr. Biruk crossing a rural stream' },
-      { image: '/gallery/biruk12.jpeg', alt: 'Dr. Biruk observing a river and surrounding landscape' },
-      { image: '/gallery/biruk11.jpeg', alt: 'Green crops growing across a field' },
-      { image: '/gallery/biruk10.jpeg', alt: 'Field team walking through a rural area' },
-    ],
-  },
-];
-
 export function International() {
+  const { content: { countries: VISITED_COUNTRIES, gallery: GALLERY } } = usePortfolioData();
   const reducedMotion = useReducedMotion();
-  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<GalleryCategory>('All');
-  const [activeStory, setActiveStory] = useState<Story | null>(null);
+  const [selectedGalleryCategory, setSelectedGalleryCategory] = useState<GalleryFilter>('All');
+  const [activeStory, setActiveStory] = useState<GalleryStory | null>(null);
   const [activePhotoIndex, setActivePhotoIndex] = useState(0);
   const touchStartX = useRef<number | null>(null);
   const mapWrapRef = useRef<HTMLDivElement>(null);
@@ -186,6 +29,7 @@ export function International() {
   const visibleGallery = selectedGalleryCategory === 'All'
     ? GALLERY
     : GALLERY.filter((story) => story.category === selectedGalleryCategory);
+  const countryRows = [VISITED_COUNTRIES.slice(0, 6), VISITED_COUNTRIES.slice(6)];
 
   const closeStory = () => {
     setActiveStory(null);
@@ -261,7 +105,7 @@ export function International() {
           </p>
         </div>
         <div className="space-y-1 overflow-hidden" role="region" aria-label="Countries of academic, professional, and business engagement">
-          {COUNTRY_ROWS.map((countries, rowIndex) => {
+          {countryRows.map((countries, rowIndex) => {
             const rowItems = reducedMotion ? countries : [...countries, ...countries];
 
             return (
@@ -277,12 +121,11 @@ export function International() {
                       aria-hidden={index >= countries.length}
                       className="flex w-[19rem] shrink-0 items-center gap-4 px-3 py-3"
                     >
-                      <img
-                        src={`/flags/${country.flagCode}.png`}
+                      <CountryFlag
+                        code={country.flagCode}
+                        image={country.flagImage}
                         alt={`${country.name} flag`}
-                        loading="lazy"
-                        decoding="async"
-                        className="h-14 w-[5.25rem] shrink-0 rounded border border-slate-200 bg-white object-contain shadow-sm"
+                        className="h-14 w-[5.25rem] rounded border border-slate-200 shadow-sm"
                       />
                       <div>
                         <h4 className="font-semibold text-slate-900">{country.name}</h4>

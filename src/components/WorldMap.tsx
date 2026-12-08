@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Globe2, MapPin } from 'lucide-react';
-import { VISITED_COUNTRIES } from '@/data/content';
 import { useReveal } from '@/hooks/useReveal';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 const LNG_MIN = -130;
 const LNG_MAX = 150;
@@ -28,6 +28,7 @@ for (let lat = LAT_MIN; lat <= LAT_MAX; lat += 20) {
 
 export function WorldMap() {
   const { ref, visible } = useReveal<HTMLDivElement>(0.1);
+  const { content: { countries: VISITED_COUNTRIES } } = usePortfolioData();
   const [activeCountry, setActiveCountry] = useState<string | null>(null);
   const active = VISITED_COUNTRIES.find((c) => c.name === activeCountry) ?? null;
 

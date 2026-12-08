@@ -1,10 +1,10 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, ExternalLink, Facebook, Instagram, Linkedin, Loader2, Mail, MapPin, MessageCircle, Phone, Send, Youtube } from 'lucide-react';
-import { COMPANIES, PROFILE } from '@/data/content';
 import { supabase } from '@/lib/supabase';
 import { EASE } from '@/components/motion';
 import { useMagnetic } from '@/hooks/usePointer';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 const SUBJECTS = [
   'Academic & Research Collaboration',
@@ -31,6 +31,7 @@ const INITIAL_FORM: FormState = {
 };
 
 export function Contact() {
+  const { content: { companies: COMPANIES, profile: PROFILE } } = usePortfolioData();
   const [form, setForm] = useState<FormState>(INITIAL_FORM);
   const [sending, setSending] = useState(false);
   const [sent, setSent] = useState(false);

@@ -1,39 +1,15 @@
 import { motion, useReducedMotion } from 'framer-motion';
 import { ArrowUpRight, Globe2 } from 'lucide-react';
 import { useState } from 'react';
-import { INSTITUTIONAL_EXPERIENCE, VISITED_COUNTRIES } from '@/data/content';
 import { EASE } from '@/components/motion';
-
-const FEATURED_COUNTRIES = [
-  'Ethiopia',
-  'Zambia',
-  'Italy',
-  'Kenya',
-  'Austria',
-  'Belgium',
-  'United States',
-  'Canada',
-  'France',
-  'United Kingdom',
-  'Germany',
-  'South Africa',
-  'United Arab Emirates',
-  'China',
-  'Netherlands',
-  'Switzerland',
-  'Hungary',
-  'India',
-  'Turkey',
-  'Rwanda',
-];
+import { CountryFlag } from '@/components/CountryFlag';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 export function GlobalFootprint() {
+  const { content: { countries, institutions: INSTITUTIONAL_EXPERIENCE } } = usePortfolioData();
   const reducedMotion = useReducedMotion();
   const [activeCountry, setActiveCountry] = useState('Ethiopia');
   const [marqueePaused, setMarqueePaused] = useState(false);
-  const countries = FEATURED_COUNTRIES
-    .map((name) => VISITED_COUNTRIES.find((country) => country.name === name))
-    .filter((country): country is (typeof VISITED_COUNTRIES)[number] => Boolean(country));
   const active = countries.find((country) => country.name === activeCountry) ?? countries[0];
   const institutionItems = reducedMotion
     ? INSTITUTIONAL_EXPERIENCE
@@ -117,12 +93,11 @@ export function GlobalFootprint() {
                         : 'border-slate-200 bg-white text-slate-900 hover:-translate-y-1 hover:border-teal-500 hover:shadow-md'
                     }`}
                   >
-                    <img
-                      src={`/flags/${country.flagCode}.png`}
+                    <CountryFlag
+                      code={country.flagCode}
+                      image={country.flagImage}
                       alt={`${country.name} flag`}
-                      loading="lazy"
-                      decoding="async"
-                      className="h-10 w-[3.75rem] shrink-0 rounded border border-slate-200/80 bg-white object-contain"
+                      className="h-10 w-[3.75rem] rounded border border-slate-200/80 shadow-sm"
                     />
                     <span className="min-w-0">
                       <span className="block text-sm font-semibold leading-tight">{country.name}</span>
@@ -136,7 +111,7 @@ export function GlobalFootprint() {
             </div>
           </div>
 
-          <motion.aside
+          {active && <motion.aside
             key={active.name}
             initial={{ opacity: 0, y: 8 }}
             animate={{ opacity: 1, y: 0 }}
@@ -155,7 +130,7 @@ export function GlobalFootprint() {
               <h3 className="mt-5 font-display text-2xl font-semibold">{active.name}</h3>
               <p className="mt-2 text-sm leading-relaxed text-slate-300">{active.purpose}</p>
             </div>
-          </motion.aside>
+          </motion.aside>}
         </div>
       </div>
     </section>

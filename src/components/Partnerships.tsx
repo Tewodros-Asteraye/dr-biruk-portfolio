@@ -1,9 +1,10 @@
 import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
-import { PARTNER_TYPES } from '@/data/content';
 import { EASE, StaggerGroup, StaggerItem, WordReveal } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 export function Partnerships() {
+  const { content: { partnerTypes: PARTNER_TYPES } } = usePortfolioData();
   const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
   return (

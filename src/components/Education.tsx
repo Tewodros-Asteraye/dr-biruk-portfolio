@@ -1,11 +1,12 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { GraduationCap, MapPin } from 'lucide-react';
 import { useRef } from 'react';
-import { EDUCATION } from '@/data/content';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 export function Education() {
+  const { content: { education: EDUCATION } } = usePortfolioData();
   const lineRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: lineRef, offset: ['start 0.85', 'end 0.6'] });
   const lineScale = useTransform(scrollYProgress, [0, 1], [0, 1]);
@@ -15,7 +16,7 @@ export function Education() {
       <SectionHeading
         eyebrow="Academic Background"
         title="Academic Qualifications"
-        description="A journey of scholarly achievement across two continents — two doctoral degrees, two master's degrees, and a bachelor's degree in management."
+        description="A journey of scholarly achievement across two continents — two doctoral degrees, a doctoral candidacy in economics, two master's degrees, and a bachelor's degree in management."
       />
 
       <div className="relative mx-auto mt-16 max-w-3xl">

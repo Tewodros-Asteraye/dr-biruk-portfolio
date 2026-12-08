@@ -14,31 +14,36 @@ import { Partnerships } from '@/components/Partnerships';
 import { Testimonials } from '@/components/Testimonials';
 import { Contact } from '@/components/Contact';
 import { Footer } from '@/components/Footer';
+import { PortfolioDataProvider } from '@/context/PortfolioData';
+import { AdminStudio } from '@/components/AdminStudio';
 
 function App() {
   useSmoothScroll();
 
   return (
-    <div className="min-h-screen bg-white font-sans antialiased">
-      <CustomCursor />
-      <ScrollProgress />
-      <Header />
-      <main>
-        <Hero />
-        <GlobalFootprint />
-        <About />
-        <Education />
-        <Research />
-        <International />
-        <Business />
-        <Projects />
-        <Partnerships />
-        <Testimonials />
-        <Contact />
-      </main>
-      <Footer />
-      <BackToTop />
-    </div>
+    <PortfolioDataProvider>
+      <div className="min-h-screen bg-white font-sans antialiased">
+        <CustomCursor />
+        <ScrollProgress />
+        <Header />
+        <main>
+          <Hero />
+          <GlobalFootprint />
+          <About />
+          <Education />
+          <Research />
+          <International />
+          <Business />
+          <Projects />
+          <Partnerships />
+          <Testimonials />
+          <Contact />
+        </main>
+        <Footer />
+        <BackToTop />
+        <AdminStudio />
+      </div>
+    </PortfolioDataProvider>
   );
 }
 

@@ -1,10 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowUpRight, Crown, ExternalLink } from 'lucide-react';
-import { COMPANIES } from '@/data/content';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE, StaggerGroup, StaggerItem } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 export function Business() {
+  const { content: { companies: COMPANIES } } = usePortfolioData();
   return (
     <Section id="business" tone="white">
       <SectionHeading

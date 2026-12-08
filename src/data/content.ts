@@ -1,3 +1,5 @@
+import { GALLERY } from './gallery.ts';
+
 export const PROFILE = {
   name: 'Dr. Biruk Tesfaye Alemu',
   shortName: 'Dr. Biruk Tesfaye',
@@ -9,7 +11,8 @@ export const PROFILE = {
   phone: '+251-98384-2627',
   location: 'Addis Ababa, Ethiopia',
   linkedin: 'https://www.linkedin.com/',
-  photo: '/image.png',
+  photo: '/hero-profile-bbb4.jpeg',
+  aboutPhoto: '/about-profile-bbbb1.jpeg',
 };
 
 export const ABOUT = {
@@ -34,7 +37,7 @@ export type Education = {
   logo?: string;
   country: string;
   flagCode: string;
-  year: number;
+  year: number | string;
   description: string;
 };
 
@@ -61,6 +64,17 @@ export const EDUCATION: Education[] = [
     year: 2023,
     description:
       'Doctoral research on climate change adaptation strategies and resilience-building for vulnerable communities and agricultural systems.',
+  },
+  {
+    degree: 'PhD Candidate',
+    field: 'Economics',
+    institution: 'Charisma University',
+    institutionMark: 'CU',
+    logo: '/charisma-university-logo.png',
+    country: 'United States',
+    flagCode: 'us',
+    year: 'In progress',
+    description: 'Doctoral candidate pursuing studies in Economics at Charisma University.',
   },
   {
     degree: "Master's",
@@ -151,6 +165,29 @@ export const PUBLICATIONS: Publication[] = [
   },
 ];
 
+export const PUBLICATION_CERTIFICATES = [
+  {
+    image: '/publication-climate-mitigation.jpeg',
+    title: 'Determinants of Climate Change Mitigation Strategies',
+    detail: 'Volume 44, Issue 2 · 2026',
+  },
+  {
+    image: '/publication-climate-agriculture.jpeg',
+    title: 'The Effect of Climate Change on Agricultural Production',
+    detail: 'Volume 44, Issue 2 · 2026',
+  },
+  {
+    image: '/publication-finance-growth.jpeg',
+    title: 'The Impact of Access to Finance on SME Growth',
+    detail: 'Volume 43, Issue 11 · 2025',
+  },
+  {
+    image: '/publication-finance-smes.jpeg',
+    title: 'Determinants of Access to Finance in SMEs',
+    detail: 'Volume 43, Issue 6 · 2025',
+  },
+] as const;
+
 export const CONFERENCES = [
   {
     title: 'International Conference on Climate Change and Development',
@@ -175,6 +212,7 @@ export type VisitedCountry = {
   lng: number;
   purpose: string;
   flagCode: string;
+  flagImage?: string;
 };
 
 export type InstitutionalExperience = {
@@ -328,6 +366,17 @@ export const PROJECTS: Project[] = [
   },
 ];
 
+export const CONTRIBUTIONS = [
+  'Climate change adaptation and resilience projects',
+  'Biogas and renewable energy development',
+  'Sustainable agriculture and integrated farming',
+  'Agricultural mechanization and poultry development',
+  'Honey and beeswax processing',
+  'Financial technology and business innovation',
+  'Green economy and circular bioeconomy initiatives',
+  'Academic, research, and development partnerships',
+];
+
 export const PARTNER_TYPES = [
   {
     title: 'Universities & Academic Institutions',
@@ -444,3 +493,31 @@ export const NAV_LINKS = [
   { id: 'testimonials', label: 'Testimonials' },
   { id: 'contact', label: 'Contact' },
 ];
+
+export const HERO_STATS = [
+  { value: 2, label: 'Doctoral Degrees' },
+  { value: 6, label: 'Companies Led' },
+  { value: 15, label: 'Countries Visited' },
+  { value: 10, label: 'Research Areas' },
+];
+
+export const DEFAULT_PORTFOLIO_CONTENT = {
+  profile: {
+    ...PROFILE,
+    about: ABOUT,
+    heroStats: HERO_STATS,
+  },
+  countries: VISITED_COUNTRIES,
+  institutions: INSTITUTIONAL_EXPERIENCE,
+  gallery: GALLERY,
+  education: EDUCATION,
+  publications: PUBLICATIONS,
+  publicationCertificates: PUBLICATION_CERTIFICATES,
+  researchInterests: RESEARCH_INTERESTS,
+  conferences: CONFERENCES,
+  projects: PROJECTS,
+  contributions: CONTRIBUTIONS,
+  companies: COMPANIES,
+  partnerTypes: PARTNER_TYPES,
+  testimonials: TESTIMONIALS,
+};

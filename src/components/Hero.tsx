@@ -1,10 +1,10 @@
 import { motion, useReducedMotion, useScroll, useTransform } from 'framer-motion';
 import { ArrowDown, Briefcase, GraduationCap, Globe2, Leaf } from 'lucide-react';
 import { useRef } from 'react';
-import { PROFILE } from '@/data/content';
 import { useCountUp } from '@/hooks/useReveal';
 import { useMagnetic } from '@/hooks/usePointer';
 import { EASE, WordReveal } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 const ROLES = [
   { icon: GraduationCap, label: 'Academic' },
@@ -16,6 +16,11 @@ const ROLES = [
 const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 export function Hero() {
+  const { content: { profile } } = usePortfolioData();
+  const PROFILE = profile;
+  const finalName = PROFILE.name.startsWith(PROFILE.shortName)
+    ? PROFILE.name.slice(PROFILE.shortName.length).trim()
+    : '';
   const sectionRef = useRef<HTMLElement>(null);
   const reduced = useReducedMotion();
   const ctaRef = useMagnetic<HTMLAnchorElement>(0.25);
@@ -51,14 +56,16 @@ export function Hero() {
           <div className="lg:col-span-3">
             <motion.span {...entrance(0.55)} className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.22em] text-teal-800">
               <span className="h-px w-8 bg-teal-700" />
-              Addis Ababa, Ethiopia
+              {PROFILE.location}
             </motion.span>
 
             <h1 className="mt-6 font-display text-4xl font-semibold leading-[1.08] tracking-tight text-slate-950 sm:text-5xl lg:text-6xl xl:text-7xl">
-              <WordReveal text="Dr. Biruk Tesfaye" delay={0.7} />
-              <span className="mt-1 block text-teal-800">
-                <WordReveal text="Alemu" delay={1.05} />
-              </span>
+              <WordReveal text={PROFILE.shortName} delay={0.7} />
+              {finalName && (
+                <span className="mt-1 block text-teal-800">
+                  <WordReveal text={finalName} delay={1.05} />
+                </span>
+              )}
             </h1>
 
             <motion.p {...entrance(1.3)} className="mt-5 max-w-2xl font-display text-xl leading-snug text-slate-700 sm:text-2xl">
@@ -145,8 +152,8 @@ export function Hero() {
                 className="absolute -bottom-5 -left-4 animate-float-delayed sm:-left-8"
               >
                 <div className="rounded-xl border border-slate-200 bg-white/95 px-5 py-4 shadow-lg backdrop-blur">
-                  <p className="font-display text-2xl font-bold text-teal-800">6</p>
-                  <p className="text-xs text-slate-600">Companies Led</p>
+                  <p className="font-display text-2xl font-bold text-teal-800">{PROFILE.heroStats[1]?.value}</p>
+                  <p className="text-xs text-slate-600">{PROFILE.heroStats[1]?.label}</p>
                 </div>
               </motion.div>
               <motion.div
@@ -156,7 +163,7 @@ export function Hero() {
                 className="absolute -right-3 -top-5 animate-float sm:-right-6"
               >
                 <div className="rounded-xl border border-slate-200 bg-white/95 px-5 py-4 shadow-lg backdrop-blur">
-                  <p className="font-display text-2xl font-bold text-teal-800">2</p>
+                  <p className="font-display text-2xl font-bold text-teal-800">{PROFILE.heroStats[0]?.value}</p>
                   <p className="text-xs text-slate-600">PhD Degrees</p>
                 </div>
               </motion.div>
@@ -168,12 +175,7 @@ export function Hero() {
           {...entrance(2.1)}
           className="mt-16 grid grid-cols-2 gap-6 border-t border-slate-300/80 pt-8 sm:grid-cols-4"
         >
-          {[
-            { value: 2, label: 'Doctoral Degrees' },
-            { value: 6, label: 'Companies Led' },
-            { value: 15, label: 'Countries Visited' },
-            { value: 10, label: 'Research Areas' },
-          ].map((stat) => (
+          {profile.heroStats.map((stat) => (
             <StatItem key={stat.label} value={stat.value} label={stat.label} active />
           ))}
         </motion.div>

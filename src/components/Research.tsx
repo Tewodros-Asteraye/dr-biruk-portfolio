@@ -1,8 +1,8 @@
 import { motion } from 'framer-motion';
 import { BookOpen, Mic2, FileText, Sparkles } from 'lucide-react';
-import { CONFERENCES, PUBLICATIONS, RESEARCH_INTERESTS } from '@/data/content';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE, StaggerGroup, StaggerItem } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 const STATUS_STYLES: Record<string, string> = {
   Published: 'border-emerald-200 bg-emerald-50 text-emerald-800',
@@ -10,30 +10,8 @@ const STATUS_STYLES: Record<string, string> = {
   Upcoming: 'border-sky-200 bg-sky-50 text-sky-800',
 };
 
-const PUBLICATION_CERTIFICATES = [
-  {
-    image: '/publication-climate-mitigation.jpeg',
-    title: 'Determinants of Climate Change Mitigation Strategies',
-    detail: 'Volume 44, Issue 2 · 2026',
-  },
-  {
-    image: '/publication-climate-agriculture.jpeg',
-    title: 'The Effect of Climate Change on Agricultural Production',
-    detail: 'Volume 44, Issue 2 · 2026',
-  },
-  {
-    image: '/publication-finance-growth.jpeg',
-    title: 'The Impact of Access to Finance on SME Growth',
-    detail: 'Volume 43, Issue 11 · 2025',
-  },
-  {
-    image: '/publication-finance-smes.jpeg',
-    title: 'Determinants of Access to Finance in SMEs',
-    detail: 'Volume 43, Issue 6 · 2025',
-  },
-] as const;
-
 export function Research() {
+  const { content: { conferences: CONFERENCES, publicationCertificates: PUBLICATION_CERTIFICATES, publications: PUBLICATIONS, researchInterests: RESEARCH_INTERESTS } } = usePortfolioData();
   return (
     <Section id="research" tone="light" decorative>
       <SectionHeading

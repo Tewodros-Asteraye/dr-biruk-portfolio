@@ -1,9 +1,11 @@
 import { motion } from 'framer-motion';
 import { ArrowUp } from 'lucide-react';
-import { NAV_LINKS, PROFILE } from '@/data/content';
+import { NAV_LINKS } from '@/data/content';
 import { EASE } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 export function Footer() {
+  const { content: { profile: PROFILE } } = usePortfolioData();
   return (
     <footer className="relative overflow-hidden border-t border-teal-900/10 bg-[#bed9d6] pb-10 pt-14">
       <div
@@ -68,6 +70,13 @@ export function Footer() {
             >
               Back to Top <ArrowUp className="h-3.5 w-3.5" />
             </motion.button>
+            <button
+              type="button"
+              onClick={() => window.dispatchEvent(new Event('portfolio-admin-open'))}
+              className="text-xs text-slate-600 transition-colors hover:text-teal-900"
+            >
+              Admin
+            </button>
           </div>
         </div>
       </div>

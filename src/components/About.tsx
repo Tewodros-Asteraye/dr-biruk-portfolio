@@ -1,9 +1,9 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
 import { Award, BookOpen, Globe2, Quote, Briefcase } from 'lucide-react';
 import { useRef } from 'react';
-import { ABOUT, PROFILE } from '@/data/content';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE, StaggerGroup, StaggerItem } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 const PILLARS = [
   { icon: Award, title: 'Academic Excellence', text: 'Two doctoral degrees spanning business administration and climate adaptation.' },
@@ -13,6 +13,9 @@ const PILLARS = [
 ];
 
 export function About() {
+  const { content: { profile } } = usePortfolioData();
+  const { about: ABOUT } = profile;
+  const PROFILE = profile;
   const imgWrapRef = useRef<HTMLDivElement>(null);
   const { scrollYProgress } = useScroll({ target: imgWrapRef, offset: ['start end', 'end start'] });
   const imgY = useTransform(scrollYProgress, [0, 1], ['-6%', '6%']);
@@ -41,7 +44,7 @@ export function About() {
             <div className="absolute -inset-3 rounded-3xl bg-emerald-200/60 blur-2xl" aria-hidden="true" />
             <div ref={imgWrapRef} className="relative overflow-hidden rounded-3xl shadow-xl">
               <motion.img
-                src={PROFILE.photo}
+                src={PROFILE.aboutPhoto ?? PROFILE.photo}
                 alt={PROFILE.name}
                 style={{ y: imgY, scale: imgScale }}
                 className="aspect-[4/5] w-full object-cover will-change-transform"

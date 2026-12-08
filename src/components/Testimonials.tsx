@@ -1,11 +1,13 @@
 import { motion } from 'framer-motion';
 import { Expand, Quote, X } from 'lucide-react';
 import { useEffect, useRef, useState } from 'react';
-import { TESTIMONIALS, type Testimonial } from '@/data/content';
+import type { Testimonial } from '@/data/content';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 export function Testimonials() {
+  const { content: { testimonials: TESTIMONIALS } } = usePortfolioData();
   const [activeTestimonial, setActiveTestimonial] = useState<Testimonial | null>(null);
   const dialogRef = useRef<HTMLDivElement>(null);
   const openerRef = useRef<HTMLButtonElement | null>(null);

@@ -5,10 +5,12 @@ import { NAV_LINKS } from '@/data/content';
 import { useActiveSection } from '@/hooks/useReveal';
 import { useMagnetic } from '@/hooks/usePointer';
 import { EASE } from '@/components/motion';
+import { usePortfolioData } from '@/context/usePortfolioData';
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.id);
 
 export function Header() {
+  const { content: { profile } } = usePortfolioData();
   const [scrolled, setScrolled] = useState(false);
   const [menuOpen, setMenuOpen] = useState(false);
   const active = useActiveSection(SECTION_IDS);
@@ -49,13 +51,13 @@ export function Header() {
             >
               <img
                 src="/dr-biruk-logo.png"
-                alt="Dr. Biruk Tesfaye Alemu logo"
+                alt={`${profile.name} logo`}
                 className="h-full w-full object-cover"
               />
             </motion.span>
             <span className="hidden text-left sm:block">
               <span className="block text-sm font-semibold leading-tight text-slate-900">
-                Dr. Biruk Tesfaye Alemu
+                {profile.name}
               </span>
               <span className="block text-xs leading-tight text-teal-800">
                 Academic · Researcher · Entrepreneur
