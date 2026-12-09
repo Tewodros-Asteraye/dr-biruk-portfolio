@@ -16,7 +16,7 @@ To run the production server locally, first run `npm run build`, then start Expr
 
 ## Deploy to Vercel
 
-Vercel builds the Vite frontend from `dist/` and rewrites `/api/*` requests to the Express function in `api/index.ts`. Set `MONGODB_URI` (or `MONGO_URI`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `JWT_SECRET`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY` in the Vercel project environment settings. Configure MongoDB Atlas network access for the Vercel deployment.
+Vercel runs `npm run build:vercel`, which compiles the Express server into `server-build/` and builds the Vite frontend into `dist/`. Rewrites send `/api/*` requests to the Express function in `api/index.js`. Set `MONGODB_URI` (or `MONGO_URI`), `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `JWT_SECRET`, `VITE_SUPABASE_URL`, and `VITE_SUPABASE_ANON_KEY` in the Vercel project environment settings. Configure MongoDB Atlas network access for the Vercel deployment.
 
 For durable Admin image uploads, create a **public Vercel Blob store** and connect it to the project. Vercel's Blob OIDC variables are then available to the server function. Local development continues to save uploads in `uploads/`; Vercel uploads are stored in Blob because the function filesystem is temporary.
 

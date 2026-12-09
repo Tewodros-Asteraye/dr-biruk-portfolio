@@ -6,6 +6,7 @@
   "scripts": {
     "dev": "concurrently -n api,web \"npm:server:dev\" \"vite\"",
     "build": "vite build",
+    "build:vercel": "tsc -p tsconfig.vercel.json && vite build",
     "lint": "eslint .",
     "preview": "vite preview",
     "server:dev": "tsx watch server/index.ts",

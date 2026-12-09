@@ -1,4 +1,4 @@
-import { GALLERY } from './gallery.ts';
+import { GALLERY } from './gallery.js';
 
 export const PROFILE = {
   name: 'Dr. Biruk Tesfaye Alemu',

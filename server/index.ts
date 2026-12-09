@@ -9,8 +9,8 @@ import helmet from 'helmet';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import multer from 'multer';
-import { DEFAULT_PORTFOLIO_CONTENT } from '../src/data/content.ts';
-import { PortfolioItemModel, ProfileModel } from './models.ts';
+import { DEFAULT_PORTFOLIO_CONTENT } from '../src/data/content.js';
+import { PortfolioItemModel, ProfileModel } from './models.js';
 
 const app = express();
 const contentClients = new Set<Response>();
