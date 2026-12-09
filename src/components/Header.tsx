@@ -6,6 +6,7 @@ import { useActiveSection } from '@/hooks/useReveal';
 import { useMagnetic } from '@/hooks/usePointer';
 import { EASE } from '@/components/motion';
 import { usePortfolioData } from '@/context/usePortfolioData';
+import { scrollToSection } from '@/hooks/useSmoothScroll';
 
 const SECTION_IDS = NAV_LINKS.map((l) => l.id);
 
@@ -25,7 +26,7 @@ export function Header() {
 
   const go = (id: string) => {
     setMenuOpen(false);
-    document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
+    scrollToSection(id);
   };
 
   const solid = scrolled || menuOpen;
@@ -35,7 +36,8 @@ export function Header() {
       initial={{ y: -80, opacity: 0 }}
       animate={{ y: 0, opacity: 1 }}
       transition={{ duration: 1, ease: EASE, delay: 0.4 }}
-      className={`fixed inset-x-0 top-0 z-[60] border-b border-teal-900/10 bg-[#bed9d6]/95 backdrop-blur-xl transition-all duration-500 ${
+      data-site-header
+      className={`fixed inset-x-0 top-0 z-[60] border-b border-teal-900/10 bg-[#bed9d6]/95 backdrop-blur-xl transition-shadow duration-500 ${
         solid ? 'shadow-md shadow-slate-900/[0.06]' : ''
       }`}
     >
@@ -71,8 +73,8 @@ export function Header() {
                 key={link.id}
                 type="button"
                 onClick={() => go(link.id)}
-                className={`relative rounded px-1.5 py-2 text-xs transition-colors duration-300 ${
-                  active === link.id ? 'font-semibold text-teal-900' : 'font-medium text-slate-700 hover:text-teal-900'
+                className={`relative rounded px-1.5 py-2 text-xs font-semibold transition-colors duration-300 after:absolute after:inset-x-1.5 after:bottom-1 after:h-px after:origin-left after:scale-x-0 after:bg-teal-800 after:transition-transform after:duration-300 ${
+                  active === link.id ? 'text-teal-900 after:scale-x-100' : 'text-slate-700 hover:text-teal-900'
                 }`}
               >
                 {link.label}

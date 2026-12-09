@@ -16,7 +16,7 @@ export function GlobalFootprint() {
     : [...INSTITUTIONAL_EXPERIENCE, ...INSTITUTIONAL_EXPERIENCE];
 
   return (
-    <section id="global-footprint" className="overflow-hidden border-y border-slate-200/80 bg-[#edf6f3]">
+    <section id="global-footprint" className="scroll-mt-[var(--site-header-height)] overflow-hidden border-y border-slate-200/80 bg-[#edf6f3]">
       <div className="mx-auto max-w-7xl px-4 py-14 sm:px-6 sm:py-16 lg:px-8">
         <div className="grid gap-8 lg:grid-cols-[0.36fr_0.64fr] lg:items-end">
           <div>

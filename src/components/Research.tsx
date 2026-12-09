@@ -58,6 +58,9 @@ export function Research() {
         >
           <FileText className="h-4 w-4" /> Selected Publications & Research
         </motion.h3>
+        <p className="mt-2 text-sm leading-relaxed text-slate-600">
+          Published items are available now; in-progress and upcoming items are not yet published.
+        </p>
         <StaggerGroup className="mt-6 grid gap-4 md:grid-cols-2" gap={0.1}>
           {PUBLICATIONS.map((pub) => (
             <StaggerItem key={pub.title}>

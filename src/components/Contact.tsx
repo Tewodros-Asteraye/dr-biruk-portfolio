@@ -5,6 +5,7 @@ import { supabase } from '@/lib/supabase';
 import { EASE } from '@/components/motion';
 import { useMagnetic } from '@/hooks/usePointer';
 import { usePortfolioData } from '@/context/usePortfolioData';
+import { scrollToSection } from '@/hooks/useSmoothScroll';
 
 const SUBJECTS = [
   'Academic & Research Collaboration',
@@ -38,7 +39,7 @@ export function Contact() {
   const [error, setError] = useState<string | null>(null);
   const sendRef = useMagnetic<HTMLButtonElement>(0.2);
 
-  const goToContactForm = () => document.getElementById('contact-form')?.scrollIntoView({ behavior: 'smooth', block: 'center' });
+  const goToContactForm = () => scrollToSection('contact-form', 'center');
   const whatsappUrl = `https://wa.me/${PROFILE.phone.replace(/\D/g, '')}`;
   const placeholderSocials = [
     { label: 'Telegram', icon: Send },
@@ -82,7 +83,7 @@ export function Contact() {
   };
 
   return (
-    <section id="contact" className="relative overflow-hidden bg-[#f7f7f5] py-20 sm:py-24 lg:py-28">
+    <section id="contact" className="relative scroll-mt-[var(--site-header-height)] overflow-hidden bg-[#f7f7f5] py-16 sm:py-20 lg:py-24">
       <motion.div
         className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-100/60 blur-3xl"
         animate={{ y: [0, -30, 0] }}
@@ -142,7 +143,10 @@ export function Contact() {
             </motion.a>
 
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-            <p className="text-xs uppercase tracking-wider text-slate-600">Connect on Social Media</p>
+              <p className="text-xs uppercase tracking-wider text-slate-600">Connect on Social Media</p>
+              <p className="mt-2 text-sm leading-relaxed text-slate-600">
+                WhatsApp is available now. Other social profile links are coming soon; use the contact form in the meantime.
+              </p>
               <div className="mt-4 flex flex-wrap gap-2.5">
                 <motion.a
                   href={whatsappUrl}
@@ -174,7 +178,7 @@ export function Contact() {
             </div>
 
             <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
-              <p className="text-xs uppercase tracking-wider text-slate-600">Company Websites</p>
+              <p className="text-xs uppercase tracking-wider text-slate-600">Company Websites & Availability</p>
               <ul className="mt-3 space-y-2">
                 {COMPANIES.slice(0, 3).map((company) => (
                   <li key={company.name} className="flex items-center justify-between gap-3 text-sm">
@@ -186,10 +190,10 @@ export function Contact() {
                         rel="noopener noreferrer"
                         className="inline-flex items-center gap-1 text-xs font-medium text-emerald-800 transition-colors hover:text-emerald-600"
                       >
-                        Website <ExternalLink className="h-3 w-3" />
+                        Visit website <ExternalLink className="h-3 w-3" />
                       </a>
                     ) : (
-                      <span className="text-xs text-emerald-800">Coming soon</span>
+                      <span className="text-xs text-emerald-800">Website coming soon</span>
                     )}
                   </li>
                 ))}

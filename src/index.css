@@ -3,8 +3,19 @@
 @tailwind utilities;
 
 @layer base {
+  :root {
+    --site-header-height: 4rem;
+  }
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
+  }
+  @media (min-width: 1024px) {
+    :root {
+      --site-header-height: 5rem;
+    }
+  }
+  section[id] {
+    scroll-margin-top: var(--site-header-height);
   }
   body {
     @apply bg-white text-slate-800;

@@ -65,7 +65,7 @@ type SectionProps = {
 
 export function Section({ id, children, className = '', tone = 'white', decorative = false }: SectionProps) {
   return (
-    <section id={id} className={`relative overflow-hidden py-20 sm:py-24 lg:py-28 ${TONES[tone]} ${className}`}>
+    <section id={id} className={`relative scroll-mt-[var(--site-header-height)] overflow-hidden py-16 sm:py-20 lg:py-24 ${TONES[tone]} ${className}`}>
       {decorative && tone !== 'dark' && (
         <div
           className="pointer-events-none absolute -right-40 top-24 h-[34rem] w-[34rem] rounded-full bg-emerald-100/50 blur-3xl"

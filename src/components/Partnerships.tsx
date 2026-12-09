@@ -2,13 +2,12 @@ import { motion } from 'framer-motion';
 import { ArrowRight } from 'lucide-react';
 import { EASE, StaggerGroup, StaggerItem, WordReveal } from '@/components/motion';
 import { usePortfolioData } from '@/context/usePortfolioData';
+import { scrollToSection } from '@/hooks/useSmoothScroll';
 
 export function Partnerships() {
   const { content: { partnerTypes: PARTNER_TYPES } } = usePortfolioData();
-  const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
-
   return (
-    <section id="partnerships" className="relative overflow-hidden bg-white py-20 sm:py-24">
+    <section id="partnerships" className="relative scroll-mt-[var(--site-header-height)] overflow-hidden bg-white py-16 sm:py-20 lg:py-24">
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-emerald-50 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-12 lg:grid-cols-5 lg:items-start">
@@ -32,7 +31,7 @@ export function Partnerships() {
               href="#contact"
               onClick={(e) => {
                 e.preventDefault();
-                scrollTo('contact');
+                scrollToSection('contact');
               }}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}

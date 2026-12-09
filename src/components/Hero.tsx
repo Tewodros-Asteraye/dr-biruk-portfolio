@@ -5,6 +5,7 @@ import { useCountUp } from '@/hooks/useReveal';
 import { useMagnetic } from '@/hooks/usePointer';
 import { EASE, WordReveal } from '@/components/motion';
 import { usePortfolioData } from '@/context/usePortfolioData';
+import { scrollToSection } from '@/hooks/useSmoothScroll';
 
 const ROLES = [
   { icon: GraduationCap, label: 'Academic' },
@@ -12,8 +13,6 @@ const ROLES = [
   { icon: Briefcase, label: 'Entrepreneur' },
   { icon: Leaf, label: 'Climate Advocate' },
 ];
-
-const scrollTo = (id: string) => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth' });
 
 export function Hero() {
   const { content: { profile } } = usePortfolioData();
@@ -95,7 +94,7 @@ export function Hero() {
                 href="#about"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollTo('about');
+                  scrollToSection('about');
                 }}
                 whileTap={{ scale: 0.96 }}
                 className="group relative inline-flex items-center overflow-hidden rounded-md bg-teal-800 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 will-change-transform"
@@ -108,7 +107,7 @@ export function Hero() {
                 href="#contact"
                 onClick={(e) => {
                   e.preventDefault();
-                  scrollTo('contact');
+                  scrollToSection('contact');
                 }}
                 whileTap={{ scale: 0.96 }}
                 className="inline-flex items-center rounded-md border border-slate-300 bg-white/70 px-7 py-3.5 text-sm font-semibold text-slate-800 transition-colors duration-200 hover:border-teal-700 hover:bg-white will-change-transform"
@@ -183,7 +182,7 @@ export function Hero() {
 
       <motion.button
         type="button"
-        onClick={() => scrollTo('about')}
+        onClick={() => scrollToSection('about')}
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.4, duration: 1 }}

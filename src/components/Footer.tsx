@@ -3,6 +3,7 @@ import { ArrowUp } from 'lucide-react';
 import { NAV_LINKS } from '@/data/content';
 import { EASE } from '@/components/motion';
 import { usePortfolioData } from '@/context/usePortfolioData';
+import { scrollToSection } from '@/hooks/useSmoothScroll';
 
 export function Footer() {
   const { content: { profile: PROFILE } } = usePortfolioData();
@@ -41,7 +42,7 @@ export function Footer() {
                 key={link.id}
                 type="button"
                 whileHover={{ y: -2, color: 'rgb(110 231 183)' }}
-                onClick={() => document.getElementById(link.id)?.scrollIntoView({ behavior: 'smooth' })}
+                onClick={() => scrollToSection(link.id)}
                 className="text-sm text-slate-700 transition-colors"
               >
                 {link.label}
