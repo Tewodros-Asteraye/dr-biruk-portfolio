@@ -94,10 +94,6 @@ async function ensureEconomicsCandidate() {
         { $inc: { order: 1 } },
       );
     } else if (existing.order < targetOrder) {
-      app.use('/api', (_request, _response, next) => {
-        void connectToDatabase().then(() => next()).catch(next);
-      });
-
       await PortfolioItemModel.updateMany(
         { section: 'education', order: { $gt: existing.order, $lte: targetOrder } },
         { $inc: { order: -1 } },
@@ -295,6 +291,10 @@ if (!isVercel) {
   fs.mkdirSync(uploadDirectory, { recursive: true });
   app.use('/uploads', express.static(uploadDirectory, { dotfiles: 'deny', maxAge: '1d' }));
 }
+
+app.use('/api', (_request, _response, next) => {
+  void connectToDatabase().then(() => next()).catch(next);
+});
 
 app.get('/api/health', (_request, response) => response.json({ status: 'ok' }));
 app.get('/api/content', asyncRoute(async (_request, response) => {
@@ -546,10 +546,6 @@ async function connectToDatabase() {
   }
   await databasePromise;
 }
-
-app.use('/api', (_request, _response, next) => {
-  void connectToDatabase().then(() => next()).catch(next);
-});
 
 export default app;
 
