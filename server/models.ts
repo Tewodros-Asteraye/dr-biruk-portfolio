@@ -1,6 +1,21 @@
-import mongoose, { Schema } from 'mongoose';
+import mongoose, { Schema, type Model } from 'mongoose';
 
-const profileSchema = new Schema(
+export interface PortfolioProfileRecord {
+  key: string;
+  data: unknown;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+export interface PortfolioItemRecord {
+  section: string;
+  order: number;
+  data: unknown;
+  createdAt?: Date;
+  updatedAt?: Date;
+}
+
+const profileSchema = new Schema<PortfolioProfileRecord>(
   {
     key: { type: String, required: true, unique: true, default: 'main' },
     data: { type: Schema.Types.Mixed, required: true },
@@ -8,7 +23,7 @@ const profileSchema = new Schema(
   { timestamps: true },
 );
 
-const portfolioItemSchema = new Schema(
+const portfolioItemSchema = new Schema<PortfolioItemRecord>(
   {
     section: { type: String, required: true, index: true },
     order: { type: Number, required: true, default: 0 },
@@ -17,7 +32,9 @@ const portfolioItemSchema = new Schema(
   { timestamps: true },
 );
 
-export const ProfileModel = mongoose.models.PortfolioProfile
-  ?? mongoose.model('PortfolioProfile', profileSchema);
-export const PortfolioItemModel = mongoose.models.PortfolioItem
-  ?? mongoose.model('PortfolioItem', portfolioItemSchema);
+export const ProfileModel: Model<PortfolioProfileRecord> = mongoose.models.PortfolioProfile
+  ? mongoose.models.PortfolioProfile as Model<PortfolioProfileRecord>
+  : mongoose.model<PortfolioProfileRecord>('PortfolioProfile', profileSchema);
+export const PortfolioItemModel: Model<PortfolioItemRecord> = mongoose.models.PortfolioItem
+  ? mongoose.models.PortfolioItem as Model<PortfolioItemRecord>
+  : mongoose.model<PortfolioItemRecord>('PortfolioItem', portfolioItemSchema);
