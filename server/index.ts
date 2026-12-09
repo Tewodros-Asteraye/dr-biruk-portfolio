@@ -17,6 +17,7 @@ const contentClients = new Set<Response>();
 const port = Number(process.env.PORT ?? 3001);
 const jwtSecret = process.env.JWT_SECRET ?? '';
 const isVercel = Boolean(process.env.VERCEL);
+app.set('trust proxy', isVercel ? 1 : false);
 const uploadDirectory = path.resolve(process.env.UPLOAD_DIR ?? 'uploads');
 const frontendDirectory = path.resolve('dist');
 let databasePromise: Promise<void> | null = null;
