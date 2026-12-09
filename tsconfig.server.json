@@ -13,5 +13,5 @@
     "noUnusedLocals": true,
     "noUnusedParameters": true
   },
-  "include": ["server/**/*.ts", "src/data/**/*.ts"]
+  "include": ["api/**/*.ts", "server/**/*.ts", "src/data/**/*.ts"]
 }

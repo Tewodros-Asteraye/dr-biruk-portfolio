@@ -1,4 +1,5 @@
 import 'dotenv/config';
+import { put } from '@vercel/blob';
 import crypto from 'node:crypto';
 import fs from 'node:fs';
 import path from 'node:path';
@@ -15,8 +16,10 @@ const app = express();
 const contentClients = new Set<Response>();
 const port = Number(process.env.PORT ?? 3001);
 const jwtSecret = process.env.JWT_SECRET ?? '';
+const isVercel = Boolean(process.env.VERCEL);
 const uploadDirectory = path.resolve(process.env.UPLOAD_DIR ?? 'uploads');
 const frontendDirectory = path.resolve('dist');
+let databasePromise: Promise<void> | null = null;
 
 const CONTENT_SECTIONS = [
   'countries',
@@ -37,8 +40,10 @@ type ContentSection = (typeof CONTENT_SECTIONS)[number];
 type AuthenticatedRequest = Request & { adminEmail?: string };
 
 function requiredEnvironment() {
-  const missing = ['MONGO_URI', 'ADMIN_EMAIL', 'ADMIN_PASSWORD', 'JWT_SECRET']
-    .filter((name) => !process.env[name]);
+  const missing = [
+    ...(!process.env.MONGODB_URI?.trim() && !process.env.MONGO_URI?.trim() ? ['MONGODB_URI or MONGO_URI'] : []),
+    ...['ADMIN_EMAIL', 'ADMIN_PASSWORD', 'JWT_SECRET'].filter((name) => !process.env[name]),
+  ];
   if (missing.length) throw new Error(`Missing required environment variables: ${missing.join(', ')}`);
   if (jwtSecret.length < 32) throw new Error('JWT_SECRET must be at least 32 characters long.');
   if ((process.env.ADMIN_PASSWORD ?? '').length < 12) throw new Error('ADMIN_PASSWORD must be at least 12 characters long.');
@@ -89,6 +94,10 @@ async function ensureEconomicsCandidate() {
         { $inc: { order: 1 } },
       );
     } else if (existing.order < targetOrder) {
+      app.use('/api', (_request, _response, next) => {
+        void connectToDatabase().then(() => next()).catch(next);
+      });
+
       await PortfolioItemModel.updateMany(
         { section: 'education', order: { $gt: existing.order, $lte: targetOrder } },
         { $inc: { order: -1 } },
@@ -247,10 +256,12 @@ function validateCollectionData(section: ContentSection, value: unknown) {
 }
 
 const upload = multer({
-  storage: multer.diskStorage({
-    destination: (_request, _file, callback) => callback(null, uploadDirectory),
-    filename: (_request, file, callback) => callback(null, `${crypto.randomUUID()}${allowedImageTypes[file.mimetype] ?? ''}`),
-  }),
+  storage: isVercel
+    ? multer.memoryStorage()
+    : multer.diskStorage({
+      destination: (_request, _file, callback) => callback(null, uploadDirectory),
+      filename: (_request, file, callback) => callback(null, `${crypto.randomUUID()}${allowedImageTypes[file.mimetype] ?? ''}`),
+    }),
   limits: { fileSize: 10 * 1024 * 1024, files: 12 },
   fileFilter: (_request, file, callback) => {
     if (!allowedImageTypes[file.mimetype]) {
@@ -280,8 +291,10 @@ app.use(helmet({
   },
 }));
 app.use(express.json({ limit: '2mb' }));
-fs.mkdirSync(uploadDirectory, { recursive: true });
-app.use('/uploads', express.static(uploadDirectory, { dotfiles: 'deny', maxAge: '1d' }));
+if (!isVercel) {
+  fs.mkdirSync(uploadDirectory, { recursive: true });
+  app.use('/uploads', express.static(uploadDirectory, { dotfiles: 'deny', maxAge: '1d' }));
+}
 
 app.get('/api/health', (_request, response) => response.json({ status: 'ok' }));
 app.get('/api/content', asyncRoute(async (_request, response) => {
@@ -477,7 +490,22 @@ app.post('/api/admin/upload', upload.array('images', 12), (request, response) =>
     response.status(400).json({ error: 'Choose at least one image to upload.' });
     return;
   }
-  response.status(201).json({ urls: files.map((file) => `/uploads/${file.filename}`) });
+  if (!isVercel) {
+    response.status(201).json({ urls: files.map((file) => `/uploads/${file.filename}`) });
+    return;
+  }
+  void Promise.all(files.map(async (file) => {
+    const extension = allowedImageTypes[file.mimetype];
+    const blob = await put(`portfolio-uploads/${crypto.randomUUID()}${extension}`, file.buffer, {
+      access: 'public',
+      addRandomSuffix: true,
+      contentType: file.mimetype,
+    });
+    return blob.url;
+  })).then((urls) => response.status(201).json({ urls })).catch((error: unknown) => {
+    console.error('Portfolio image upload failed.', error);
+    response.status(500).json({ error: 'Image upload failed. Check Vercel Blob storage configuration.' });
+  });
 });
 
 app.use('/api', (_request, response) => response.status(404).json({ error: 'API route not found.' }));
@@ -504,14 +532,32 @@ app.use((error: unknown, _request: Request, response: Response, next: NextFuncti
   response.status(500).json({ error: 'Unexpected server error.' });
 });
 
-async function start() {
+async function connectToDatabase() {
   requiredEnvironment();
-  await mongoose.connect(process.env.MONGO_URI!);
-  await seedPortfolio();
-  app.listen(port, () => console.log(`Portfolio API listening on http://localhost:${port}`));
+  if (mongoose.connection.readyState === 1) return;
+  if (!databasePromise) {
+    const mongoUri = process.env.MONGODB_URI?.trim() || process.env.MONGO_URI?.trim();
+    databasePromise = mongoose.connect(mongoUri!).then(async () => {
+      await seedPortfolio();
+    }).then(() => undefined).catch((error: unknown) => {
+      databasePromise = null;
+      throw error;
+    });
+  }
+  await databasePromise;
 }
 
-start().catch((error: unknown) => {
-  console.error('Portfolio server could not start.', error);
-  process.exitCode = 1;
+app.use('/api', (_request, _response, next) => {
+  void connectToDatabase().then(() => next()).catch(next);
 });
+
+export default app;
+
+if (!isVercel) {
+  connectToDatabase().then(() => {
+    app.listen(port, () => console.log(`Portfolio API listening on http://localhost:${port}`));
+  }).catch((error: unknown) => {
+    console.error('Portfolio server could not start.', error);
+    process.exitCode = 1;
+  });
+}
