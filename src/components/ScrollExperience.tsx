@@ -8,7 +8,7 @@ export function ScrollProgress() {
   const scaleX = useSpring(scrollYProgress, { stiffness: 120, damping: 28, mass: 0.4 });
   return (
     <motion.div
-      className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-gradient-to-r from-emerald-500 via-teal-400 to-emerald-300"
+      className="fixed inset-x-0 top-0 z-[80] h-[3px] origin-left bg-gradient-to-r from-emerald-800 via-gold-500 to-gold-300"
       style={{ scaleX }}
       aria-hidden="true"
     />
@@ -46,7 +46,7 @@ export function BackToTop() {
               else window.scrollTo({ top: 0, behavior: 'smooth' });
             }
           }}
-          className="fixed bottom-6 right-6 z-[70] flex h-12 w-12 items-center justify-center rounded-full border border-emerald-400/30 bg-slate-900/80 text-emerald-300 shadow-xl shadow-emerald-950/30 backdrop-blur-xl hover:bg-emerald-600 hover:text-white transition-colors"
+          className="fixed bottom-6 right-6 z-[70] flex h-12 w-12 items-center justify-center rounded-full border border-gold-400/45 bg-emerald-950/90 text-gold-300 shadow-xl shadow-emerald-950/35 backdrop-blur-xl transition-colors hover:border-gold-300 hover:bg-emerald-800 hover:text-white"
           aria-label="Back to top"
         >
           <ArrowUp className="h-5 w-5" />

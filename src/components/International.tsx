@@ -104,14 +104,14 @@ export function International() {
             Academic, professional, business, and event participation across the countries shown on the map.
           </p>
         </div>
-        <div className="space-y-1 overflow-hidden" role="region" aria-label="Countries of academic, professional, and business engagement">
+        <div className="space-y-2 overflow-hidden" role="region" aria-label="Countries of academic, professional, and business engagement">
           {countryRows.map((countries, rowIndex) => {
             const rowItems = reducedMotion ? countries : [...countries, ...countries];
 
             return (
               <div key={`country-row-${rowIndex}`} className="group overflow-hidden">
                 <motion.div
-                  className="flex w-max gap-5 py-1"
+                  className="flex w-max gap-4 py-1.5"
                   animate={reducedMotion ? { x: 0 } : { x: rowIndex === 0 ? ['0%', '-50%'] : ['-50%', '0%'] }}
                   transition={reducedMotion ? undefined : { duration: rowIndex === 0 ? 48 : 54, ease: 'linear', repeat: Infinity }}
                 >
@@ -119,13 +119,13 @@ export function International() {
                     <article
                       key={`${country.name}-${index}`}
                       aria-hidden={index >= countries.length}
-                      className="flex w-[19rem] shrink-0 items-center gap-4 px-3 py-3"
+                      className="flex w-[19rem] shrink-0 items-center gap-4 rounded-2xl border border-emerald-100/90 bg-white/90 px-3.5 py-3 shadow-sm transition-colors hover:border-gold-300"
                     >
                       <CountryFlag
                         code={country.flagCode}
                         image={country.flagImage}
                         alt={`${country.name} flag`}
-                        className="h-14 w-[5.25rem] rounded border border-slate-200 shadow-sm"
+                        className="h-14 w-[5.25rem] rounded border border-slate-200/80 shadow-sm"
                       />
                       <div>
                         <h4 className="font-semibold text-slate-900">{country.name}</h4>
@@ -149,11 +149,11 @@ export function International() {
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.8, ease: EASE, delay: i * 0.1 }}
             whileHover={{ y: -6 }}
-            className="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:border-emerald-300 hover:shadow-lg"
+            className="group rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_12px_34px_rgba(6,61,56,0.065)] transition-all duration-300 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
           >
             <motion.div
               whileHover={{ rotate: -8, scale: 1.1 }}
-              className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 transition-colors duration-300 group-hover:bg-emerald-600 group-hover:text-white"
+              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors duration-300 group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200"
             >
               <Icon className="h-5 w-5" />
             </motion.div>
@@ -165,22 +165,22 @@ export function International() {
 
       <div className="mt-20">
         <div className="mb-8 text-center">
-          <h3 className="font-display text-2xl font-bold text-slate-900 sm:text-3xl">In the Field & Around the World</h3>
+          <h3 className="font-display text-2xl font-bold text-[#101828] sm:text-3xl">In the Field & Around the World</h3>
           <p className="mx-auto mt-3 max-w-2xl text-slate-600">
             Explore moments from agriculture and fieldwork, academic events, and international professional engagement.
           </p>
         </div>
-        <div className="mb-7 flex flex-wrap justify-center gap-2" role="group" aria-label="Filter photo gallery">
+        <div className="mb-8 flex flex-wrap justify-center gap-2.5" role="group" aria-label="Filter photo gallery">
           {GALLERY_CATEGORIES.map((category) => (
             <button
               key={category}
               type="button"
               aria-pressed={selectedGalleryCategory === category}
               onClick={() => setSelectedGalleryCategory(category)}
-              className={`rounded-full border px-4 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2 ${
+              className={`rounded-full border px-4 py-2 text-sm font-medium transition-all focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 ${
                 selectedGalleryCategory === category
-                  ? 'border-emerald-700 bg-emerald-700 text-white'
-                  : 'border-slate-300 bg-white text-slate-700 hover:border-emerald-600 hover:text-emerald-800'
+                  ? 'border-gold-400/50 bg-emerald-900 text-white shadow-md shadow-emerald-900/20'
+                  : 'border-emerald-200/80 bg-white text-slate-700 hover:border-gold-400 hover:text-emerald-900'
               }`}
             >
               {category}
@@ -200,7 +200,7 @@ export function International() {
                 setActiveStory(story);
                 setActivePhotoIndex(0);
               }}
-              className="group overflow-hidden rounded-2xl border border-slate-200 bg-white text-left shadow-sm transition-shadow duration-300 hover:border-emerald-300 hover:shadow-lg focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-600 focus-visible:ring-offset-2"
+              className="group overflow-hidden rounded-3xl border border-emerald-100 bg-white text-left shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
             >
               <div className="relative overflow-hidden">
                 <img
@@ -211,19 +211,19 @@ export function International() {
                   className="aspect-[4/3] w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
                 {story.photos.length > 1 && (
-                  <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full bg-slate-950/55 px-2.5 py-2 backdrop-blur-sm" aria-label={`${story.photos.length} photos in this story`}>
+                  <div className="absolute bottom-3 left-1/2 flex -translate-x-1/2 items-center gap-1.5 rounded-full border border-white/15 bg-emerald-950/65 px-2.5 py-2 backdrop-blur-sm" aria-label={`${story.photos.length} photos in this story`}>
                     {story.photos.map((photo, photoIndex) => (
                       <span
                         key={`${photo.image}-${photoIndex}`}
-                        className={`h-1.5 rounded-full transition-all ${photoIndex === 0 ? 'w-4 bg-white' : 'w-1.5 bg-white/55'}`}
+                        className={`h-1.5 rounded-full transition-all ${photoIndex === 0 ? 'w-4 bg-gold-300' : 'w-1.5 bg-white/55'}`}
                       />
                     ))}
                   </div>
                 )}
               </div>
-              <div className="px-4 py-4">
-                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-emerald-700">{story.category}</p>
-                <h4 className="mt-1.5 text-base font-semibold leading-snug text-slate-900">{story.title}</h4>
+              <div className="px-5 py-4">
+                <p className="text-[0.65rem] font-semibold uppercase tracking-[0.16em] text-emerald-800">{story.category}</p>
+                <h4 className="mt-1.5 font-display text-base font-semibold leading-snug text-[#101828] transition-colors group-hover:text-emerald-800">{story.title}</h4>
               </div>
             </motion.button>
           ))}
@@ -248,7 +248,7 @@ export function International() {
             role="dialog"
             aria-modal="true"
             aria-labelledby="gallery-story-title"
-            className="relative my-auto w-full max-w-4xl overflow-hidden rounded-2xl bg-white shadow-2xl"
+            className="relative my-auto w-full max-w-4xl overflow-hidden rounded-3xl border border-gold-300/35 bg-white shadow-2xl"
             onTouchStart={(event) => {
               touchStartX.current = event.touches[0].clientX;
             }}
@@ -264,7 +264,7 @@ export function International() {
             <button
               type="button"
               onClick={closeStory}
-              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-white/20 bg-slate-950/70 text-white shadow-lg backdrop-blur transition-colors hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+              className="absolute right-3 top-3 z-20 flex h-10 w-10 items-center justify-center rounded-full border border-gold-300/40 bg-[#063D38]/80 text-white shadow-lg backdrop-blur transition-colors hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
               aria-label="Close gallery"
             >
               <X className="h-5 w-5" />
@@ -286,7 +286,7 @@ export function International() {
                   <button
                     type="button"
                     onClick={showPreviousPhoto}
-                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/65 text-white backdrop-blur transition-all hover:scale-105 hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute left-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-300/35 bg-[#063D38]/75 text-white backdrop-blur transition-all hover:scale-105 hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label="Previous photo"
                   >
                     <ChevronLeft className="h-5 w-5" />
@@ -294,12 +294,12 @@ export function International() {
                   <button
                     type="button"
                     onClick={showNextPhoto}
-                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-white/20 bg-slate-950/65 text-white backdrop-blur transition-all hover:scale-105 hover:bg-teal-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
+                    className="absolute right-3 top-1/2 flex h-11 w-11 -translate-y-1/2 items-center justify-center rounded-full border border-gold-300/35 bg-[#063D38]/75 text-white backdrop-blur transition-all hover:scale-105 hover:bg-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white"
                     aria-label="Next photo"
                   >
                     <ChevronRight className="h-5 w-5" />
                   </button>
-                  <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full bg-slate-950/55 px-3 py-2 backdrop-blur" role="tablist" aria-label="Gallery photos">
+                  <div className="absolute bottom-4 left-1/2 flex -translate-x-1/2 items-center gap-2 rounded-full border border-white/15 bg-emerald-950/70 px-3 py-2 backdrop-blur" role="tablist" aria-label="Gallery photos">
                     {activeStory.photos.map((photo, index) => (
                       <button
                         key={`${photo.image}-${index}`}
@@ -308,7 +308,7 @@ export function International() {
                         aria-selected={activePhotoIndex === index}
                         aria-label={`View photo ${index + 1}`}
                         onClick={() => setActivePhotoIndex(index)}
-                        className={`h-2 rounded-full transition-all ${activePhotoIndex === index ? 'w-5 bg-white' : 'w-2 bg-white/55 hover:bg-white/80'}`}
+                        className={`h-2 rounded-full transition-all ${activePhotoIndex === index ? 'w-5 bg-gold-300' : 'w-2 bg-white/55 hover:bg-white/80'}`}
                       />
                     ))}
                   </div>
@@ -316,9 +316,11 @@ export function International() {
               )}
             </div>
 
-            <div className="px-5 py-5 sm:px-7 sm:py-6">
-              <p className="text-[0.65rem] font-bold uppercase tracking-[0.18em] text-emerald-700">{activeStory.category}</p>
-              <h3 id="gallery-story-title" className="mt-2 font-display text-2xl font-semibold text-slate-950 sm:text-3xl">
+            <div className="border-t border-emerald-100 bg-white px-5 py-5 sm:px-7 sm:py-6">
+              <span className="inline-block rounded-full border border-gold-200 bg-gold-50 px-3 py-1 text-[0.65rem] font-bold uppercase tracking-[0.18em] text-emerald-900">
+                {activeStory.category}
+              </span>
+              <h3 id="gallery-story-title" className="mt-2.5 font-display text-2xl font-semibold text-[#101828] sm:text-3xl">
                 {activeStory.title}
               </h3>
               <p className="mt-2 max-w-3xl text-sm leading-relaxed text-slate-600 sm:text-base">{activeStory.description}</p>

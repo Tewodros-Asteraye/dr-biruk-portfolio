@@ -22,7 +22,7 @@ function App() {
 
   return (
     <PortfolioDataProvider>
-      <div className="min-h-screen bg-white font-sans antialiased">
+      <div className="min-h-screen overflow-x-clip bg-[#FAFAF7] font-sans text-[#101828] antialiased">
         <CustomCursor />
         <ScrollProgress />
         <Header />

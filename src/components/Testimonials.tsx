@@ -53,7 +53,7 @@ export function Testimonials() {
   };
 
   return (
-    <Section id="testimonials" tone="white" decorative className="bg-gradient-to-b from-white via-emerald-50/40 to-white">
+    <Section id="testimonials" tone="light" decorative className="bg-gradient-to-b from-[#FAFAF7] via-emerald-50/40 to-[#FAFAF7]">
       <SectionHeading
         eyebrow="Testimonials"
         title="Words from collaborators"
@@ -75,18 +75,18 @@ export function Testimonials() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: EASE, delay: (index % 3) * 0.08 }}
             whileHover={{ y: -5 }}
-            className="group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-3xl border border-emerald-100 bg-white/95 p-6 text-left shadow-[0_12px_35px_rgba(15,23,42,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:p-7"
+            className="group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-3xl border border-emerald-100 bg-white/95 p-6 text-left shadow-[0_12px_35px_rgba(6,61,56,0.065)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:p-7"
             aria-label={`Read full testimonial from ${testimonial.name}`}
           >
-            <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-100/70 blur-2xl transition-colors group-hover:bg-emerald-200/80" aria-hidden="true" />
+            <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-100/70 blur-2xl transition-colors group-hover:bg-gold-100/80" aria-hidden="true" />
             <div className="relative flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50">
-                <Quote className="h-5 w-5 fill-emerald-100 text-emerald-700" aria-hidden="true" />
+              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50">
+                <Quote className="h-5 w-5 fill-gold-100 text-gold-700" aria-hidden="true" />
               </span>
-              <span className="min-w-0 flex-1 rounded-full border border-emerald-100 bg-emerald-50/80 px-3 py-1.5 text-center text-[0.62rem] font-bold uppercase leading-snug tracking-[0.1em] text-emerald-800">
+              <span className="min-w-0 flex-1 rounded-full border border-gold-200/80 bg-gold-50/90 px-3 py-1.5 text-center text-[0.62rem] font-bold uppercase leading-snug tracking-[0.1em] text-emerald-900">
                 {testimonial.role}
               </span>
-              <Expand className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-emerald-700" aria-hidden="true" />
+              <Expand className="h-4 w-4 shrink-0 text-slate-400 transition-colors group-hover:text-gold-600" aria-hidden="true" />
             </div>
 
             <p className="relative mt-6 line-clamp-4 flex-1 font-display text-base italic leading-relaxed text-slate-700">
@@ -98,7 +98,7 @@ export function Testimonials() {
                 src={testimonial.avatar}
                 alt=""
                 loading="lazy"
-                className="h-12 w-12 shrink-0 rounded-full border-2 border-emerald-100 object-cover shadow-sm"
+                className="h-12 w-12 shrink-0 rounded-full border-2 border-gold-200/80 object-cover shadow-sm"
               />
               <span className="min-w-0">
                 <span className="block truncate text-sm font-bold text-slate-900">{testimonial.name}</span>
@@ -127,12 +127,12 @@ export function Testimonials() {
             initial={{ opacity: 0, scale: 0.96, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             transition={{ duration: 0.3, ease: EASE }}
-            className="relative my-auto w-full max-w-2xl rounded-[2rem] border border-emerald-100 bg-white p-7 shadow-[0_30px_90px_rgba(2,44,34,0.35)] outline-none sm:p-10"
+            className="relative my-auto w-full max-w-2xl rounded-[2rem] border border-gold-300/40 bg-white p-7 shadow-[0_30px_90px_rgba(3,44,41,0.38)] outline-none sm:p-10"
           >
             <button
               type="button"
               onClick={() => setActiveTestimonial(null)}
-              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-emerald-100 text-slate-600 transition-colors hover:border-emerald-300 hover:bg-emerald-50 hover:text-emerald-800 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
+              className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full border border-emerald-100 text-slate-600 transition-colors hover:border-gold-300 hover:bg-gold-50 hover:text-emerald-900 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700"
               aria-label="Close testimonial"
             >
               <X className="h-5 w-5" />
@@ -142,12 +142,12 @@ export function Testimonials() {
               <img
                 src={activeTestimonial.avatar}
                 alt=""
-                className="h-20 w-20 rounded-full border-4 border-emerald-50 object-cover shadow-sm"
+                className="h-20 w-20 rounded-full border-4 border-gold-200/80 object-cover shadow-sm"
               />
-              <span className="mt-5 rounded-full border border-emerald-100 bg-emerald-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-800">
+              <span className="mt-5 rounded-full border border-gold-200/80 bg-gold-50 px-4 py-1.5 text-xs font-bold uppercase tracking-[0.12em] text-emerald-900">
                 {activeTestimonial.role}
               </span>
-              <Quote className="mt-6 h-8 w-8 fill-emerald-100 text-emerald-700" aria-hidden="true" />
+              <Quote className="mt-6 h-8 w-8 fill-gold-100 text-gold-700" aria-hidden="true" />
               <blockquote className="mt-4 font-display text-lg italic leading-relaxed text-slate-700 sm:text-xl">
                 “{activeTestimonial.quote}”
               </blockquote>

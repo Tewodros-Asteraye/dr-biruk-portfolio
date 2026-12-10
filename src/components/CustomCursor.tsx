@@ -56,14 +56,14 @@ export function CustomCursor() {
     <>
       <div
         ref={dotRef}
-        className="pointer-events-none fixed left-0 top-0 z-[90] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-emerald-400 mix-blend-difference"
+        className="pointer-events-none fixed left-0 top-0 z-[90] h-1.5 w-1.5 -translate-x-1/2 -translate-y-1/2 rounded-full bg-gold-400 mix-blend-difference"
         aria-hidden="true"
       />
       <div
         ref={ringRef}
         data-state="idle"
         aria-hidden="true"
-        className="pointer-events-none fixed left-0 top-0 z-[90] -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-400/70 transition-[width,height,background-color,opacity] duration-300 data-[state=hover]:h-14 data-[state=hover]:w-14 data-[state=hover]:bg-emerald-400/10 data-[state=hover]:border-emerald-300 h-8 w-8"
+        className="pointer-events-none fixed left-0 top-0 z-[90] h-8 w-8 -translate-x-1/2 -translate-y-1/2 rounded-full border border-emerald-700/60 transition-[width,height,background-color,border-color,opacity] duration-300 data-[state=hover]:h-14 data-[state=hover]:w-14 data-[state=hover]:border-gold-500 data-[state=hover]:bg-gold-500/10"
       />
     </>
   );

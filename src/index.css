@@ -18,10 +18,11 @@
     scroll-margin-top: var(--site-header-height);
   }
   body {
-    @apply bg-white text-slate-800;
+    background-color: #fafaf7;
+    color: #101828;
   }
   ::selection {
-    @apply bg-emerald-600 text-white;
+    @apply bg-emerald-800 text-white;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
@@ -93,9 +94,9 @@
   width: 10px;
 }
 ::-webkit-scrollbar-track {
-  background: #0f172a;
+  background: #063d38;
 }
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#059669, #10b981);
+  background: linear-gradient(#075e54, #c8a45d);
   border-radius: 5px;
 }

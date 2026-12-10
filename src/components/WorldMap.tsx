@@ -35,7 +35,7 @@ export function WorldMap() {
   return (
     <div ref={ref} className="relative">
       <div
-        className={`relative rounded-3xl border border-slate-800 bg-gradient-to-br from-slate-900 via-slate-950 to-emerald-950/40 overflow-hidden shadow-2xl transition-all duration-1000 ${
+        className={`relative rounded-3xl border border-gold-400/25 bg-gradient-to-br from-[#063D38] via-[#042f2c] to-[#032C29] overflow-hidden shadow-[0_24px_70px_rgba(6,61,56,0.22)] transition-all duration-1000 ${
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
       >
@@ -47,7 +47,7 @@ export function WorldMap() {
           </svg>
         </div>
 
-        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(16,185,129,0.12),transparent_55%)]" />
+        <div className="absolute inset-0 bg-[radial-gradient(circle_at_30%_20%,rgba(200,164,93,0.12),transparent_55%)]" />
 
         <div className="relative aspect-[4/3] sm:aspect-[16/9]">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="absolute inset-0 w-full h-full">
@@ -61,7 +61,7 @@ export function WorldMap() {
                     key={country.name}
                     d={`M ${from.x} ${from.y} Q ${(from.x + to.x) / 2} ${(from.y + to.y) / 2 - 6} ${to.x} ${to.y}`}
                     fill="none"
-                    stroke="rgb(52, 211, 153)"
+                    stroke="rgb(200, 164, 93)"
                     strokeWidth="0.2"
                     strokeDasharray="1.5 1.5"
                     opacity="0.5"
@@ -92,13 +92,13 @@ export function WorldMap() {
               >
                 <span className="relative flex items-center justify-center">
                   {isActive && (
-                    <span className="absolute inline-flex h-8 w-8 rounded-full bg-emerald-400/30 animate-ping" />
+                    <span className="absolute inline-flex h-8 w-8 rounded-full bg-gold-400/30 animate-ping" />
                   )}
                   <span
                     className={`relative inline-flex rounded-full transition-all duration-300 ${
                       isActive
-                        ? 'h-4 w-4 bg-emerald-300 shadow-[0_0_20px_rgba(52,211,153,0.9)]'
-                        : 'h-3 w-3 bg-emerald-500 shadow-[0_0_12px_rgba(16,185,129,0.6)] group-hover:bg-emerald-300'
+                        ? 'h-4 w-4 bg-gold-300 shadow-[0_0_20px_rgba(200,164,93,0.9)]'
+                        : 'h-3 w-3 bg-emerald-400 shadow-[0_0_12px_rgba(16,185,129,0.6)] group-hover:bg-gold-300'
                     }`}
                   />
                 </span>
@@ -110,15 +110,15 @@ export function WorldMap() {
         <div className="relative px-6 pb-6 sm:px-8 sm:pb-8 min-h-[7rem] flex items-end">
           {active ? (
             <div className="animate-fade-in-up" key={active.name}>
-              <div className="flex items-center gap-2 text-emerald-400 text-sm font-semibold">
+              <div className="flex items-center gap-2 text-gold-300 text-sm font-semibold">
                 <MapPin className="h-4 w-4" />
                 {active.name}
               </div>
-              <p className="mt-1 text-slate-300 leading-relaxed">{active.purpose}</p>
+              <p className="mt-1 text-emerald-50/85 leading-relaxed">{active.purpose}</p>
             </div>
           ) : (
-            <div className="flex items-center gap-2 text-slate-400 text-sm">
-              <Globe2 className="h-4 w-4" />
+            <div className="flex items-center gap-2 text-emerald-100/75 text-sm">
+              <Globe2 className="h-4 w-4 text-gold-300" />
               Select a marker to explore each country engagement
             </div>
           )}
@@ -133,8 +133,8 @@ export function WorldMap() {
             onClick={() => setActiveCountry(country.name)}
             className={`rounded-full px-3.5 py-1.5 text-sm font-medium border transition-all duration-200 ${
               activeCountry === country.name
-                ? 'bg-emerald-600 border-emerald-600 text-white shadow-md shadow-emerald-600/30'
-                : 'bg-white border-slate-200 text-slate-600 hover:border-emerald-400 hover:text-emerald-700'
+                ? 'bg-emerald-900 border-gold-400/60 text-white shadow-md shadow-emerald-950/20'
+                : 'bg-white border-emerald-200/80 text-slate-700 hover:border-gold-400 hover:text-emerald-900'
             }`}
           >
             {country.name}

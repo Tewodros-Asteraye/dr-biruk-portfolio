@@ -6,8 +6,8 @@ import { usePortfolioData } from '@/context/usePortfolioData';
 
 const STATUS_STYLES: Record<string, string> = {
   Published: 'border-emerald-200 bg-emerald-50 text-emerald-800',
-  'In Progress': 'border-amber-200 bg-amber-50 text-amber-800',
-  Upcoming: 'border-teal-200 bg-teal-50 text-teal-800',
+  'In Progress': 'border-gold-200 bg-gold-50 text-gold-800',
+  Upcoming: 'border-emerald-200 bg-emerald-50/70 text-emerald-900',
 };
 
 export function Research() {
@@ -24,7 +24,7 @@ export function Research() {
         description="Applied academic research across business, finance, climate, agriculture, and sustainable development."
       />
 
-      <div className="mt-14 rounded-3xl border border-emerald-100 bg-gradient-to-br from-emerald-50/80 to-white p-5 sm:p-7">
+      <div className="mt-14 rounded-3xl border border-emerald-200/80 bg-gradient-to-br from-emerald-50 to-[#FAFAF7] p-5 shadow-[0_18px_50px_rgba(6,61,56,0.06)] sm:p-7">
         <motion.h3
           initial={{ opacity: 0, x: -24 }}
           whileInView={{ opacity: 1, x: 0 }}
@@ -32,8 +32,8 @@ export function Research() {
           transition={{ duration: 0.8, ease: EASE }}
           className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-900 sm:text-sm"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-white text-emerald-700 shadow-sm">
-            <Sparkles className="h-4 w-4" />
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-gold-200/70 bg-white text-emerald-800 shadow-sm">
+            <Sparkles className="h-4 w-4 text-gold-600" />
           </span>
           Research Interests
         </motion.h3>
@@ -41,7 +41,7 @@ export function Research() {
           {RESEARCH_INTERESTS.map((interest) => (
             <StaggerItem key={interest} y={20}>
               <motion.span
-                whileHover={{ y: -2, borderColor: 'rgba(8,127,99,0.45)', color: 'rgb(7 92 77)' }}
+                whileHover={{ y: -2, borderColor: 'rgba(200,164,93,0.7)', color: '#063d38' }}
                 className="inline-block cursor-default rounded-full border border-emerald-100 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-colors"
               >
                 {interest}
@@ -59,7 +59,7 @@ export function Research() {
           transition={{ duration: 0.8, ease: EASE }}
           className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-900 sm:text-sm"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-800">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-gold-200/70 bg-gold-50 text-emerald-900">
             <FileText className="h-4 w-4" />
           </span>
           Selected Publications & Research
@@ -73,7 +73,7 @@ export function Research() {
               <motion.article
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group relative h-full overflow-hidden rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.05)] transition-all duration-300 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-950/10 sm:p-7"
+                className="group relative h-full overflow-hidden rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 before:absolute before:inset-x-6 before:top-0 before:h-0.5 before:bg-gradient-to-r before:from-gold-500 before:via-emerald-500 before:to-transparent hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 sm:p-7"
               >
                 <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-100/70 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
                 <div className="relative flex items-start justify-between gap-4">
@@ -100,7 +100,7 @@ export function Research() {
           transition={{ duration: 0.8, ease: EASE }}
           className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-900 sm:text-sm"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-800">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-gold-200/70 bg-gold-50 text-emerald-900">
             <Sparkles className="h-4 w-4" />
           </span>
           Publication Certificates
@@ -117,10 +117,10 @@ export function Research() {
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.7, ease: EASE, delay: i * 0.08 }}
               whileHover={{ y: -6 }}
-              className="group overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-[0_10px_30px_rgba(15,23,42,0.05)] transition-all hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-950/10"
+              className="group overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
               aria-label={`View publication certificate: ${certificate.title}`}
             >
-              <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-emerald-50 to-slate-50 p-3 sm:p-4">
+              <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-emerald-50 to-[#FAFAF7] p-3 sm:p-4">
                 <img
                   src={certificate.image}
                   alt={`Publication certificate for ${certificate.title}`}
@@ -146,7 +146,7 @@ export function Research() {
           transition={{ duration: 0.8, ease: EASE }}
           className="flex items-center gap-2 text-xs font-bold uppercase tracking-[0.2em] text-emerald-900 sm:text-sm"
         >
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-emerald-100/70 text-emerald-800">
+          <span className="flex h-9 w-9 items-center justify-center rounded-xl border border-gold-200/70 bg-gold-50 text-emerald-900">
             <Mic2 className="h-4 w-4" />
           </span>
           Conferences & Engagements
@@ -157,13 +157,13 @@ export function Research() {
               <motion.div
                 whileHover={{ y: -6 }}
                 transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="h-full rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_10px_30px_rgba(15,23,42,0.05)] transition-all duration-300 hover:-translate-y-1 hover:border-emerald-300 hover:shadow-xl hover:shadow-emerald-950/10"
+                className="group h-full rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800">
+                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200">
                   <BookOpen className="h-5 w-5" />
                 </span>
                 <h4 className="mt-4 font-display text-lg font-semibold text-slate-950">{conf.title}</h4>
-                <p className="mt-2 inline-flex rounded-full bg-emerald-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-800">{conf.role}</p>
+                <p className="mt-2 inline-flex rounded-full border border-gold-200/80 bg-gold-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">{conf.role}</p>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{conf.detail}</p>
               </motion.div>
             </StaggerItem>

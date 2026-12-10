@@ -8,17 +8,17 @@ import { scrollToSection } from '@/hooks/useSmoothScroll';
 export function Footer() {
   const { content: { profile: PROFILE } } = usePortfolioData();
   return (
-    <footer className="relative overflow-hidden border-t border-emerald-200/70 bg-gradient-to-b from-emerald-50 via-white to-emerald-50">
+    <footer className="relative overflow-hidden border-t border-gold-500/30 bg-gradient-to-br from-[#063D38] via-[#063D38] to-[#032C29] text-white">
       <div
-        className="pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-transparent via-emerald-600/50 to-transparent"
+        className="pointer-events-none absolute inset-x-0 top-0 h-px bg-gradient-to-r from-transparent via-gold-400 to-transparent"
         aria-hidden="true"
       />
       <div
-        className="pointer-events-none absolute inset-0 opacity-30"
+        className="pointer-events-none absolute inset-0 opacity-20"
         style={{
-          backgroundImage: 'radial-gradient(circle, rgba(16, 185, 129, 0.22) 1.2px, transparent 1.5px)',
-          backgroundSize: '11px 11px',
-          maskImage: 'linear-gradient(90deg, transparent, black 80%, transparent)',
+          backgroundImage: 'radial-gradient(circle, rgba(200, 164, 93, 0.38) 1px, transparent 1.4px)',
+          backgroundSize: '14px 14px',
+          maskImage: 'linear-gradient(90deg, transparent, black 65%, transparent)',
         }}
         aria-hidden="true"
       />
@@ -32,7 +32,7 @@ export function Footer() {
           >
             <motion.div
               whileHover={{ scale: 1.03 }}
-              className="mx-auto flex h-24 w-64 items-center justify-center rounded-3xl border border-white bg-white/95 px-3 py-2 shadow-xl shadow-emerald-950/10"
+              className="mx-auto flex h-24 w-64 items-center justify-center rounded-3xl border border-gold-300/50 bg-white px-3 py-2 shadow-[0_18px_50px_rgba(0,0,0,0.2)]"
             >
               <img
                 src="/biruk-brand-logo.png"
@@ -41,35 +41,35 @@ export function Footer() {
                 loading="lazy"
               />
             </motion.div>
-            <p className="mt-5 font-display text-xl font-bold text-slate-950 sm:text-2xl">{PROFILE.name}</p>
-            <p className="mt-2 max-w-3xl text-xs font-medium uppercase leading-relaxed tracking-[0.14em] text-emerald-900 sm:text-sm sm:tracking-[0.18em]">{PROFILE.title}</p>
+            <p className="mt-5 font-display text-xl font-bold text-white sm:text-2xl">{PROFILE.name}</p>
+            <p className="mt-2 max-w-3xl text-xs font-medium uppercase leading-relaxed tracking-[0.14em] text-emerald-100 sm:text-sm sm:tracking-[0.18em]">{PROFILE.title}</p>
           </motion.div>
 
-          <nav aria-label="Footer navigation" className="flex max-w-5xl flex-wrap justify-center gap-x-2 gap-y-2 rounded-full border border-emerald-100 bg-white/70 px-3 py-3 shadow-sm sm:gap-x-3 sm:px-5">
+          <nav aria-label="Footer navigation" className="flex max-w-5xl flex-wrap justify-center gap-x-2 gap-y-2 rounded-full border border-white/15 bg-white/[0.06] px-3 py-3 shadow-sm backdrop-blur sm:gap-x-3 sm:px-5">
             {NAV_LINKS.map((link) => (
               <motion.button
                 key={link.id}
                 type="button"
-                whileHover={{ y: -2, color: 'rgb(4 120 87)' }}
+                whileHover={{ y: -2, color: '#D9C489' }}
                 onClick={() => scrollToSection(link.id)}
-                className="rounded-full px-2 py-1 text-xs font-semibold text-slate-700 transition-colors hover:bg-emerald-50 sm:px-2.5 sm:text-sm"
+                className="rounded-full px-2 py-1 text-xs font-semibold text-emerald-50 transition-colors hover:bg-white/10 sm:px-2.5 sm:text-sm"
               >
                 {link.label}
               </motion.button>
             ))}
           </nav>
 
-          <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex max-w-full items-center gap-3 text-sm font-semibold text-emerald-900 transition-colors hover:text-emerald-700 sm:text-base">
-            <span className="hidden h-px w-12 bg-emerald-300 sm:block" aria-hidden="true" />
+          <a href={`mailto:${CONTACT_EMAIL}`} className="inline-flex max-w-full items-center gap-3 text-sm font-semibold text-gold-300 transition-colors hover:text-gold-200 sm:text-base">
+            <span className="hidden h-px w-12 bg-gold-500/60 sm:block" aria-hidden="true" />
             <span className="break-all">{CONTACT_EMAIL}</span>
-            <span className="hidden h-px w-12 bg-emerald-300 sm:block" aria-hidden="true" />
+            <span className="hidden h-px w-12 bg-gold-500/60 sm:block" aria-hidden="true" />
           </a>
         </div>
       </div>
 
-      <div className="relative bg-gradient-to-r from-emerald-950 via-teal-900 to-emerald-950 px-4 py-6 text-white shadow-[0_-10px_35px_rgba(6,78,59,0.12)] sm:px-6">
+      <div className="relative border-t border-white/10 bg-black/10 px-4 py-6 text-white sm:px-6">
         <div className="mx-auto flex max-w-7xl flex-col items-center gap-5 text-center sm:flex-row sm:justify-between sm:text-left">
-          <p className="text-xs text-emerald-50/85 sm:text-sm">
+          <p className="text-xs text-emerald-100/80 sm:text-sm">
             © {new Date().getFullYear()} {PROFILE.name}. All rights reserved.
           </p>
           <motion.button
@@ -81,14 +81,14 @@ export function Footer() {
               if (lenis) lenis.scrollTo(0, { duration: 1.6 });
               else window.scrollTo({ top: 0, behavior: 'smooth' });
             }}
-            className="inline-flex items-center gap-2 rounded-full border border-emerald-200/60 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-emerald-200 hover:bg-white/10 sm:text-sm"
+            className="inline-flex items-center gap-2 rounded-full border border-gold-400/40 px-5 py-2.5 text-xs font-semibold text-white transition-colors hover:border-gold-300 hover:bg-white/10 sm:text-sm"
           >
             <ArrowUp className="h-4 w-4" /> Back to Top
           </motion.button>
           <button
             type="button"
             onClick={() => window.dispatchEvent(new Event('portfolio-admin-open'))}
-            className="border-t border-emerald-100/25 pt-4 text-xs font-semibold text-emerald-50/90 transition-colors hover:text-white sm:border-l sm:border-t-0 sm:py-2 sm:pl-6"
+            className="border-t border-white/15 pt-4 text-xs font-semibold text-emerald-100/90 transition-colors hover:text-gold-200 sm:border-l sm:border-t-0 sm:py-2 sm:pl-6"
           >
             Admin
           </button>

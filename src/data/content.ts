@@ -27,7 +27,7 @@ export const ABOUT = {
     { value: 2, suffix: '', label: 'Doctoral Degrees' },
     { value: 2, suffix: '', label: "Master's Degrees" },
     { value: 7, suffix: '', label: 'Companies Led' },
-    { value: 40, suffix: '+', label: 'Countries Visited' },
+    { value: 40, suffix: '+', label: 'Countries Engaged' },
   ],
 };
 

@@ -9,7 +9,7 @@ export function Partnerships() {
   return (
     <section id="partnerships" className="relative scroll-mt-[var(--site-header-height)] overflow-hidden bg-gradient-to-br from-white via-white to-emerald-50/70 py-16 sm:py-20 lg:py-24">
       <div className="pointer-events-none absolute -left-40 bottom-0 h-[30rem] w-[30rem] rounded-full bg-emerald-100/60 blur-3xl" aria-hidden="true" />
-      <div className="pointer-events-none absolute -right-36 top-0 h-96 w-96 rounded-full bg-teal-50 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-36 top-0 h-96 w-96 rounded-full bg-gold-50/80 blur-3xl" aria-hidden="true" />
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <div className="grid gap-10 lg:grid-cols-[0.88fr_1.12fr] lg:items-start lg:gap-16">
           <motion.div
@@ -19,11 +19,11 @@ export function Partnerships() {
             transition={{ duration: 1, ease: EASE }}
             className="lg:sticky lg:top-28"
           >
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-100/70 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-800">
-              <Handshake className="h-3.5 w-3.5" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-gold-300/70 bg-gold-50/90 px-4 py-1.5 text-xs font-semibold uppercase tracking-[0.25em] text-emerald-900">
+              <Handshake className="h-3.5 w-3.5 text-gold-700" />
               Collaboration
             </span>
-            <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-slate-950 sm:text-4xl lg:text-5xl">
+            <h2 className="mt-5 font-display text-3xl font-semibold leading-tight text-[#101828] sm:text-4xl lg:text-5xl">
               Let's Build <span className="text-emerald-700"><WordReveal text="Partnerships" /></span> That Matter
             </h2>
             <p className="mt-5 max-w-xl text-base leading-8 text-slate-600 sm:text-lg">
@@ -37,7 +37,7 @@ export function Partnerships() {
               }}
               whileHover={{ scale: 1.03 }}
               whileTap={{ scale: 0.97 }}
-              className="group mt-8 inline-flex items-center gap-2 rounded-full bg-gradient-to-r from-emerald-700 to-teal-800 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition-all hover:-translate-y-0.5 hover:shadow-xl"
+              className="group mt-8 inline-flex items-center gap-2 rounded-full border border-gold-400/50 bg-gradient-to-r from-emerald-900 to-emerald-800 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/20 transition-all hover:-translate-y-0.5 hover:shadow-xl"
             >
               Start a Conversation
               <ArrowRight className="h-4 w-4 transition-transform duration-300 group-hover:translate-x-1" />
@@ -50,10 +50,10 @@ export function Partnerships() {
                 <motion.div
                   whileHover={{ y: -5 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className="group h-full rounded-3xl border border-emerald-100 bg-white/90 p-5 shadow-[0_8px_28px_rgba(15,23,42,0.045)] transition-all duration-300 hover:border-emerald-300 hover:bg-white hover:shadow-xl hover:shadow-emerald-950/10 sm:p-6"
+                  className="group h-full rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-[0_10px_30px_rgba(6,61,56,0.055)] transition-all duration-300 hover:border-gold-300 hover:bg-white hover:shadow-xl hover:shadow-emerald-950/10 sm:p-6"
                 >
                   <div className="flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-800 transition-colors group-hover:bg-emerald-700 group-hover:text-white">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200">
                       <Handshake className="h-5 w-5" />
                     </span>
                     <div className="min-w-0">

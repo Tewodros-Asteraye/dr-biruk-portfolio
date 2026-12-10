@@ -20,7 +20,7 @@ export function Business() {
             <motion.article
               whileHover={{ y: -8 }}
               transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              className="group relative h-full overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm transition-shadow duration-300 hover:shadow-2xl"
+              className="group relative h-full overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 hover:border-gold-300 hover:shadow-2xl hover:shadow-emerald-950/15"
             >
               <div className="relative h-44 overflow-hidden">
                 <motion.img
@@ -33,25 +33,25 @@ export function Business() {
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
                 {company.logo && (
-                  <div className="absolute right-4 top-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-white/70 bg-white/95 p-1.5 shadow-lg backdrop-blur">
+                  <div className="absolute right-4 top-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-gold-200/80 bg-white/95 p-1.5 shadow-lg backdrop-blur">
                     <img src={company.logo} alt={`${company.name} logo`} className="h-full w-full object-contain" />
                   </div>
                 )}
-                <span className="absolute left-4 top-4 rounded-full bg-white/90 px-3 py-1 text-xs font-semibold text-emerald-800 backdrop-blur">
+                <span className="absolute left-4 top-4 rounded-full border border-gold-200/70 bg-white/95 px-3 py-1 text-xs font-semibold text-emerald-900 backdrop-blur">
                   {company.sector}
                 </span>
                 <div className="absolute bottom-4 left-4 right-4 flex items-center gap-2 text-white">
-                  <Crown className="h-4 w-4 shrink-0 text-amber-300" />
+                  <Crown className="h-4 w-4 shrink-0 text-gold-300" />
                   <span className="text-sm font-semibold">{company.role}</span>
                 </div>
               </div>
 
               <div className="p-6">
                 <div className="flex items-start justify-between gap-3">
-                  <h3 className="text-lg font-bold leading-snug text-slate-900">{company.name}</h3>
+                  <h3 className="font-display text-xl font-bold leading-snug text-[#101828]">{company.name}</h3>
                   <motion.span
                     whileHover={{ rotate: 45 }}
-                    className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-slate-200 text-slate-400 transition-colors duration-300 group-hover:border-emerald-500 group-hover:bg-emerald-600 group-hover:text-white"
+                    className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-200 text-slate-400 transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-emerald-900 group-hover:text-gold-200"
                   >
                     <ArrowUpRight className="h-4 w-4" />
                   </motion.span>
@@ -62,7 +62,7 @@ export function Business() {
                     href={company.website}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-700 hover:text-emerald-600"
+                    className="mt-4 inline-flex items-center gap-1.5 text-sm font-semibold text-emerald-800 transition-colors hover:text-gold-700"
                   >
                     <ExternalLink className="h-4 w-4" /> Visit website
                   </a>

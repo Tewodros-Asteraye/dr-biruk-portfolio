@@ -134,19 +134,31 @@ async function ensureHomepageStats() {
   if (!profile) return;
 
   const data = profile.data as Record<string, unknown> | undefined;
-  if (!Array.isArray(data?.heroStats)) return;
+  const updates: Record<string, unknown> = {};
 
-  const heroStats = data.heroStats as Array<{ value?: number; label?: string }>;
-  const updatedStats = heroStats.map((stat) => {
-    if (stat.label === 'Companies Led') return { ...stat, value: 7 };
-    if (stat.label === 'Countries Visited') return { ...stat, value: 40 };
-    return stat;
-  });
+  if (Array.isArray(data?.heroStats)) {
+    const heroStats = data.heroStats as Array<{ value?: number; label?: string }>;
+    updates['data.heroStats'] = heroStats.map((stat) => {
+      if (stat.label === 'Companies Led') return { ...stat, value: 7 };
+      if (stat.label === 'Countries Visited') return { ...stat, value: 40 };
+      return stat;
+    });
+  }
 
-  await ProfileModel.updateOne(
-    { key: 'main' },
-    { $set: { 'data.heroStats': updatedStats } },
-  );
+  const about = data?.about as { stats?: Array<{ value?: number; suffix?: string; label?: string }> } | undefined;
+  if (Array.isArray(about?.stats)) {
+    updates['data.about.stats'] = about.stats.map((stat) => {
+      if (stat.label === 'Companies Led') return { ...stat, value: 7 };
+      if (stat.label === 'Countries Engaged' || stat.label === 'Countries Visited') {
+        return { ...stat, value: 40, suffix: '+', label: 'Countries Engaged' };
+      }
+      return stat;
+    });
+  }
+
+  if (Object.keys(updates).length) {
+    await ProfileModel.updateOne({ key: 'main' }, { $set: updates });
+  }
 }
 
 async function seedPortfolio() {
@@ -431,6 +443,7 @@ app.use('/api', (_request, _response, next) => {
 
 app.get('/api/health', (_request, response) => response.json({ status: 'ok' }));
 app.get('/api/content', asyncRoute(async (_request, response) => {
+  response.set('Cache-Control', 'no-store');
   response.json(await publicSnapshot());
 }));
 app.get('/api/content/events', (request, response) => {
