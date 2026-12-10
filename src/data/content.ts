@@ -497,7 +497,7 @@ export const NAV_LINKS = [
 export const HERO_STATS = [
   { value: 2, label: 'Doctoral Degrees' },
   { value: 6, label: 'Companies Led' },
-  { value: 40, label: 'Countries Visited' },
+  { value: 15, label: 'Countries Visited' },
   { value: 10, label: 'Research Areas' },
 ];
 
