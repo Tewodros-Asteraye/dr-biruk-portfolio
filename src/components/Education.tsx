@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { GraduationCap, MapPin } from 'lucide-react';
+import { GraduationCap } from 'lucide-react';
 import { useRef } from 'react';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE } from '@/components/motion';
@@ -50,19 +50,19 @@ export function Education() {
                   viewport={{ once: true, margin: '-60px' }}
                   transition={{ duration: 0.9, ease: EASE, delay: 0.15 }}
                   whileHover={{ y: -6 }}
-                  className={`group w-full rounded-3xl border border-emerald-100 bg-white/95 p-6 shadow-[0_12px_35px_rgba(15,23,42,0.06)] transition-all duration-300 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 sm:p-7 ${
+                  className={`group w-full rounded-2xl border border-emerald-100 bg-white/95 p-6 shadow-[0_10px_30px_rgba(6,61,56,0.06)] transition-all duration-300 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 sm:p-7 ${
                     isLeft ? 'sm:text-right' : ''
                   }`}
                 >
                   <span className="inline-block rounded-full border border-gold-200 bg-gold-50 px-3.5 py-1.5 text-xs font-bold text-emerald-900 transition-colors duration-300 group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-white">
                     {edu.year}
                   </span>
-                  <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-slate-950 sm:text-xl">
+                  <h3 className="mt-4 font-display text-lg font-semibold leading-snug text-[#101828] sm:text-xl">
                     {edu.degree} in {edu.field}
                   </h3>
-                  <div className={`mt-4 flex items-center gap-3 ${isLeft ? 'sm:flex-row-reverse' : ''}`}>
+                  <div className={`mt-4 flex items-center gap-3.5 ${isLeft ? 'sm:flex-row-reverse' : ''}`}>
                     {edu.logo ? (
-                      <span className="flex h-[4.5rem] w-[4.5rem] shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-gold-200/60 bg-[#FAFAF7] p-1.5 shadow-sm">
+                      <span className="flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-gold-200/60 bg-[#FAFAF7] p-1.5 shadow-sm">
                         <img
                           src={edu.logo}
                           alt={`${edu.institution} logo`}
@@ -74,7 +74,7 @@ export function Education() {
                     ) : (
                       <span
                         aria-hidden="true"
-                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl border border-gold-200 bg-gold-50 font-display font-bold text-emerald-900 shadow-sm"
+                        className="flex h-14 w-14 shrink-0 items-center justify-center rounded-xl border border-gold-200 bg-gold-50 font-display font-bold text-emerald-900 shadow-sm"
                       >
                         <span className={edu.institutionMark.length > 4 ? 'text-[10px] tracking-tight' : 'text-lg'}>
                           {edu.institutionMark}
@@ -83,19 +83,18 @@ export function Education() {
                     )}
                     <div className={`min-w-0 ${isLeft ? 'sm:text-right' : ''}`}>
                       <p className="font-semibold text-slate-900">{edu.institution}</p>
-                      <p className={`mt-1 flex items-center gap-1.5 text-xs font-medium text-emerald-700 ${isLeft ? 'sm:justify-end' : ''}`}>
+                      <p className={`mt-1 flex items-center gap-2 text-xs font-medium text-emerald-800 ${isLeft ? 'sm:justify-end' : ''}`}>
                         <img
                           src={`/flags/${edu.flagCode}.png`}
                           alt=""
                           loading="lazy"
-                          className="h-5 w-[1.875rem] rounded-sm border border-slate-200 bg-white object-contain"
+                          className="h-4 w-6 rounded-sm border border-slate-200 bg-white object-contain"
                         />
-                        <MapPin className="h-3.5 w-3.5" />
                         {edu.country}
                       </p>
                     </div>
                   </div>
-                  <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{edu.description}</p>
+                  <p className="mt-3.5 border-t border-emerald-100/70 pt-3.5 text-sm leading-relaxed text-slate-600">{edu.description}</p>
                 </motion.div>
               </div>
             );

@@ -119,13 +119,13 @@ export function International() {
                     <article
                       key={`${country.name}-${index}`}
                       aria-hidden={index >= countries.length}
-                      className="flex w-[19rem] shrink-0 items-center gap-4 rounded-2xl border border-emerald-100/90 bg-white/90 px-3.5 py-3 shadow-sm transition-colors hover:border-gold-300"
+                      className="flex w-[18.5rem] shrink-0 items-center gap-3.5 rounded-xl border border-emerald-100/90 bg-white/95 px-3.5 py-2.5 shadow-sm transition-colors hover:border-gold-300"
                     >
                       <CountryFlag
                         code={country.flagCode}
                         image={country.flagImage}
                         alt={`${country.name} flag`}
-                        className="h-14 w-[5.25rem] rounded border border-slate-200/80 shadow-sm"
+                        className="h-11 w-[4.125rem] rounded border border-slate-200/80 shadow-sm"
                       />
                       <div>
                         <h4 className="font-semibold text-slate-900">{country.name}</h4>
@@ -148,16 +148,13 @@ export function International() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, margin: '-40px' }}
             transition={{ duration: 0.8, ease: EASE, delay: i * 0.1 }}
-            whileHover={{ y: -6 }}
-            className="group rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_12px_34px_rgba(6,61,56,0.065)] transition-all duration-300 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
+            whileHover={{ y: -4 }}
+            className="group rounded-2xl border border-emerald-100 border-t-2 border-t-emerald-800/80 bg-white p-6 shadow-[0_10px_30px_rgba(6,61,56,0.055)] transition-all duration-300 hover:border-gold-300 hover:border-t-gold-500 hover:shadow-xl hover:shadow-emerald-950/10"
           >
-            <motion.div
-              whileHover={{ rotate: -8, scale: 1.1 }}
-              className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors duration-300 group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200"
-            >
+            <div className="flex h-10 w-10 items-center justify-center rounded-xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors duration-300 group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200">
               <Icon className="h-5 w-5" />
-            </motion.div>
-            <h3 className="mt-4 font-semibold text-slate-900">{title}</h3>
+            </div>
+            <h3 className="mt-4 font-semibold text-[#101828]">{title}</h3>
             <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{text}</p>
           </motion.div>
         ))}
@@ -200,7 +197,7 @@ export function International() {
                 setActiveStory(story);
                 setActivePhotoIndex(0);
               }}
-              className="group overflow-hidden rounded-3xl border border-emerald-100 bg-white text-left shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
+              className="group overflow-hidden rounded-2xl border border-emerald-100 bg-white text-left shadow-[0_10px_30px_rgba(6,61,56,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2"
             >
               <div className="relative overflow-hidden">
                 <img

@@ -18,9 +18,9 @@ export function Business() {
         {COMPANIES.map((company) => (
           <StaggerItem key={company.name} y={50}>
             <motion.article
-              whileHover={{ y: -8 }}
-              transition={{ type: 'spring', stiffness: 260, damping: 22 }}
-              className="group relative h-full overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 hover:border-gold-300 hover:shadow-2xl hover:shadow-emerald-950/15"
+              whileHover={{ y: -6 }}
+              transition={{ type: 'spring', stiffness: 260, damping: 24 }}
+              className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-[0_10px_30px_rgba(6,61,56,0.06)] transition-all duration-300 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/12"
             >
               <div className="relative h-44 overflow-hidden">
                 <motion.img
@@ -28,12 +28,12 @@ export function Business() {
                   alt={company.name}
                   loading="lazy"
                   className="h-full w-full object-cover"
-                  whileHover={{ scale: 1.1 }}
+                  whileHover={{ scale: 1.07 }}
                   transition={{ duration: 0.7, ease: EASE }}
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-slate-950/80 via-slate-950/20 to-transparent" />
+                <div className="absolute inset-0 bg-gradient-to-t from-[#032C29]/85 via-slate-950/25 to-transparent" />
                 {company.logo && (
-                  <div className="absolute right-4 top-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-2xl border border-gold-200/80 bg-white/95 p-1.5 shadow-lg backdrop-blur">
+                  <div className="absolute right-4 top-4 flex h-14 w-14 items-center justify-center overflow-hidden rounded-xl border border-gold-200/80 bg-white/95 p-1.5 shadow-lg backdrop-blur">
                     <img src={company.logo} alt={`${company.name} logo`} className="h-full w-full object-contain" />
                   </div>
                 )}
@@ -46,17 +46,22 @@ export function Business() {
                 </div>
               </div>
 
-              <div className="p-6">
+              <div className="flex flex-1 flex-col p-6">
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="font-display text-xl font-bold leading-snug text-[#101828]">{company.name}</h3>
-                  <motion.span
-                    whileHover={{ rotate: 45 }}
-                    className="mt-1 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-200 text-slate-400 transition-colors duration-300 group-hover:border-gold-500 group-hover:bg-emerald-900 group-hover:text-gold-200"
-                  >
-                    <ArrowUpRight className="h-4 w-4" />
-                  </motion.span>
+                  {company.website && (
+                    <a
+                      href={company.website}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={`Visit ${company.name} website`}
+                      className="mt-0.5 flex h-8 w-8 shrink-0 items-center justify-center rounded-full border border-emerald-200 text-emerald-800 transition-colors duration-300 hover:border-gold-500 hover:bg-emerald-900 hover:text-gold-200"
+                    >
+                      <ArrowUpRight className="h-4 w-4" />
+                    </a>
+                  )}
                 </div>
-                <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{company.description}</p>
+                <p className="mt-2.5 flex-1 text-sm leading-relaxed text-slate-600">{company.description}</p>
                 {company.website && (
                   <a
                     href={company.website}

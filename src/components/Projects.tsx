@@ -18,19 +18,19 @@ export function Projects() {
         {PROJECTS.map((project) => (
           <StaggerItem key={project.title} y={60}>
             <motion.article
-              whileHover={{ y: -6 }}
-              transition={{ type: 'spring', stiffness: 250, damping: 22 }}
-              className="group relative isolate overflow-hidden rounded-3xl border border-emerald-900/20 bg-[#101828] shadow-[0_20px_55px_rgba(6,61,56,0.16)] transition-all duration-300 hover:border-gold-400/70 hover:shadow-2xl hover:shadow-emerald-950/20"
+              whileHover={{ y: -5 }}
+              transition={{ type: 'spring', stiffness: 250, damping: 24 }}
+              className="group relative isolate overflow-hidden rounded-2xl border border-emerald-900/20 bg-[#063D38] shadow-[0_18px_50px_rgba(6,61,56,0.16)] transition-all duration-300 hover:border-gold-400/70 hover:shadow-2xl hover:shadow-emerald-950/20"
             >
               <motion.img
                 src={project.image}
                 alt={project.title}
                 loading="lazy"
                 className="aspect-[4/3] w-full object-cover sm:aspect-[16/10]"
-                whileHover={{ scale: 1.06 }}
+                whileHover={{ scale: 1.05 }}
                 transition={{ duration: 0.8, ease: EASE }}
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/45 to-transparent" />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#032C29]/95 via-[#063D38]/55 to-transparent" />
               <div className="absolute inset-x-0 bottom-0 p-5 sm:p-7">
                 <div className="flex flex-wrap gap-2">
                   {project.tags.map((tag) => (
@@ -52,17 +52,17 @@ export function Projects() {
         whileInView={{ opacity: 1, y: 0 }}
         viewport={{ once: true, amount: 0.2 }}
         transition={{ duration: 1, ease: EASE }}
-        className="relative mt-16 overflow-hidden rounded-3xl border border-gold-400/25 bg-gradient-to-br from-[#101828] via-emerald-950 to-[#063D38] p-6 shadow-2xl shadow-emerald-950/20 sm:mt-20 sm:p-10"
+        className="relative mt-16 overflow-hidden rounded-2xl border border-gold-400/25 bg-gradient-to-br from-[#101828] via-emerald-950 to-[#063D38] p-6 shadow-2xl shadow-emerald-950/20 sm:mt-20 sm:p-10"
       >
-        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-gold-400/15 blur-3xl" aria-hidden="true" />
+        <div className="pointer-events-none absolute -right-20 -top-24 h-64 w-64 rounded-full bg-gold-400/12 blur-3xl" aria-hidden="true" />
         <h3 className="relative font-display text-xl font-semibold text-white sm:text-2xl">Areas of Contribution</h3>
-        <StaggerGroup className="mt-6 grid gap-3 sm:grid-cols-2" gap={0.06}>
+        <StaggerGroup className="mt-6 grid gap-3.5 sm:grid-cols-2" gap={0.06}>
           {ACHIEVEMENTS.map((item) => (
             <StaggerItem key={item} y={18}>
-              <motion.div whileHover={{ x: 4 }} className="flex items-start gap-3">
+              <div className="flex items-start gap-3">
                 <CheckCircle2 className="mt-0.5 h-5 w-5 shrink-0 text-gold-300" />
                 <span className="text-sm leading-relaxed text-slate-200">{item}</span>
-              </motion.div>
+              </div>
             </StaggerItem>
           ))}
         </StaggerGroup>

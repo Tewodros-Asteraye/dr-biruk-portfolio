@@ -1,8 +1,19 @@
 import { motion } from 'framer-motion';
-import { ArrowRight, Handshake } from 'lucide-react';
+import { ArrowRight, FlaskConical, Globe2, GraduationCap, Handshake, Landmark, Leaf, Sprout, TrendingUp } from 'lucide-react';
 import { EASE, StaggerGroup, StaggerItem, WordReveal } from '@/components/motion';
 import { usePortfolioData } from '@/context/usePortfolioData';
 import { scrollToSection } from '@/hooks/useSmoothScroll';
+
+function partnerIcon(title: string) {
+  if (/universit|academic/i.test(title)) return GraduationCap;
+  if (/research|scientific/i.test(title)) return FlaskConical;
+  if (/international|development org/i.test(title)) return Globe2;
+  if (/climate|environment/i.test(title)) return Leaf;
+  if (/investor|business/i.test(title)) return TrendingUp;
+  if (/agricultur|technology/i.test(title)) return Sprout;
+  if (/government|agenc/i.test(title)) return Landmark;
+  return Handshake;
+}
 
 export function Partnerships() {
   const { content: { partnerTypes: PARTNER_TYPES } } = usePortfolioData();
@@ -45,25 +56,28 @@ export function Partnerships() {
           </motion.div>
 
           <StaggerGroup className="grid gap-4 sm:grid-cols-2" gap={0.07}>
-            {PARTNER_TYPES.map((type) => (
-              <StaggerItem key={type.title} y={28}>
-                <motion.div
-                  whileHover={{ y: -5 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className="group h-full rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-[0_10px_30px_rgba(6,61,56,0.055)] transition-all duration-300 hover:border-gold-300 hover:bg-white hover:shadow-xl hover:shadow-emerald-950/10 sm:p-6"
-                >
-                  <div className="flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200">
-                      <Handshake className="h-5 w-5" />
-                    </span>
-                    <div className="min-w-0">
-                      <p className="font-semibold leading-snug text-slate-900">{type.title}</p>
-                      <p className="mt-2 text-sm leading-relaxed text-slate-600">{type.description}</p>
+            {PARTNER_TYPES.map((type) => {
+              const Icon = partnerIcon(type.title);
+              return (
+                <StaggerItem key={type.title} y={28}>
+                  <motion.div
+                    whileHover={{ y: -4 }}
+                    transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                    className="group h-full rounded-2xl border border-emerald-100 bg-white/95 p-5 shadow-[0_8px_26px_rgba(6,61,56,0.05)] transition-all duration-300 hover:border-gold-300 hover:bg-white hover:shadow-xl hover:shadow-emerald-950/10 sm:p-6"
+                  >
+                    <div className="flex items-start gap-4">
+                      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200">
+                        <Icon className="h-5 w-5" />
+                      </span>
+                      <div className="min-w-0">
+                        <p className="font-semibold leading-snug text-[#101828]">{type.title}</p>
+                        <p className="mt-2 text-sm leading-relaxed text-slate-600">{type.description}</p>
+                      </div>
                     </div>
-                  </div>
-                </motion.div>
-              </StaggerItem>
-            ))}
+                  </motion.div>
+                </StaggerItem>
+              );
+            })}
           </StaggerGroup>
         </div>
       </div>

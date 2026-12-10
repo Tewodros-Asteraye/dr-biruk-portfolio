@@ -1,5 +1,5 @@
 import { motion, useReducedMotion } from 'framer-motion';
-import { ArrowUpRight, Globe2 } from 'lucide-react';
+import { ArrowUpRight, ChevronRight, Globe2 } from 'lucide-react';
 import { useState } from 'react';
 import { EASE } from '@/components/motion';
 import { CountryFlag } from '@/components/CountryFlag';
@@ -32,7 +32,7 @@ export function GlobalFootprint() {
         </div>
 
         <div
-          className="group mt-8 overflow-hidden rounded-3xl border border-emerald-100 bg-white/80 py-3 shadow-[0_12px_35px_rgba(15,23,42,0.06)]"
+          className="group mt-8 overflow-hidden rounded-2xl border border-emerald-100 bg-white/85 py-3 shadow-[0_10px_30px_rgba(6,61,56,0.055)]"
           role="region"
           aria-label="Institutional experience"
           onMouseEnter={() => setMarqueePaused(true)}
@@ -47,20 +47,20 @@ export function GlobalFootprint() {
               <article
                 key={`${institution.name}-${index}`}
                 aria-hidden={index >= INSTITUTIONAL_EXPERIENCE.length}
-                className="mx-2 flex h-32 w-[15.5rem] shrink-0 items-center gap-3 rounded-2xl border border-emerald-100 bg-white px-4 shadow-sm transition-all hover:border-gold-300 hover:shadow-md sm:w-[18rem]"
+                className="mx-2 flex h-28 w-[15.5rem] shrink-0 items-center gap-3.5 rounded-xl border border-emerald-100 bg-white px-4 shadow-sm transition-all hover:border-gold-300 hover:shadow-md sm:w-[18rem]"
               >
-                <div className="flex h-16 w-16 shrink-0 items-center justify-center rounded-2xl border border-gold-200/60 bg-[#FAFAF7] p-2">
+                <div className="flex h-14 w-14 shrink-0 items-center justify-center rounded-lg border border-gold-200/60 bg-[#FAFAF7] p-2">
                   <img
                     src={institution.logo}
                     alt=""
                     loading="lazy"
                     decoding="async"
-                    className={`max-h-12 w-full object-contain ${institution.prominent ? 'scale-105' : ''}`}
+                    className={`max-h-10 w-full object-contain ${institution.prominent ? 'scale-105' : ''}`}
                   />
                 </div>
                 <div className="min-w-0">
                   <p className="text-[0.62rem] font-bold uppercase tracking-[0.16em] text-emerald-800">{institution.category}</p>
-                  <h3 className="mt-1.5 text-sm font-semibold leading-snug text-slate-900">{institution.name}</h3>
+                  <h3 className="mt-1 text-sm font-semibold leading-snug text-slate-900">{institution.name}</h3>
                 </div>
               </article>
             ))}
@@ -88,24 +88,30 @@ export function GlobalFootprint() {
                     aria-pressed={isActive}
                     onClick={() => setActiveCountry(country.name)}
                     onMouseEnter={() => setActiveCountry(country.name)}
-                    className={`group flex min-h-24 items-center gap-3 rounded-2xl border p-3 text-left transition-all duration-300 ${
+                    className={`group flex min-h-[4.75rem] items-center gap-3 rounded-xl border px-3 py-2.5 text-left transition-all duration-200 ${
                       isActive
                         ? 'border-emerald-900 bg-emerald-900 text-white shadow-lg shadow-emerald-900/20 ring-1 ring-gold-400/60'
-                        : 'border-emerald-100 bg-white/95 text-slate-900 hover:-translate-y-1 hover:border-gold-400 hover:shadow-md'
+                        : 'border-emerald-100 bg-white/95 text-slate-900 hover:-translate-y-0.5 hover:border-gold-400 hover:shadow-md'
                     } focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2`}
                   >
                     <CountryFlag
                       code={country.flagCode}
                       image={country.flagImage}
                       alt={`${country.name} flag`}
-                      className="h-10 w-[3.75rem] rounded border border-slate-200/80 shadow-sm"
+                      className="h-9 w-[3.375rem] rounded border border-slate-200/80 shadow-sm"
                     />
-                    <span className="min-w-0">
-                      <span className="block text-sm font-semibold leading-tight">{country.name}</span>
-                      <span className={`mt-1 block text-[0.65rem] leading-snug ${isActive ? 'text-gold-200' : 'text-slate-500'}`}>
-                        Explore engagement
+                    <span className="min-w-0 flex-1">
+                      <span className="block text-sm font-semibold leading-snug">{country.name}</span>
+                      <span className={`mt-0.5 block font-mono text-[0.62rem] uppercase tracking-wider ${isActive ? 'text-gold-200' : 'text-slate-400'}`}>
+                        {country.flagCode}
                       </span>
                     </span>
+                    <ChevronRight
+                      className={`h-4 w-4 shrink-0 transition-transform duration-200 ${
+                        isActive ? 'translate-x-0.5 text-gold-300' : 'text-slate-300 group-hover:translate-x-0.5 group-hover:text-emerald-700'
+                      }`}
+                      aria-hidden="true"
+                    />
                   </button>
                 );
               })}

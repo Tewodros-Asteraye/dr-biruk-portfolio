@@ -75,13 +75,12 @@ export function Testimonials() {
             viewport={{ once: true, amount: 0.15 }}
             transition={{ duration: 0.65, ease: EASE, delay: (index % 3) * 0.08 }}
             whileHover={{ y: -5 }}
-            className="group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-3xl border border-emerald-100 bg-white/95 p-6 text-left shadow-[0_12px_35px_rgba(6,61,56,0.065)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:p-7"
+            className="group relative flex h-full min-h-[19rem] flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white/95 p-6 text-left shadow-[0_10px_30px_rgba(6,61,56,0.06)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-700 focus-visible:ring-offset-2 sm:p-7"
             aria-label={`Read full testimonial from ${testimonial.name}`}
           >
-            <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-100/70 blur-2xl transition-colors group-hover:bg-gold-100/80" aria-hidden="true" />
-            <div className="relative flex items-center gap-3">
-              <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50">
-                <Quote className="h-5 w-5 fill-gold-100 text-gold-700" aria-hidden="true" />
+            <div className="flex items-center gap-3">
+              <span className="flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-gold-200/70 bg-gold-50">
+                <Quote className="h-4 w-4 fill-gold-100 text-gold-700" aria-hidden="true" />
               </span>
               <span className="min-w-0 flex-1 rounded-full border border-gold-200/80 bg-gold-50/90 px-3 py-1.5 text-center text-[0.62rem] font-bold uppercase leading-snug tracking-[0.1em] text-emerald-900">
                 {testimonial.role}

@@ -39,10 +39,10 @@ export function WorldMap() {
           visible ? 'opacity-100 translate-y-0' : 'opacity-0 translate-y-10'
         }`}
       >
-        <div className="absolute inset-0 opacity-[0.15]">
+        <div className="absolute inset-0 opacity-[0.10]">
           <svg viewBox="0 0 100 100" preserveAspectRatio="none" className="w-full h-full">
             {GRATICULE.map((g, i) => (
-              <path key={i} d={g.path} stroke="currentColor" strokeWidth="0.15" fill="none" className="text-emerald-400" />
+              <path key={i} d={g.path} stroke="currentColor" strokeWidth="0.15" fill="none" className="text-emerald-300" />
             ))}
           </svg>
         </div>

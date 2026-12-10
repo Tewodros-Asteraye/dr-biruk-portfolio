@@ -97,18 +97,8 @@ export function Contact() {
 
   return (
     <section id="contact" className="relative scroll-mt-[var(--site-header-height)] overflow-hidden bg-gradient-to-br from-[#FAFAF7] via-emerald-50/70 to-white py-16 sm:py-20 lg:py-24">
-      <motion.div
-        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-200/50 blur-3xl"
-        animate={{ y: [0, -30, 0] }}
-        transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
-        aria-hidden="true"
-      />
-      <motion.div
-        className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-gold-100/60 blur-3xl"
-        animate={{ y: [0, 30, 0] }}
-        transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
-        aria-hidden="true"
-      />
+      <div className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-200/40 blur-3xl" aria-hidden="true" />
+      <div className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-gold-100/55 blur-3xl" aria-hidden="true" />
 
       <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <motion.div
@@ -169,7 +159,7 @@ export function Contact() {
                   whileTap={{ scale: 0.94 }}
                   title="WhatsApp"
                   aria-label="Talk with Dr. Biruk on WhatsApp"
-                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-900 transition-all hover:-translate-y-0.5 hover:border-gold-400 hover:bg-emerald-900 hover:text-gold-200"
+                  className="flex h-11 w-11 items-center justify-center rounded-xl border border-emerald-200 bg-emerald-50 text-emerald-900 transition-all hover:-translate-y-0.5 hover:border-gold-400 hover:bg-emerald-900 hover:text-gold-200"
                 >
                   <MessageCircle className="h-5 w-5" />
                 </motion.a>
@@ -182,7 +172,7 @@ export function Contact() {
                     whileTap={{ scale: 0.94 }}
                     title={`${label} — link coming soon`}
                     aria-label={`${label} link coming soon; use the contact form`}
-                    className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition-all hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50 hover:text-emerald-900"
+                    className="flex h-11 w-11 items-center justify-center rounded-xl border border-slate-200 bg-white text-slate-600 transition-all hover:-translate-y-0.5 hover:border-gold-400 hover:bg-gold-50 hover:text-emerald-900"
                   >
                     <Icon className="h-5 w-5" />
                   </motion.button>
@@ -372,7 +362,7 @@ function ContactInfoCard({
 }) {
   const content = (
     <>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-gold-200/70 bg-gold-50 text-emerald-900">
         <Icon className="h-5 w-5" />
       </span>
       <span>

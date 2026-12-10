@@ -40,12 +40,9 @@ export function Research() {
         <StaggerGroup className="mt-5 flex flex-wrap gap-2.5" gap={0.05}>
           {RESEARCH_INTERESTS.map((interest) => (
             <StaggerItem key={interest} y={20}>
-              <motion.span
-                whileHover={{ y: -2, borderColor: 'rgba(200,164,93,0.7)', color: '#063d38' }}
-                className="inline-block cursor-default rounded-full border border-emerald-100 bg-white px-4 py-2.5 text-sm font-medium text-slate-700 shadow-sm transition-colors"
-              >
+              <span className="inline-block rounded-full border border-emerald-100 bg-white px-4 py-2 text-sm font-medium text-slate-700 shadow-sm">
                 {interest}
-              </motion.span>
+              </span>
             </StaggerItem>
           ))}
         </StaggerGroup>
@@ -71,19 +68,18 @@ export function Research() {
           {PUBLICATIONS.map((pub) => (
             <StaggerItem key={pub.title}>
               <motion.article
-                whileHover={{ y: -6 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group relative h-full overflow-hidden rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 before:absolute before:inset-x-6 before:top-0 before:h-0.5 before:bg-gradient-to-r before:from-gold-500 before:via-emerald-500 before:to-transparent hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 sm:p-7"
+                whileHover={{ y: -5 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                className="group relative flex h-full flex-col overflow-hidden rounded-2xl border border-emerald-100 bg-white p-6 shadow-[0_10px_30px_rgba(6,61,56,0.06)] transition-all duration-300 before:absolute before:inset-x-6 before:top-0 before:h-0.5 before:bg-gradient-to-r before:from-gold-500 before:via-emerald-500 before:to-transparent hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10 sm:p-7"
               >
-                <div className="absolute -right-10 -top-10 h-28 w-28 rounded-full bg-emerald-100/70 blur-2xl transition-opacity duration-500 group-hover:opacity-100" />
-                <div className="relative flex items-start justify-between gap-4">
+                <div className="flex items-start justify-between gap-4">
                   <span className="rounded-full bg-emerald-50 px-3 py-1.5 text-xs font-semibold text-emerald-900">{pub.type}</span>
                   <span className={`rounded-full border px-3 py-1.5 text-xs font-semibold ${STATUS_STYLES[pub.status]}`}>{pub.status}</span>
                 </div>
-                <h4 className="relative mt-5 font-display text-lg font-semibold leading-snug text-slate-950 transition-colors group-hover:text-emerald-800 sm:text-xl">
+                <h4 className="mt-5 flex-1 font-display text-lg font-semibold leading-snug text-[#101828] transition-colors group-hover:text-emerald-800 sm:text-xl">
                   {pub.title}
                 </h4>
-                <p className="relative mt-3 border-t border-emerald-100 pt-3 text-sm leading-relaxed text-slate-600">
+                <p className="mt-4 border-t border-emerald-100 pt-3 text-sm leading-relaxed text-slate-600">
                   {pub.venue} · {pub.year}
                 </p>
               </motion.article>
@@ -116,17 +112,17 @@ export function Research() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, amount: 0.15 }}
               transition={{ duration: 0.7, ease: EASE, delay: i * 0.08 }}
-              whileHover={{ y: -6 }}
-              className="group overflow-hidden rounded-3xl border border-emerald-100 bg-white shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
+              whileHover={{ y: -5 }}
+              className="group overflow-hidden rounded-2xl border border-emerald-100 bg-white shadow-[0_10px_30px_rgba(6,61,56,0.06)] transition-all hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
               aria-label={`View publication certificate: ${certificate.title}`}
             >
-              <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-emerald-50 to-[#FAFAF7] p-3 sm:p-4">
+              <div className="aspect-[4/3] overflow-hidden bg-gradient-to-br from-emerald-50/70 to-[#FAFAF7] p-3 sm:p-4">
                 <img
                   src={certificate.image}
                   alt={`Publication certificate for ${certificate.title}`}
                   loading="lazy"
                   decoding="async"
-                  className="h-full w-full object-contain drop-shadow-sm transition-transform duration-700 group-hover:scale-[1.025]"
+                  className="h-full w-full rounded-lg object-contain drop-shadow-sm transition-transform duration-700 group-hover:scale-[1.02]"
                 />
               </div>
               <div className="border-t border-emerald-50 px-5 py-4">
@@ -155,15 +151,17 @@ export function Research() {
           {CONFERENCES.map((conf) => (
             <StaggerItem key={conf.title}>
               <motion.div
-                whileHover={{ y: -6 }}
-                transition={{ type: 'spring', stiffness: 280, damping: 22 }}
-                className="group h-full rounded-3xl border border-emerald-100 bg-white p-6 shadow-[0_12px_34px_rgba(6,61,56,0.07)] transition-all duration-300 hover:-translate-y-1 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
+                whileHover={{ y: -5 }}
+                transition={{ type: 'spring', stiffness: 280, damping: 24 }}
+                className="group flex h-full flex-col rounded-2xl border border-emerald-100 bg-white p-6 shadow-[0_10px_30px_rgba(6,61,56,0.06)] transition-all duration-300 hover:border-gold-300 hover:shadow-xl hover:shadow-emerald-950/10"
               >
-                <span className="flex h-11 w-11 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200">
-                  <BookOpen className="h-5 w-5" />
-                </span>
-                <h4 className="mt-4 font-display text-lg font-semibold text-slate-950">{conf.title}</h4>
-                <p className="mt-2 inline-flex rounded-full border border-gold-200/80 bg-gold-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">{conf.role}</p>
+                <div className="flex items-center justify-between gap-3">
+                  <span className="inline-flex rounded-full border border-gold-200/80 bg-gold-50 px-3 py-1 text-xs font-semibold uppercase tracking-wider text-emerald-900">
+                    {conf.role}
+                  </span>
+                  <BookOpen className="h-4 w-4 shrink-0 text-gold-600 transition-colors group-hover:text-emerald-800" aria-hidden="true" />
+                </div>
+                <h4 className="mt-4 font-display text-lg font-semibold leading-snug text-[#101828]">{conf.title}</h4>
                 <p className="mt-2.5 text-sm leading-relaxed text-slate-600">{conf.detail}</p>
               </motion.div>
             </StaggerItem>

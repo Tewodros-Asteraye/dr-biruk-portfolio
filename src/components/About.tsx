@@ -81,18 +81,17 @@ export function About() {
             {PILLARS.map(({ icon: Icon, title, text }) => (
               <StaggerItem key={title}>
                 <motion.div
-                  whileHover={{ y: -6 }}
-                  transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className="group h-full rounded-3xl border border-emerald-100/90 bg-white/95 p-6 shadow-[0_10px_30px_rgba(6,61,56,0.055)] transition-all duration-300 hover:border-gold-300 hover:bg-white hover:shadow-xl hover:shadow-emerald-950/10"
+                  whileHover={{ y: -4 }}
+                  transition={{ type: 'spring', stiffness: 300, damping: 24 }}
+                  className="group h-full rounded-2xl border border-emerald-100/90 border-l-2 border-l-gold-500/80 bg-white/95 p-5 shadow-[0_8px_26px_rgba(6,61,56,0.05)] transition-all duration-300 hover:border-gold-300 hover:bg-white hover:shadow-lg hover:shadow-emerald-950/10 sm:p-6"
                 >
-                  <motion.div
-                    whileHover={{ rotate: -8, scale: 1.1 }}
-                    className="flex h-12 w-12 items-center justify-center rounded-2xl border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors duration-300 group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200"
-                  >
-                    <Icon className="h-5 w-5" />
-                  </motion.div>
-                  <h3 className="mt-4 font-semibold text-slate-900">{title}</h3>
-                  <p className="mt-1.5 text-sm leading-relaxed text-slate-600">{text}</p>
+                  <div className="flex items-center gap-3">
+                    <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-lg border border-gold-200/70 bg-gold-50 text-emerald-900 transition-colors duration-300 group-hover:border-emerald-800 group-hover:bg-emerald-800 group-hover:text-gold-200">
+                      <Icon className="h-4 w-4" />
+                    </span>
+                    <h3 className="font-semibold text-[#101828]">{title}</h3>
+                  </div>
+                  <p className="mt-3 text-sm leading-relaxed text-slate-600">{text}</p>
                 </motion.div>
               </StaggerItem>
             ))}
