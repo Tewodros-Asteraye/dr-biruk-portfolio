@@ -32,7 +32,7 @@
 - Six companies listed (Africa Climate Action PLC, Anchor Financial Technology, Biruk Mechanized Farm, Frontier Integrated Farm, Frontier Honey and Wax Processing, Biruk Poultry Farm) — card layout ready for real logos/links.
 - Client supplied real assets; only targeted updates allowed ("don't touch other things"):
   - Real professional photo in hero and About imagery (replaces placeholder).
-  - Africa Climate Actions PLC: official logo, website link `https://africaclimateactions.com`, business-card email `info@africaclimateactions.com`, phone `+251-98384-2627` (also shown in contact area).
+  - Africa Climate Actions PLC: official logo, website link `https://africaclimateactions.com`, business-card email `birukheva5050@gmail.com`, phone `+251-98384-2627` (also shown in contact area).
 - Social icons (user-requested): WhatsApp is wired to direct chat via `+251-98384-2627`; the other five icons are placeholders that route to the contact form until real account links arrive — deliberately no guessed usernames. Real handles will be supplied by client next.
 - Custom cursor intentionally disabled on touch devices.
 

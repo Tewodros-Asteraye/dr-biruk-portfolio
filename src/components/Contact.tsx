@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { AnimatePresence, motion } from 'framer-motion';
 import { CheckCircle2, ExternalLink, Facebook, Instagram, Linkedin, Loader2, Mail, MapPin, MessageCircle, Phone, Send, Youtube } from 'lucide-react';
-import { supabase } from '@/lib/supabase';
+import { CONTACT_EMAIL } from '@/data/content';
 import { EASE } from '@/components/motion';
 import { useMagnetic } from '@/hooks/usePointer';
 import { usePortfolioData } from '@/context/usePortfolioData';
@@ -21,6 +21,7 @@ type FormState = {
   organization: string;
   subject: string;
   message: string;
+  website: string;
 };
 
 const INITIAL_FORM: FormState = {
@@ -29,6 +30,7 @@ const INITIAL_FORM: FormState = {
   organization: '',
   subject: SUBJECTS[0],
   message: '',
+  website: '',
 };
 
 export function Contact() {
@@ -53,6 +55,7 @@ export function Contact() {
 
   const submit = async (e: React.FormEvent) => {
     e.preventDefault();
+    if (sending) return;
     setError(null);
 
     if (!form.name.trim() || !form.email.trim() || !form.message.trim()) {
@@ -65,33 +68,43 @@ export function Contact() {
     }
 
     setSending(true);
-    const { error: insertError } = await supabase.from('contact_messages').insert({
-      name: form.name.trim(),
-      email: form.email.trim(),
-      organization: form.organization.trim() || null,
-      subject: form.subject,
-      message: form.message.trim(),
-    });
-    setSending(false);
+    try {
+      const response = await fetch('/api/contact', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify({
+          name: form.name.trim(),
+          email: form.email.trim(),
+          organization: form.organization.trim(),
+          subject: form.subject,
+          message: form.message.trim(),
+          website: form.website,
+        }),
+      });
+      const result: unknown = await response.json();
+      if (!response.ok || typeof result !== 'object' || result === null || !('success' in result) || result.success !== true) {
+        throw new Error('Contact email request failed.');
+      }
 
-    if (insertError) {
-      setError('Your message could not be sent right now. Please try again or use the email address below.');
-      return;
+      setSent(true);
+      setForm(INITIAL_FORM);
+    } catch {
+      setError('Sorry, your message could not be sent. Please try again later or contact us directly by email.');
+    } finally {
+      setSending(false);
     }
-    setSent(true);
-    setForm(INITIAL_FORM);
   };
 
   return (
-    <section id="contact" className="relative scroll-mt-[var(--site-header-height)] overflow-hidden bg-[#f7f7f5] py-16 sm:py-20 lg:py-24">
+    <section id="contact" className="relative scroll-mt-[var(--site-header-height)] overflow-hidden bg-gradient-to-br from-white via-emerald-50/45 to-teal-50/80 py-16 sm:py-20 lg:py-24">
       <motion.div
-        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-100/60 blur-3xl"
+        className="pointer-events-none absolute -left-32 top-1/4 h-96 w-96 rounded-full bg-emerald-200/50 blur-3xl"
         animate={{ y: [0, -30, 0] }}
         transition={{ duration: 10, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden="true"
       />
       <motion.div
-        className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-amber-100/50 blur-3xl"
+        className="pointer-events-none absolute -right-32 bottom-1/4 h-96 w-96 rounded-full bg-teal-200/45 blur-3xl"
         animate={{ y: [0, 30, 0] }}
         transition={{ duration: 12, repeat: Infinity, ease: 'easeInOut' }}
         aria-hidden="true"
@@ -115,15 +128,15 @@ export function Contact() {
           <p className="mt-5 text-lg text-slate-600">For academic, research, business, and international collaboration inquiries.</p>
         </motion.div>
 
-        <div className="mt-14 grid gap-10 lg:grid-cols-5">
+        <div className="mt-10 grid gap-7 sm:mt-12 lg:grid-cols-5 lg:gap-8">
           <motion.div
             initial={{ opacity: 0, x: -40 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 1, ease: EASE }}
-            className="space-y-6 lg:col-span-2"
+            className="space-y-4 lg:col-span-2"
           >
-            <ContactInfoCard icon={Mail} label="Professional Email" value={PROFILE.email} href={`mailto:${PROFILE.email}`} />
+            <ContactInfoCard icon={Mail} label="Professional Email" value={CONTACT_EMAIL} href={`mailto:${CONTACT_EMAIL}`} />
             <ContactInfoCard icon={Phone} label="Business Contact" value={PROFILE.phone} href={`tel:${PROFILE.phone.replace(/\s/g, '')}`} />
             <ContactInfoCard icon={MapPin} label="Location" value={PROFILE.location} />
             <motion.a
@@ -131,18 +144,18 @@ export function Contact() {
               target="_blank"
               rel="noopener noreferrer"
               whileHover={{ x: 4 }}
-              className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-200 hover:border-emerald-400 hover:shadow-md"
+              className="flex items-center gap-4 rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-lg"
             >
               <span className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-50 text-sm font-bold text-emerald-800">
                 in
               </span>
               <span>
                 <span className="block text-xs uppercase tracking-wider text-slate-400">LinkedIn</span>
-                <span className="block text-sm font-semibold text-white">Connect professionally</span>
+                <span className="block text-sm font-semibold text-slate-900">Connect professionally</span>
               </span>
             </motion.a>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
               <p className="text-xs uppercase tracking-wider text-slate-600">Connect on Social Media</p>
               <p className="mt-2 text-sm leading-relaxed text-slate-600">
                 WhatsApp is available now. Other social profile links are coming soon; use the contact form in the meantime.
@@ -156,7 +169,7 @@ export function Contact() {
                   whileTap={{ scale: 0.94 }}
                   title="WhatsApp"
                   aria-label="Talk with Dr. Biruk on WhatsApp"
-                  className="flex h-11 w-11 items-center justify-center rounded-full border border-emerald-200 bg-emerald-50 text-emerald-800 transition-colors hover:border-emerald-600 hover:bg-emerald-700 hover:text-white"
+                  className="flex h-11 w-11 items-center justify-center rounded-2xl border border-emerald-200 bg-emerald-50 text-emerald-800 transition-all hover:-translate-y-0.5 hover:border-emerald-600 hover:bg-emerald-700 hover:text-white"
                 >
                   <MessageCircle className="h-5 w-5" />
                 </motion.a>
@@ -169,7 +182,7 @@ export function Contact() {
                     whileTap={{ scale: 0.94 }}
                     title={`${label} — link coming soon`}
                     aria-label={`${label} link coming soon; use the contact form`}
-                    className="flex h-11 w-11 items-center justify-center rounded-full border border-slate-200 bg-white text-slate-600 transition-colors hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800"
+                    className="flex h-11 w-11 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-600 transition-all hover:-translate-y-0.5 hover:border-emerald-400 hover:bg-emerald-50 hover:text-emerald-800"
                   >
                     <Icon className="h-5 w-5" />
                   </motion.button>
@@ -177,7 +190,7 @@ export function Contact() {
               </div>
             </div>
 
-            <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">
               <p className="text-xs uppercase tracking-wider text-slate-600">Company Websites & Availability</p>
               <ul className="mt-3 space-y-2">
                 {COMPANIES.slice(0, 3).map((company) => (
@@ -208,7 +221,7 @@ export function Contact() {
             transition={{ duration: 1, ease: EASE, delay: 0.15 }}
             className="lg:col-span-3"
           >
-            <div className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+            <div className="rounded-3xl border border-emerald-100 bg-white/95 p-5 shadow-xl shadow-emerald-950/10 backdrop-blur sm:p-8">
               <AnimatePresence mode="wait">
                 {sent ? (
                   <motion.div
@@ -229,7 +242,7 @@ export function Contact() {
                     </motion.span>
                     <h3 className="mt-5 text-xl font-bold text-slate-900">Message Received</h3>
                     <p className="mt-2 max-w-sm text-sm text-slate-600">
-                      Thank you for reaching out. Your message has been recorded and will receive a response shortly.
+                      Thank you for contacting Dr. Biruk Tesfaye Alemu! Your message has been successfully sent. We appreciate your interest and will get back to you soon.
                     </p>
                     <button
                       type="button"
@@ -250,6 +263,17 @@ export function Contact() {
                     exit={{ opacity: 0, y: -14 }}
                     transition={{ duration: 0.4 }}
                   >
+                    <div className="absolute -left-[9999px]" aria-hidden="true">
+                      <label htmlFor="contact-website">Website</label>
+                      <input
+                        id="contact-website"
+                        type="text"
+                        tabIndex={-1}
+                        autoComplete="off"
+                        value={form.website}
+                        onChange={(e) => update('website', e.target.value)}
+                      />
+                    </div>
                     <div className="grid gap-5 sm:grid-cols-2">
                       <Field label="Full Name *">
                         <input type="text" value={form.name} onChange={(e) => update('name', e.target.value)} required placeholder="Your full name" className={inputClass} />
@@ -296,7 +320,7 @@ export function Contact() {
                       type="submit"
                       disabled={sending}
                       whileTap={{ scale: 0.97 }}
-                      className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-md bg-teal-800 px-7 py-3.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-teal-700 disabled:cursor-not-allowed disabled:opacity-60 will-change-transform"
+                      className="group relative inline-flex w-full items-center justify-center gap-2 overflow-hidden rounded-full bg-gradient-to-r from-emerald-700 to-teal-800 px-7 py-3.5 text-sm font-semibold text-white shadow-lg shadow-emerald-900/15 transition-all hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60 will-change-transform"
                     >
                       <span className="absolute inset-0 -translate-x-full bg-gradient-to-r from-transparent via-white/30 to-transparent transition-transform duration-700 group-hover:translate-x-full" />
                       {sending ? (
@@ -321,7 +345,7 @@ export function Contact() {
 }
 
 const inputClass =
-  'w-full rounded-lg border border-slate-300 bg-white px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-200 focus:border-emerald-600 focus:ring-2 focus:ring-emerald-600/15';
+  'w-full rounded-xl border border-slate-200 bg-slate-50/70 px-4 py-3 text-sm text-slate-900 placeholder-slate-400 outline-none transition-all duration-200 hover:border-emerald-300 focus:border-emerald-700 focus:bg-white focus:ring-4 focus:ring-emerald-700/10';
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
@@ -345,7 +369,7 @@ function ContactInfoCard({
 }) {
   const content = (
     <>
-      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-emerald-50 text-emerald-800">
+      <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-100/80 text-emerald-800">
         <Icon className="h-5 w-5" />
       </span>
       <span>
@@ -360,11 +384,11 @@ function ContactInfoCard({
       <motion.a
         href={href}
         whileHover={{ x: 4 }}
-        className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm transition-colors duration-200 hover:border-emerald-400 hover:shadow-md"
+        className="flex items-center gap-4 rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm transition-all duration-200 hover:-translate-y-0.5 hover:border-emerald-400 hover:shadow-lg"
       >
         {content}
       </motion.a>
     );
   }
-  return <div className="flex items-center gap-4 rounded-xl border border-slate-200 bg-white p-5 shadow-sm">{content}</div>;
+  return <div className="flex items-center gap-4 rounded-2xl border border-emerald-100 bg-white/90 p-5 shadow-sm">{content}</div>;
 }

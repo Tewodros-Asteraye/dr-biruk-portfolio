@@ -1,5 +1,7 @@
 import { GALLERY } from './gallery.js';
 
+export const CONTACT_EMAIL = 'birukheva5050@gmail.com';
+
 export const PROFILE = {
   name: 'Dr. Biruk Tesfaye Alemu',
   shortName: 'Dr. Biruk Tesfaye',
@@ -7,7 +9,7 @@ export const PROFILE = {
   headline: 'Connecting Academic Excellence, Research, Entrepreneurship, Innovation, and Sustainable Development.',
   tagline:
     'Ethiopian academic, researcher, entrepreneur, and business leader working at the intersection of knowledge, innovation, and sustainable development.',
-  email: 'info@africaclimateactions.com',
+  email: CONTACT_EMAIL,
   phone: '+251-98384-2627',
   location: 'Addis Ababa, Ethiopia',
   linkedin: 'https://www.linkedin.com/',
@@ -24,8 +26,8 @@ export const ABOUT = {
   stats: [
     { value: 2, suffix: '', label: 'Doctoral Degrees' },
     { value: 2, suffix: '', label: "Master's Degrees" },
-    { value: 6, suffix: '', label: 'Companies Led' },
-    { value: 20, suffix: '+', label: 'Countries Engaged' },
+    { value: 7, suffix: '', label: 'Companies Led' },
+    { value: 40, suffix: '+', label: 'Countries Visited' },
   ],
 };
 
@@ -496,8 +498,8 @@ export const NAV_LINKS = [
 
 export const HERO_STATS = [
   { value: 2, label: 'Doctoral Degrees' },
-  { value: 6, label: 'Companies Led' },
-  { value: 15, label: 'Countries Visited' },
+  { value: 7, label: 'Companies Led' },
+  { value: 40, label: 'Countries Visited' },
   { value: 10, label: 'Research Areas' },
 ];
 

@@ -9,7 +9,7 @@ import helmet from 'helmet';
 import jwt from 'jsonwebtoken';
 import mongoose from 'mongoose';
 import multer from 'multer';
-import { DEFAULT_PORTFOLIO_CONTENT } from '../src/data/content.js';
+import { CONTACT_EMAIL, DEFAULT_PORTFOLIO_CONTENT } from '../src/data/content.js';
 import { PortfolioItemModel, ProfileModel } from './models.js';
 
 const app = express();
@@ -129,6 +129,26 @@ async function ensureProfilePhotos() {
   }
 }
 
+async function ensureHomepageStats() {
+  const profile = await ProfileModel.findOne({ key: 'main' }).lean();
+  if (!profile) return;
+
+  const data = profile.data as Record<string, unknown> | undefined;
+  if (!Array.isArray(data?.heroStats)) return;
+
+  const heroStats = data.heroStats as Array<{ value?: number; label?: string }>;
+  const updatedStats = heroStats.map((stat) => {
+    if (stat.label === 'Companies Led') return { ...stat, value: 7 };
+    if (stat.label === 'Countries Visited') return { ...stat, value: 40 };
+    return stat;
+  });
+
+  await ProfileModel.updateOne(
+    { key: 'main' },
+    { $set: { 'data.heroStats': updatedStats } },
+  );
+}
+
 async function seedPortfolio() {
   const defaultData = DEFAULT_PORTFOLIO_CONTENT;
   const milestone = defaultData.gallery.find((story) => story.title === 'LIUTEBM Doctoral Milestone');
@@ -145,6 +165,7 @@ async function seedPortfolio() {
   }
   if (await ProfileModel.exists({ key: 'main' })) {
     await ensureProfilePhotos();
+    await ensureHomepageStats();
     await ensureBiogasGalleryStory();
     await ensureEconomicsCandidate();
     return;
@@ -292,6 +313,117 @@ if (!isVercel) {
   fs.mkdirSync(uploadDirectory, { recursive: true });
   app.use('/uploads', express.static(uploadDirectory, { dotfiles: 'deny', maxAge: '1d' }));
 }
+
+app.post(
+  '/api/contact',
+  rateLimit({
+    windowMs: 15 * 60 * 1000,
+    limit: 5,
+    standardHeaders: 'draft-8',
+    legacyHeaders: false,
+    handler: (_request, response) => response.status(429).json({
+      error: 'Too many contact submissions. Please wait before trying again.',
+    }),
+  }),
+  asyncRoute(async (request, response) => {
+    if (typeof request.body !== 'object' || request.body === null || Array.isArray(request.body)) {
+      response.status(400).json({ error: 'Enter valid contact form details.' });
+      return;
+    }
+
+    const body = request.body as Record<string, unknown>;
+    if (typeof body.website === 'string' && body.website.trim()) {
+      response.status(200).json({ success: true });
+      return;
+    }
+
+    const name = typeof body.name === 'string' ? body.name.trim() : '';
+    const email = typeof body.email === 'string' ? body.email.trim() : '';
+    const organization = typeof body.organization === 'string' ? body.organization.trim() : '';
+    const subject = typeof body.subject === 'string' ? body.subject : '';
+    const message = typeof body.message === 'string' ? body.message.trim() : '';
+    const inquiryTypes = [
+      'Academic & Research Collaboration',
+      'Business & Investment Partnership',
+      'Climate & Development Projects',
+      'Media & Speaking Invitation',
+      'Other Inquiry',
+    ];
+    const validEmail = /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+    const hasHeaderControls = (value: string) => Array.from(value).some((character) => {
+      const code = character.charCodeAt(0);
+      return code <= 0x1f || code === 0x7f;
+    });
+
+    if (
+      !name || name.length > 120 || hasHeaderControls(name)
+      || !validEmail || email.length > 254 || hasHeaderControls(email)
+      || organization.length > 200 || hasHeaderControls(organization)
+      || !inquiryTypes.includes(subject)
+      || !message || message.length > 5000
+    ) {
+      response.status(400).json({ error: 'Check the required fields and try again.' });
+      return;
+    }
+
+    const apiKey = process.env.RESEND_API_KEY?.trim();
+    const from = process.env.RESEND_FROM_EMAIL?.trim();
+    if (!apiKey || !from) {
+      console.error('Contact email is unavailable: RESEND_API_KEY or RESEND_FROM_EMAIL is not configured.');
+      response.status(503).json({ error: 'Contact email service is not configured.' });
+      return;
+    }
+
+    let resendResponse: globalThis.Response;
+    try {
+      resendResponse = await fetch('https://api.resend.com/emails', {
+        method: 'POST',
+        headers: {
+          Authorization: `Bearer ${apiKey}`,
+          'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+          from,
+          to: [CONTACT_EMAIL],
+          reply_to: email,
+          subject: 'New Website Inquiry – Dr. Biruk Tesfaye Alemu',
+          text: [
+            'New Contact Form Submission',
+            '',
+            `Full Name: ${name}`,
+            '',
+            `Email Address: ${email}`,
+            '',
+            `Organization: ${organization || 'Not provided'}`,
+            '',
+            `Inquiry Type: ${subject}`,
+            '',
+            'Message:',
+            message,
+            '',
+            'Website: drbiruktesfaye.com',
+          ].join('\n'),
+        }),
+        signal: AbortSignal.timeout(10_000),
+      });
+    } catch (error) {
+      console.error('Resend contact email request failed.', error);
+      response.status(502).json({ error: 'Contact email service could not be reached.' });
+      return;
+    }
+
+    if (!resendResponse.ok) {
+      console.error('Resend rejected a contact email request.', {
+        status: resendResponse.status,
+        requestId: resendResponse.headers.get('x-resend-id'),
+      });
+      response.status(502).json({ error: 'Contact email service could not accept the message.' });
+      return;
+    }
+
+    response.status(200).json({ success: true });
+  }),
+);
 
 app.use('/api', (_request, _response, next) => {
   void connectToDatabase().then(() => next()).catch(next);

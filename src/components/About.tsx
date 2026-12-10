@@ -22,7 +22,7 @@ export function About() {
   const imgScale = useTransform(scrollYProgress, [0, 1], [1.12, 1]);
 
   return (
-    <Section id="about" tone="light" decorative>
+    <Section id="about" tone="white" decorative className="bg-gradient-to-br from-white via-emerald-50/35 to-white">
       <SectionHeading
         eyebrow="About"
         title={
@@ -32,17 +32,18 @@ export function About() {
         }
       />
 
-      <div className="mt-14 grid gap-12 lg:grid-cols-5">
-        <div className="lg:col-span-2">
+      <div className="mt-12 grid gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-16">
+        <div className="mx-auto w-full max-w-lg lg:max-w-none">
           <motion.div
             initial={{ opacity: 0, y: 60 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true, amount: 0.2 }}
             transition={{ duration: 1, ease: EASE }}
-            className="relative"
+            className="relative px-2 pb-3"
           >
-            <div className="absolute -inset-3 rounded-3xl bg-emerald-200/60 blur-2xl" aria-hidden="true" />
-            <div ref={imgWrapRef} className="relative overflow-hidden rounded-3xl shadow-xl">
+            <div className="absolute -inset-1 rotate-[-3deg] rounded-[2.5rem] bg-gradient-to-br from-emerald-400/70 via-teal-200/70 to-emerald-800/35 shadow-xl shadow-emerald-900/10" aria-hidden="true" />
+            <div className="absolute -inset-4 rounded-[2.5rem] bg-emerald-200/40 blur-2xl" aria-hidden="true" />
+            <div ref={imgWrapRef} className="relative overflow-hidden rounded-[2rem] border-[6px] border-white bg-white shadow-2xl shadow-emerald-950/15">
               <motion.img
                 src={PROFILE.aboutPhoto ?? PROFILE.photo}
                 alt={PROFILE.name}
@@ -57,21 +58,21 @@ export function About() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.9, ease: EASE, delay: 0.2 }}
-            className="mt-6 rounded-2xl border border-emerald-100 bg-white p-6 shadow-sm"
+            className="relative z-10 mx-3 -mt-8 rounded-3xl border border-emerald-100/80 bg-white/95 p-6 shadow-xl shadow-emerald-950/10 backdrop-blur sm:mx-6"
           >
-            <Quote className="h-6 w-6 text-emerald-600" />
-            <p className="mt-3 italic leading-relaxed text-slate-700">
+            <Quote className="h-7 w-7 fill-emerald-100 text-emerald-700" />
+            <p className="mt-3 font-display text-base italic leading-relaxed text-slate-700 sm:text-lg">
               Knowledge, innovation, and entrepreneurship must work together to create meaningful economic and social impact.
             </p>
-            <p className="mt-3 text-sm font-semibold text-slate-900">{PROFILE.name}</p>
+            <p className="mt-3 text-sm font-semibold text-emerald-900">{PROFILE.name}</p>
           </motion.div>
         </div>
 
-        <div className="lg:col-span-3">
+        <div>
           <StaggerGroup className="space-y-5">
             {ABOUT.paragraphs.map((paragraph, i) => (
               <StaggerItem key={i}>
-                <p className="text-lg leading-relaxed text-slate-600">{paragraph}</p>
+                <p className="text-base leading-8 text-slate-600 sm:text-lg">{paragraph}</p>
               </StaggerItem>
             ))}
           </StaggerGroup>
@@ -82,11 +83,11 @@ export function About() {
                 <motion.div
                   whileHover={{ y: -6 }}
                   transition={{ type: 'spring', stiffness: 300, damping: 22 }}
-                  className="group h-full rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition-shadow duration-300 hover:border-emerald-300 hover:shadow-lg"
+                  className="group h-full rounded-3xl border border-emerald-100/80 bg-white/90 p-6 shadow-[0_8px_28px_rgba(15,23,42,0.05)] transition-all duration-300 hover:border-emerald-300 hover:bg-white hover:shadow-xl hover:shadow-emerald-950/10"
                 >
                   <motion.div
                     whileHover={{ rotate: -8, scale: 1.1 }}
-                    className="flex h-11 w-11 items-center justify-center rounded-xl bg-emerald-100 text-emerald-700 transition-colors duration-300 group-hover:bg-emerald-600 group-hover:text-white"
+                    className="flex h-12 w-12 items-center justify-center rounded-2xl bg-emerald-100 text-emerald-800 transition-colors duration-300 group-hover:bg-emerald-700 group-hover:text-white"
                   >
                     <Icon className="h-5 w-5" />
                   </motion.div>
@@ -97,18 +98,18 @@ export function About() {
             ))}
           </StaggerGroup>
 
-          <StaggerGroup className="mt-10 grid grid-cols-2 gap-4 sm:grid-cols-4" gap={0.08}>
+          <StaggerGroup className="mt-10 grid grid-cols-2 gap-2 rounded-3xl bg-gradient-to-r from-emerald-950 via-emerald-900 to-teal-900 p-3 shadow-xl shadow-emerald-950/15 sm:grid-cols-4 sm:gap-0 sm:p-4" gap={0.08}>
             {ABOUT.stats.map((stat) => (
               <StaggerItem key={stat.label}>
                 <motion.div
                   whileHover={{ y: -4 }}
-                  className="rounded-2xl bg-slate-950 p-5 text-center"
+                  className="h-full rounded-2xl px-2 py-4 text-center transition-colors hover:bg-white/5 sm:px-3"
                 >
-                  <p className="font-display text-3xl font-bold text-emerald-400">
+                  <p className="font-display text-3xl font-bold text-emerald-300">
                     {stat.value}
                     {stat.suffix}
                   </p>
-                  <p className="mt-1 text-xs text-slate-400">{stat.label}</p>
+                  <p className="mt-1 text-xs text-emerald-50/80">{stat.label}</p>
                 </motion.div>
               </StaggerItem>
             ))}
