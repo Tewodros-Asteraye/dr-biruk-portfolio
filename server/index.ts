@@ -379,9 +379,9 @@ app.post(
     }
 
     const apiKey = process.env.RESEND_API_KEY?.trim();
-    const from = process.env.RESEND_FROM_EMAIL?.trim();
-    if (!apiKey || !from) {
-      console.error('Contact email is unavailable: RESEND_API_KEY or RESEND_FROM_EMAIL is not configured.');
+    const from = process.env.RESEND_FROM_EMAIL?.trim() || 'Dr. Biruk Tesfaye Alemu <website@drbiruktesfaye.com>';
+    if (!apiKey) {
+      console.error('Contact email is unavailable: RESEND_API_KEY is not configured.');
       response.status(503).json({ error: 'Contact email service is not configured.' });
       return;
     }
@@ -425,9 +425,16 @@ app.post(
     }
 
     if (!resendResponse.ok) {
+      let resendResponseBody = '';
+      try {
+        resendResponseBody = await resendResponse.text();
+      } catch {
+        // Ignore parsing errors
+      }
       console.error('Resend rejected a contact email request.', {
         status: resendResponse.status,
         requestId: resendResponse.headers.get('x-resend-id'),
+        response: resendResponseBody,
       });
       response.status(502).json({ error: 'Contact email service could not accept the message.' });
       return;
