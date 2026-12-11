@@ -81,15 +81,27 @@ export function Contact() {
           website: form.website,
         }),
       });
-      const result: unknown = await response.json();
+      let result: unknown = null;
+      try {
+        result = await response.json();
+      } catch {
+        result = null;
+      }
       if (!response.ok || typeof result !== 'object' || result === null || !('success' in result) || result.success !== true) {
-        throw new Error('Contact email request failed.');
+        const serverError =
+          typeof result === 'object' && result !== null && 'error' in result && typeof result.error === 'string'
+            ? result.error.trim()
+            : '';
+        throw new Error(serverError || 'Sorry, your message could not be sent. Please try again later or contact us directly by email.');
       }
 
       setSent(true);
       setForm(INITIAL_FORM);
-    } catch {
-      setError('Sorry, your message could not be sent. Please try again later or contact us directly by email.');
+    } catch (err) {
+      const message = err instanceof Error && err.message.trim()
+        ? err.message
+        : 'Sorry, your message could not be sent. Please try again later or contact us directly by email.';
+      setError(message);
     } finally {
       setSending(false);
     }
