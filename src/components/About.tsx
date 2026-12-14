@@ -1,5 +1,5 @@
 import { motion, useScroll, useTransform } from 'framer-motion';
-import { Award, BookOpen, Globe2, Quote, Briefcase } from 'lucide-react';
+import { Award, BookOpen, Globe2, Quote, Briefcase, FlaskConical } from 'lucide-react';
 import { useRef } from 'react';
 import { Section, SectionHeading } from '@/components/ui';
 import { EASE, StaggerGroup, StaggerItem } from '@/components/motion';
@@ -7,6 +7,7 @@ import { usePortfolioData } from '@/context/usePortfolioData';
 
 const PILLARS = [
   { icon: Award, title: 'Academic Excellence', text: 'Two doctoral degrees spanning business administration and climate adaptation.' },
+  { icon: FlaskConical, title: 'Scientific Research & Innovation', text: ' Driving scientific discovery and innovation for sustainable development.' },
   { icon: BookOpen, title: 'Research & Knowledge', text: 'Applied research connecting scholarship with real development challenges.' },
   { icon: Briefcase, title: 'Entrepreneurship', text: 'Founder and CEO across climate, fintech, and agribusiness ventures.' },
   { icon: Globe2, title: 'Global Engagement', text: 'International exposure across research, business, and institutional networks.' },
